@@ -81,7 +81,7 @@ If you trust your hostapd to be newer than the openwrt release, wipe out all its
 rm -f ./package/hostapd/patches/*
 </code></pre>
 
-# Other useful openwrt recipes
+## Other useful openwrt recipes
 1. Create your network config file under <trunk>
 files/etc/config/network
 
@@ -96,3 +96,40 @@ config interface lan
         option ifname   eth0
         option proto    dhcp
 </pre></code>
+
+## Fixes
+
+	Index: package/iptables/Makefile
+	===================================================================
+	--- package/iptables/Makefile	(revision 30755)
+	+++ package/iptables/Makefile	(working copy)
+	@@ -25,6 +25,7 @@
+	 
+	 ifneq ($(CONFIG_EXTERNAL_KERNEL_TREE),"")
+	 PATCH_DIR:=
+	+LINUX_DIR:=$(CONFIG_EXTERNAL_KERNEL_TREE)
+	 endif
+	 
+	 include $(INCLUDE_DIR)/package.mk
+	@@ -350,8 +351,8 @@
+		-I$(PKG_BUILD_DIR)/include \
+		-I$(LINUX_DIR)/arch/$(LINUX_KARCH)/include
+	 
+	+	#--enable-shared
+	 CONFIGURE_ARGS += \
+	-	--enable-shared \
+		--enable-devel \
+		$(if $(CONFIG_IPV6),--enable-ipv6,--disable-ipv6) \
+		--enable-libipq \
+	@@ -362,8 +363,8 @@
+	 MAKE_FLAGS := \
+		$(TARGET_CONFIGURE_OPTS) \
+		COPT_FLAGS="$(TARGET_CFLAGS)" \
+	-	KERNEL_DIR="$(LINUX_DIR)" PREFIX=/usr \
+	-	KBUILD_OUTPUT="$(LINUX_DIR)" \
+	+	KERNEL_DIR="$(CONFIG_EXTERNAL_KERNEL_TREE)" PREFIX=/usr \
+	+	KBUILD_OUTPUT="$(CONFIG_EXTERNAL_KERNEL_TREE)" \
+		BUILTIN_MODULES="$(patsubst ipt_%,%,$(patsubst xt_%,%,$(IPT_BUILTIN) $(IPT_CONNTRACK-m) $(IPT_NAT-m)))"
+	 
+	 define Build/InstallDev
+`
