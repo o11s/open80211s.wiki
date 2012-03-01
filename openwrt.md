@@ -1,4 +1,4 @@
-#  Build openwrt with custom kernel and wpa_supplicant
+##  Build openwrt with custom kernel and wpa_supplicant
 
 1. Point to our kernel git tree
 <pre><code>
