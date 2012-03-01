@@ -99,4 +99,4 @@ config interface lan
 
 ## Fixes
 
-1. iptables has lots of kernel dependencies.  Given we don't need it for development, it is better to disable it (i could not get it to build anyway).  Just disable PACKAGE_firewall under Base System.
+1. iptables has lots of kernel dependencies.  Given we don't need it for development, it is better to disable it (i could not get it to build anyway).  Just `mv package/iptables/Makefile{,.gone}`
