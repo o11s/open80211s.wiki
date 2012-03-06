@@ -1,12 +1,10 @@
-This page explains how to set up a mesh network using open80211s and a [supported driver](DriverStatus)
+This page explains how to set up a mesh network using open80211s and a supported driver.
 
 *Note:* at this time, this HOWTO assumes that you are not running a <code>WiFi</code> manager such as <code>NetworkManager</code>.  Please kill or otherwise stop <code>NetworkManager</code> or similar software before setting up your mesh interfaces or tell it to ignore the device that you plan to use for mesh.
 
 ## Software Requirements 
 
 In order to set up a mesh you'll need a kernel and a few packages.  Internally we use a master project ("distro11s":https://git.github.com/cozybit/distro11s) that can build a full mesh node from the different repositories listed below.  You are welcome to try that.
-
-o11s works on OpenWrt - see "Building for [[OpenWrt]]":/cozybit/open80211s/wiki/wiki:[[OpenWrtBuilding]]
 
 Or you can fetch the different components individually:
 
@@ -24,10 +22,10 @@ git://git.kernel.org/pub/scm/linux/kernel/git/linville/wireless-testing.git
 If you are trying this release within a few days of release date all our patches may not be in wireless-testing yet.  In that case, just clone the kernel from here:
 
 <pre><code>
-git://o11s.org/open80211s
+https://github.com/cozybit/open80211s
 </code></pre>
 
-Configure the kernel including the <code>mac80211</code> stack with mesh capabilities (<code>CONFIG_MAC80211</code>, <code>CONFIG_MAC80211_MESH</code>) and enable the driver(s) that you need, for example the <code>zd1211-rw</code> driver (<code>CONFIG_ZD1211RW</code>). Compile and install on your target.  Here are "instructions for Ubuntu":/cozybit/open80211s/wiki/wiki:Ubuntu.  
+Configure the kernel including the <code>mac80211</code> stack with mesh capabilities (<code>CONFIG_MAC80211</code>, <code>CONFIG_MAC80211_MESH</code>) and enable the driver(s) that you need, for example the <code>zd1211-rw</code> driver (<code>CONFIG_ZD1211RW</code>). Compile and install on your target.   
 
 You also have the option of using "compat-wireless":http://linuxwireless.org/en/users/Download instead of building the kernel or you may also use the "2.6.26":http://git.kernel.org/?p=linux%2Fkernel%2Fgit%2Ftorvalds%2Flinux-2.6.git;a=summary or later mainline kernel.  Using wireless-testing is strongly recommended as it represents the latest development and driver support.
 
@@ -39,11 +37,11 @@ Follow the instructions at "iw documentation page":http://linuxwireless.org/en/u
 
 In a secured mesh, all peers must share a secret password.  Authentication is established via the Simultaneous Authentication of Equals protocol.  Key derivation and cipher suite negotiation is done via the Authenticated Mesh Peering Exchange.  Both protocols are specified in the 802.11s amendment.  
 
-In addition to the basement requirements above you will need the following: 
+In addition to the base requirements above you will need the following: 
 
 #### Kernel
 
-See "this section":/cozybit/open80211s/wiki/#kernel
+Same as for open mesh.
 
 #### authsae
 
@@ -147,7 +145,7 @@ Station 00:15:6d:84:14:09 (on mesh)
 	mesh plink:	ESTAB
 </code></pre>
 
- Each _Station'' stanza in the station dump output represents a mesh node with whom we have a peer link.  The first line shows the MAC address of the mesh node.  The ''mesh plink_ field reports the state of the peer link with this mesh node.  When this value is ESTAB, direct communication with this mesh node is possible.
+Each _Station'' stanza in the station dump output represents a mesh node with whom we have a peer link.  The first line shows the MAC address of the mesh node.  The ''mesh plink_ field reports the state of the peer link with this mesh node.  When this value is ESTAB, direct communication with this mesh node is possible.
 
 * You should now be able to ping any node in the mesh.  After doing that you can use _arp'' and ''iw_ to inspect the arp table and path table.  This will reveal where the packet was actually sent in order to get to its destination.
 
@@ -166,7 +164,7 @@ PING 192.168.3.83 (192.168.3.83) 56(84) bytes of data.
 00:15:6d:84:14:09 00:15:6d:84:14:09 mesh	1	8193	0	2196731904	0	0	0x10
 </code></pre>
 
- The arp table shows the hardware address of the destination node.  This is useful for interpreting the output of the _mpath dump'' command.  The ''mpath dump_ shows the table that the mesh stack uses to route packets.  This table is constructed as the mesh stack successfully establishes paths to destinations in the mesh.  Each output line shows the destination address in the first column and the next hop address in the second column.  Look up the destination address of our ping packet (00:15:6d:84:14:0e) in this table.  You can see that the next hop is 00:15:6d:84:14:10, revealing that the packet will not be sent directly to the destination.  Instead, it will be sent to 00:15:6d:84:14:10 who will presumably forward it on appropriately.  In contrast, if the destination of the packet were 00:15:6d:84:14:09, the packet would be sent directly to that node.  This is because the path table reports the same address for the destination and next hop.
+The arp table shows the hardware address of the destination node.  This is useful for interpreting the output of the _mpath dump'' command.  The ''mpath dump_ shows the table that the mesh stack uses to route packets.  This table is constructed as the mesh stack successfully establishes paths to destinations in the mesh.  Each output line shows the destination address in the first column and the next hop address in the second column.  Look up the destination address of our ping packet (00:15:6d:84:14:0e) in this table.  You can see that the next hop is 00:15:6d:84:14:10, revealing that the packet will not be sent directly to the destination.  Instead, it will be sent to 00:15:6d:84:14:10 who will presumably forward it on appropriately.  In contrast, if the destination of the packet were 00:15:6d:84:14:09, the packet would be sent directly to that node.  This is because the path table reports the same address for the destination and next hop.
 
 Each entry in the _mpath dump_ has several trailing fields after the destination and next hop addresses.  For more information on the meaning of these fields, see the "mpath page":/cozybit/open80211s/wiki/wiki:mpath.  Also, be sure to check the "the driver status page ":http://o11s.org/trac/wiki#[[DriverStatus]] for any known issues related to your driver.
 
@@ -174,9 +172,9 @@ Et voilà!
 
 ## Secured Mesh Setup 
 
-Everything you need to create an authenticated mesh is listed in "Requirements":/cozybit/open80211s/wiki/#secpieces. <code>authsae</code> will handle all authentication and peering for us. 
+Everything you need to create an authenticated mesh is listed in the Requirements section above.  <code>authsae</code> will handle all authentication and peering for us. 
 
- Edit authsae.conf to enter your mesh password:
+Edit authsae.conf to enter your mesh password:
 
 <pre><code>
 /* this is a comment */
@@ -238,7 +236,7 @@ Station 00:02:03:04:00:00 (on mesh0)
 
 ## High Throughput 
 
-If you have an 11n capable card, simply set the channel type to HT20 or HT40+/HT40-, as allowed by /sys/kernel/debug/ieee80211/phy0/ht40allow_map, to enable high throughput:
+If you have an 11n capable card, simply set the channel type to HT20 or HT40+/HT40-, as allowed by ```/sys/kernel/debug/ieee80211/phy0/ht40allow_map```, to enable high throughput:
 
 <pre><code>
 iw mesh0 set channel 149 HT40+
@@ -283,17 +281,7 @@ The following mesh parameters can be inspected and set:
 
 Our wireshark mesh patches have been accepted upstream (since r38281), so you just need to get a recent wireshark version to dissect mesh (see here how to get it http://www.wireshark.org/develop.html).  
 
-### Open Mesh
-
-For an open mesh network, Wireshark recognizes and dissects the data within the mesh frames
-
-||[[Image(HOWTO-0.4.2:wireshark-data.png,100%)]]||[[Image(HOWTO-0.4.2:wireshark-data-icmp.png,100%)]]||
-
-### Secure Mesh
-
-For this scenario, Wireshark can only parse the mesh frames (because the data is encrypted)
-
-||[[Image(HOWTO-0.4.2:wireshark-data-secure-1.png,100%)]]||[[Image(HOWTO-0.4.2:wireshark-data-secure-2.png,100%)]]||
+Wireshark can parse all mesh frames in an open mesh and the unencrypted management frames in a secured mesh.
 
 ## Mesh Gate 
 
@@ -332,4 +320,5 @@ Once you do this, all the nodes in your mesh will proactively create paths to yo
 
 Gates introduce some management and data traffic overhead.  You should keep the number of gates down on your network.
 
-"Comments?  Questions?  Praise?  Flames?":http://o11s.org/mailman/listinfo/devel
+
+[Comments?  Questions?  Praise?  Flames?](http://o11s.org/mailman/listinfo/devel)
