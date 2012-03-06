@@ -166,7 +166,7 @@ PING 192.168.3.83 (192.168.3.83) 56(84) bytes of data.
 
 The arp table shows the hardware address of the destination node.  This is useful for interpreting the output of the _mpath dump'' command.  The ''mpath dump_ shows the table that the mesh stack uses to route packets.  This table is constructed as the mesh stack successfully establishes paths to destinations in the mesh.  Each output line shows the destination address in the first column and the next hop address in the second column.  Look up the destination address of our ping packet (00:15:6d:84:14:0e) in this table.  You can see that the next hop is 00:15:6d:84:14:10, revealing that the packet will not be sent directly to the destination.  Instead, it will be sent to 00:15:6d:84:14:10 who will presumably forward it on appropriately.  In contrast, if the destination of the packet were 00:15:6d:84:14:09, the packet would be sent directly to that node.  This is because the path table reports the same address for the destination and next hop.
 
-Each entry in the _mpath dump_ has several trailing fields after the destination and next hop addresses.  For more information on the meaning of these fields, see the "mpath page":/cozybit/open80211s/wiki/wiki:mpath.  Also, be sure to check the "the driver status page ":http://o11s.org/trac/wiki#[[DriverStatus]] for any known issues related to your driver.
+Each entry in the _mpath dump_ has several trailing fields after the destination and next hop addresses.  For more information on the meaning of these fields, see the [mpath](mpath) page.
 
 Et voilà!
 
@@ -260,6 +260,7 @@ iw mesh0 set channel 149 HT40+
 </code></pre>
 
 The following mesh parameters can be inspected and set:
+
 * mesh_retry_timeout
 * mesh_confirm_timeout
 * mesh_holding_timeout
