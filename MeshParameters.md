@@ -1,4 +1,4 @@
-## Mesh Configuration Parameters ==
+## Mesh Configuration Parameters
 
 o11s currently suppports the configuration parameters listed below.
 
