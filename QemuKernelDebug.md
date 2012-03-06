@@ -1,17 +1,17 @@
-h2. 1. Compile your kernel with symbols
+## 1. Compile your kernel with symbols
 
 In your .config
 <pre><code>
 CONFIG_DEBUG_INFO=y
 </code></pre>
 
-h2. 2. Launch qemu with gdb enabled
+## 2. Launch qemu with gdb enabled
 
 <pre><code>
 qemu -kernel (...) -gdb tcp::1234
 </code></pre>
 
-h2. 3. Launch gdb and attach to qemu
+## 3. Launch gdb and attach to qemu
 
 <pre><code>
 gdb /path/to/vmlinux
@@ -22,7 +22,7 @@ in gdb
 target remote localhost:1234
 </code></pre>
 
-h2. 4. bt
+## 4. bt
 
 <pre><code>
 #0  ?? () at arch/x86/lib/semaphore_32.S:59
@@ -42,7 +42,7 @@ h2. 4. bt
 #14 0x00000000 in ?? ()
 </code></pre>
 
-h2. Notes
+## Notes
 
 For the bug above apparently we could have obtained the same result without gdb by enabling CONFIG_LOCKUP_DETECTOR=y in your kernel.  This would dump a stack trace after looping more than 10 seconds if kernel mode.
 

@@ -1,10 +1,10 @@
-h2. Motivation
+## Motivation
 
 If you are interested in contributing to or testing the mesh stack, you should consider using hwsim interfaces plus the wireless medium userspace tool.  Why?
 
 With <code>hwsim/wmediumd</code> you can create a multi node mesh network on a single host and simulate all sorts of topologies.  
 
-h2. Tutorial
+## Tutorial
 
 Let's start with a simple example.  Imagine that you want to see multi-hopping at work.  The simplest possible topology to achieve that would be a triangle:
 
@@ -12,14 +12,14 @@ Let's start with a simple example.  Imagine that you want to see multi-hopping a
 
 To make it more interesting, let's also assume that you want to simulate different probability losses over different links.  For this example we will use 1.0 loss probability between nodes 0 and 2, 0.8 loss probability between nodes 1 and 2, and 0.0 (no losses) between nodes 0 and 1.  
 
-h3. 1. Patch your kernel
+### 1. Patch your kernel
 
 Now the hwsim userspace extensions have been accepted in wireless-testing kernel development tree, if you plan to use a diferent kernel branch, and until the changes make it upstream, you'll need to patch your kernel with "this patch":https://patchwork.kernel.org/patch/838242/.
 
 It's also very useful to apply the send-to-self patch (http://www.ssi.bg/~ja/#loop) to be able to ping between the mesh nodes you'll create in the next step.  A version of the patch for 2.6.39-rc1 is available  "here":http://open80211s.com/files/0001-send-to-self-patch-2.6.39-rc1.patch
 
 
-h3. 2. Create 3 hwsim radios and create a mesh
+### 2. Create 3 hwsim radios and create a mesh
 
 As root, do the following:
 
@@ -45,18 +45,18 @@ Station 42:00:00:00:01:00 (on mesh0)
 	mesh plink:	ESTAB
 </code></pre>
 
-h3. 3. Get <code>wmediumd</code>
+### 3. Get <code>wmediumd</code>
 
 Clone it from "here":https://github.com/cozybit/wmediumd.
 Then compile it.
 
-h3. 4. Create a configuration file
+### 4. Create a configuration file
 
 Now there are two methods available to create configurations files; directly, using wmediumd, or using wconfig, this new tool provides a visual and easier way to create and modify mesh simulation topologies for wireless medium daemon (wmediumd).
 
 We *recommend* the creation/edition of mesh topologies using the Wmediumd Configuration Tool "link]], but you can create your own configuration files by hand following this guide [[#a4.2.Usingwmediumd link]":/cozybit/open80211s/wiki/[#a4.1.Usingwconfig
 
-h3. 4.1. Using wconfig
+### 4.1. Using wconfig
 
 First of all check that your system has installed a Java Runtime Environment (JRE), if not you can download from Java website "download":http://www.java.com/getjava/index.jsp
 
@@ -133,7 +133,7 @@ The tool provides two additional running modes:
 * Edit menu -> Picking, allows the to select any node and modify the graph distribution over the drawing area while maintaining all established items.
 
 
-h3. 4.2. Using wmediumd
+### 4.2. Using wmediumd
 
 <pre><code>
 ./wmediumd -o foo.cfg
@@ -208,7 +208,7 @@ To understand this configuration, it helps to reformat the file a bit.  Each row
 
 So, traffic from mesh0 to mesh1 will be applied a ploss probability of 0.0, from mesh1 to mesh2 0.8 and so on.
 
-h3. 5. Test
+### 5. Test
 
 Ping from 0 to 2.
 <pre><code>
@@ -232,10 +232,10 @@ DEST ADDR         NEXT HOP          IFACE	SN	METRIC	QLEN	EXPTIME		DTIM	DRET	FLAG
 </code></pre>
   
 
-h2. More Advanced Uses
+## More Advanced Uses
 
 Here we've shown a very basic topology.  <code>wmediumd</code> can be used for larger networks and can simulate more realistic channel properties like asymmetric links and different loss probabilities depending in the rate.  For instance, one can easily simulate links with increasing losses at higher rates (a typical behavior in links with low interferences) or link losses to total frame transmission time (i.e. simulate a congested channel).
 
-h2. Acknowledgements
+## Acknowledgements
 
 <code>wmediumd</code> was written by "Javier Lopez":https://github.com/jlopex in collaboration with "cozybit folks":http://www.cozybit.com.

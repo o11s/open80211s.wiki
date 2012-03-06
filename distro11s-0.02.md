@@ -1,4 +1,4 @@
-h2. distro11s release 0.02
+## distro11s release 0.02
 
 distro11s release 0.02 is ready. It's only tests on zotac boards. If you have access to cozybit's network, here's how to fetch and use the binary release:
 
@@ -16,7 +16,7 @@ distro11s release 0.02 is ready. It's only tests on zotac boards. If you have ac
 
 * The zotacs will automatically form a mesh using meshkit. In this release, they start an open mesh with mesh ID "meshkit". See packages/meshkit/README for details and configuration info.
 
-h2. CHANGES
+## CHANGES
 
 * Package version info captured in rootfs under /etc/distro11s-versions
 

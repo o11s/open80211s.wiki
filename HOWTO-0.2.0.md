@@ -1,10 +1,10 @@
 This page explains how to set up a mesh network using open80211s and a "Airlink 101 USB wireless adapter, Model:AWLL3026":http://www.airlink101.com/products/awll3026.html.
 
-h2. Getting all the pieces
+## Getting all the pieces
 
 Each mesh node needs to be configured as follows:
 
-h3. The kernel
+### The kernel
 Get a kernel including the open80211s stack:
 <pre><code>
 $ git clone git://o11s.org/open80211s.git
@@ -13,17 +13,17 @@ Configure the kernel including the <code>mac80211</code> stack and <code>zd1211-
 
 Make sure <code>/lib/modules/${KERNEL_VERSION}/build/include</code> points to your kernel headers. This is necessary for _pynl80211_ to work (see #18 if you want to help us with this tool).
 
-h3. pynl80211
+### pynl80211
 Get pynl80211:
 <pre><code>
 $ git-clone http://git.sipsolutions.net/pynl80211.git
 </code></pre>
 It is not necessary to compile it, but make sure that _wificonf.py_ is in your target's <code>$PATH</code>. Alternatively, you can "use iw":/cozybit/open80211s/wiki/wiki:Using_iw.
 
-h3. iproute2
+### iproute2
 Get " iproute2-2.6.23":http://devresources.linux-foundation.org/dev/iproute2/download/iproute2-2.6.23.tar.bz2 and apply "the mesh support patch":http://o11s.org/patches/iproute2/iproute2-2.6.24-mesh-support-0.2.0.patch. Configure, compile, install on your target.
 
-h2. Testing
+## Testing
 * Boot several nodes with the compiled kernel and with _wificonf.py'' and ''ip_ userspace tools properly installed.
 * Add a new mesh interface for the zd1211-rw device to each node with _wificonf.sh_: 
 
@@ -100,7 +100,7 @@ Address                  HWtype  HWaddress           Flags Mask            Iface
 
 Et voilà! But keep reading for...
 
-h2. Advanced Tinkering
+## Advanced Tinkering
 
 * You can modify the mesh path table with these commands:
   * _ip mshpath delete dev $MESH_DEV dst $DST_ADDR_ to delete a mesh path entry.

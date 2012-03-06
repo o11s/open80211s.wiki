@@ -1,8 +1,8 @@
-h2. distro11s-0.01
+## distro11s-0.01
 
 distro11s is a quick and dirty, ephemeral linux distribution that contains all you need to get started as a mesh hacker. Here are the relevant changes:
 
-h2. CHANGES
+## CHANGES
 
 * See the README for more details on what distro11s can do for you. Pay close attention to the step where you configure distro11s to build for your desired target.
 
@@ -18,7 +18,7 @@ h2. CHANGES
 
 * Run the hwsim test suite by launching qemu and invoking /usr/local/share/hwsim_tests/runall.sh
 
-h2. KNOWN ISSUES
+## KNOWN ISSUES
 
 * Many libraries are in /usr/local/lib. But that's not in the default ld path. So you must export LD_LIBRARY_PATH=/usr/local/lib for anything to work.
 

@@ -2,7 +2,7 @@ This is the first release after the 11s draft (v12.0) has been approved by the I
   
 We've been busy on a number of fronts:
 
-h2. kernel
+## kernel
 
 * Gate Announcements.  Mesh nodes that have access to external networks can now advertise themselves to other mesh nodes.  The standard provides several options on how to do this, we've opted to use RANNs.  The advantage of that is that there is no additional management overhead.  The price we pay is that gates must also be root nodes (i.e. proactively routed from other mesh nodes).  
 
@@ -10,23 +10,23 @@ h2. kernel
 
 * Several bug fixes.  See commit logs for details.
 
-h2. authsae
+## authsae
 
 * Consolidated and improved config files.
 
-h2. wireshark
+## wireshark
 
 * Patches upstream to parse v12 mesh frames.
 
-h2. distro11s
+## distro11s
 
 * We put together a minimal distro that builds mesh nodes for qemu and for one of our reference testbed nodes.  You can find this "here":https://github.com/cozybit/distro11s. As this is still a work in progress, please send comments, feedback, and questions to our "distro11s mailing list":/cozybit/open80211s/wiki/mailto:distro11s@cozybit.com.
 
-h2. Project site
+## Project site
 
 * After a massive spam attack we've tightened our wiki's security and re-enabled our ticket tracking system.  We no longer accept self-registrations to the project site but if you want to contribute please send an e-mail to mailto:devel@lists.open80211s.org and we'll grant you access.
 
-h2. Release components
+## Release components
 
 You can fetch individual components from the following repositories:
 
@@ -36,11 +36,11 @@ You can fetch individual components from the following repositories:
 
 Or have "distro11s":https://github.com/cozybit/distro11s fetch them for you.
 
-h2. Notes
+## Notes
 
 * As usual, and until the 11s standard is ratified, we don't support backward compatibility.  If you decide to try this release you will need to update all the nodes in your mesh.
 
-h2. Thanks 
+## Thanks 
  
 * Thanks to those submitting bug reports (and even "fixes":http://open80211s.com/pipermail/devel/2011-August/000860.html!) via our mailing list.
 

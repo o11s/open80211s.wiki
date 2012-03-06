@@ -2,7 +2,7 @@ This page explains how to set up a mesh network using open80211s and a "supporte
 
 *Note:* at this time, this HOWTO assumes that you are not running a <code>[[WiFi]]</code> manager such as <code>[[NetworkManager]]</code>.  Please kill or otherwise stop <code>[[NetworkManager]]</code> or similar software before setting up your mesh interfaces or tell it to ignore the device that you plan to use for mesh.
 
-h3. Index
+### Index
   * "Software Requirements":/cozybit/open80211s/wiki/#pieces
      - "For Open Mesh":/cozybit/open80211s/wiki/#openpieces
      - "For Secured Mesh":/cozybit/open80211s/wiki/#secpieces
@@ -11,15 +11,15 @@ h3. Index
   * "Advanced Tinkering":/cozybit/open80211s/wiki/#advancedmesh
   * "Mesh Portal (MPP)":/cozybit/open80211s/wiki/#meshportal
 
-h2. Software Requirements #pieces
+## Software Requirements #pieces
 
 In order to set up a mesh you'll need the following tools: 
 
-h3. For Open Mesh #openpieces
+### For Open Mesh #openpieces
 
 An open mesh is one where all peers with compatible configuration are allowed to join the mesh.  Essentially this means that just the Mesh ID and the channel must match.
 
-h4. The kernel  #kernel
+#### The kernel  #kernel
 
 Get the wireless-testing kernel:
 <pre><code>
@@ -36,21 +36,21 @@ Configure the kernel including the <code>mac80211</code> stack with mesh capabil
 
 You also have the option of using "compat-wireless":http://linuxwireless.org/en/users/Download instead of building the kernel or you may also use the "2.6.26":http://git.kernel.org/?p=linux%2Fkernel%2Fgit%2Ftorvalds%2Flinux-2.6.git;a=summary or later mainline kernel.  Using wireless-testing is strongly recommended as it represents the latest development and driver support.
 
-h4. iw
+#### iw
 
 Follow the instructions at "iw documentation page":http://linuxwireless.org/en/users/Documentation/iw/ to build the latest version of <code>iw</code> from source or use a recent released version of <code>iw</code>.
 
-h3. For Secured Mesh #secpieces
+### For Secured Mesh #secpieces
 
 In a secured mesh, all peers must share a secret password.  Authentication is established via the Simultaneous Authentication of Equals protocol.  Key derivation and cipher suite negotiation is done via the Authenticated Mesh Peering Exchange.  Both protocols are specified in the 802.11s amendment.  
 
 In addition to the basement requirements above you will need the following: 
 
-h4. Kernel
+#### Kernel
 
 See "section #kernel":/cozybit/open80211s/wiki/this
 
-h4. authsae
+#### authsae
 
 Get our fork of authsae from here
 
@@ -72,7 +72,7 @@ ar rcs libsae.a ../common.o ../sae.o ../service.o ../ampe.o ../crypto/aes_siv.o
 gcc -o meshd-nl80211 meshd-nl80211.o nlutils.o -lsae -L../../openssl-1.0.0-beta2 -lnl -lnl-genl -lcrypto -L/usr/local/lib -L.
 </code></pre>
 
-h2. Open Mesh Setup #openmesh
+## Open Mesh Setup #openmesh
 
 Each mesh node needs to be configured as follows:
 
@@ -179,7 +179,7 @@ Each entry in the _mpath dump_ has several trailing fields after the destination
 
 Et voilà!
 
-h2. Secured Mesh Setup #secmesh
+## Secured Mesh Setup #secmesh
 
 Everything you need to create an authenticated mesh is listed in "Requirements":/cozybit/open80211s/wiki/#secpieces. <code>authsae</code> will handle all authentication and peering for us. 
 
@@ -222,7 +222,7 @@ Station 00:02:03:04:00:00 (on mesh0)
 	mesh plink:	ESTAB
 </code></pre>
 
-h2. Advanced Tinkering #advancedmesh
+## Advanced Tinkering #advancedmesh
 
 * You can modify the mesh path table with these commands:
   * _iw dev $MESH_IFACE mpath del $DST_ADDR_: to delete a mesh path entry.
@@ -254,7 +254,7 @@ The following mesh parameters can be inspected and set:
 * mesh_hwmp_preq_min_interval
 * mesh_hwmp_net_diameter_traversal_time
 
-h2. Wireshark
+## Wireshark
 
 "Patch":http://o11s.org/patches/wireshark/wireshark-1.3.2-mesh-support.patch "wireshark":http://www.wireshark.org/download/src/all-versions/wireshark-1.3.1.tar.gz and start analyzing traffic. ,,_Thanks to Steve Brown for porting this patch from an older version of wireshark_,,
 
@@ -268,7 +268,7 @@ Note that wireshark is of limited use on a secured mesh.  Just to give you an id
 
 In the above capture you can see some 'Malformed packets'.  These warning flags are triggered by the encrypted sections of SAE and AMPE frames.
 
-h2. Mesh Portal (MPP) #meshportal
+## Mesh Portal (MPP) #meshportal
 
 A Mesh Portal (MPP) provides the ability to bridge networks over a mesh.  Although the implementation of the full MPP specification detailed in the 802.11s draft has not yet been finished, an interesting intermediate step has been contributed that will be outlined here.
 

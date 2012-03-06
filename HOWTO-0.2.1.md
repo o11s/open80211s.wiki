@@ -4,7 +4,7 @@ This page explains how to set up a mesh network using open80211s and a "Airlink 
 
 
 
-h2. Getting all the pieces
+## Getting all the pieces
 
 
 
@@ -12,7 +12,7 @@ Each mesh node needs to be configured as follows:
 
 
 
-h3. The kernel
+### The kernel
 
 Get a kernel including the open80211s stack:
 
@@ -30,7 +30,7 @@ The o11s patches have are now included in compat-wireless so you have the option
 
 
 
-h2. iw
+## iw
 
 
 
@@ -42,7 +42,7 @@ Follow the instructions at "iw documentation page":http://linuxwireless.org/en/u
 
 
 
-h2. Testing
+## Testing
 
 * Boot several nodes with the compiled kernel and with _iw_ userspace tools properly installed.
 
@@ -190,7 +190,7 @@ Et voilà! But keep reading for...
 
 
 
-h2. Advanced Tinkering
+## Advanced Tinkering
 
 
 

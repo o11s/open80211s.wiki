@@ -6,7 +6,7 @@ The "cozybit":http://www.cozybit.com/ Wireless Mesh Live CD is a modified "Ubunt
 
 *Note*: if you are having trouble booting, press F6 after step 2 above to edit the command line.  Change the word <code>splash</code> to <code>nosplash</code> as the boot splashscreen causes problems on some PCs.
 
-h2. WLAN hardware
+## WLAN hardware
 
 The Wireless Mesh CD works with WLAN interfaces supported by:
 * the "B43 driver":http://linuxwireless.org/en/users/Drivers/b43
@@ -14,7 +14,7 @@ The Wireless Mesh CD works with WLAN interfaces supported by:
 
 Once you have booted, plug in your WLAN hardware (if applicable), open a terminal from the Applications->Accessories menu, and identify your hardware and its interfaces.
 
-h2. Bringing up a Mesh Point interface
+## Bringing up a Mesh Point interface
 
 For this example, we will assume that 'wmaster0' is the 'master' interface for your B43 or zd1211rw device.  Start by killing Network Manager:
 
@@ -52,7 +52,7 @@ or use "Zeroconf":http://en.wikipedia.org/wiki/Zeroconf to assign a random "Link
 sudo zcip -i mesh0
 </code></pre>
 
-h2. Try out the mesh
+## Try out the mesh
 
 Use additional Wireless Mesh Live CDs to boot up additional PCs and repeat the above steps (use unique IP addresses on the same subnet or 'zcip').  Now check that the PCs can ping each other over the mesh.  For example:
 

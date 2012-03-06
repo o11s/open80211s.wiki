@@ -1,8 +1,8 @@
 This page explains how to set up a simple static mesh network using open80211s and a "Airlink 101 USB wireless adapter, Model:AWLL3026":http://www.airlink101.com/products/awll3026.html.
 
-h2. Getting all the pieces
+## Getting all the pieces
 
-h3. The kernel
+### The kernel
 Get a kernel including the open80211s stack:
 <pre><code>
 $ git clone git://o11s.org/open80211s.git
@@ -10,16 +10,16 @@ $ git clone git://o11s.org/open80211s.git
 Configure the kernel including the <code>mac80211</code> stack and <code>zd1211-rw</code> driver (<code>CONFIG_ZD1211RW</code>, <code>CONFIG_MAC80211</code>). Compile and install. 
 
 Make sure <code>/lib/modules/${KERNEL_VERSION}/build/include</code> points to your kernel headers. This is necessary for pynl80211 to work.
-h3. pynl80211
+### pynl80211
 Get pynl80211:
 <pre><code>
 $ git-clone http://git.sipsolutions.net/pynl80211.git
 </code></pre>
 It is not necessary to compile it, but make sure that <code>wificonf.py</code> is in your <code>$PATH</code>.
-h3. iproute2
+### iproute2
 Get "iproute2-2.6.23":http://developer.osdl.org/dev/iproute2/download/iproute2-2.6.23.tar.bz2 and apply "the mesh support patch":http://o11s.org/patches/iproute2/iproute2-2.6.23-mesh-support-0.1.2.patch. Configure, compile, install.
 
-h2. Testing
+## Testing
 * Boot several nodes with the compiled kernel and tools.
 * Add a new mesh interface for the zd1211-rw device to each node with the pynl80211 utility: 
 <pre><code>
@@ -59,7 +59,7 @@ It is also possible to show and clear the mesh path table with the <code>show</c
 # arp -s <remote_ip_addr> <remote_mac_addr>
 </code></pre>
 
-h2. Mesh peer links
+## Mesh peer links
 You can see the mesh peer links table with
 <pre><code>
 # ip mshplink

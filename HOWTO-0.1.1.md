@@ -2,9 +2,9 @@ This page explains how to set up a simple static mesh network using open80211s a
 
 The is an *early development release*.  It may fry your microwave.  You have been warned.
 
-h2. Getting all the pieces
+## Getting all the pieces
 
-h3. The kernel
+### The kernel
 Get a kernel including the open80211s stack:
 <pre><code>
 $ git clone git://o11s.org/open80211s.git
@@ -12,16 +12,16 @@ $ git clone git://o11s.org/open80211s.git
 Configure the kernel including the <code>mac80211</code> stack and <code>zd1211-rw-mac80211</code> driver (<code>CONFIG_ZD1211RW_MAC80211</code>, <code>CONFIG_MAC80211</code>). Compile and install. 
 
 Make sure <code>/lib/modules/${KERNEL_VERSION}/build/include</code> points to your kernel headers. This is necessary for pynl80211 to work.
-h3. pynl80211
+### pynl80211
 Get pynl80211:
 <pre><code>
 $ git-clone http://git.sipsolutions.net/pynl80211.git
 </code></pre>
 It is not necessary to compile it, but make sure that <code>wificonf.py</code> is in your <code>$PATH</code>.
-h3. iproute2
+### iproute2
 Get "iproute2-2.6.23":http://developer.osdl.org/dev/iproute2/download/iproute2-2.6.23.tar.bz2 and apply "the mesh support patch":http://o11s.org/patches/iproute2/iproute2-2.6.23-mesh-support-0.1.1.patch. Configure, compile, install.
 
-h2. Testing
+## Testing
 * Boot several nodes with the compiled kernel and tools.
 * Add a new mesh interface for the zd1211-rw device to each node with the pynl80211 utility: 
 <pre><code>
@@ -61,5 +61,5 @@ It is also possible to show and clear the mesh path table with the <code>show</c
 # arp -s <remote_ip_addr> <remote_mac_addr>
 </code></pre>
 
-h2. Problems? Don't Panic!
+## Problems? Don't Panic!
 If you are corageous enough to test open80211s at this early stage of development but run into problems, please join the "open80211s devel mailing list":http://o11s.org/mailman/listinfo/devel and we will be glad to help you.

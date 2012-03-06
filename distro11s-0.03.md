@@ -1,8 +1,8 @@
-h2. distro11s-0.03
+## distro11s-0.03
 
 distro11s-0.03 is just tested on the zotacs.
 
-h2. CHANGES
+## CHANGES
 
 * Only somewhat related to distro11s, wireshark SVN now has support for lots of mesh features.
 
@@ -14,7 +14,7 @@ h2. CHANGES
 
 * iw supports setting the RANN announcement interval and setting the gateway bit in the RANN announcements.
 
-h2. KNOWN ISSUES
+## KNOWN ISSUES
 
 * Only one mesh gateway per mesh network is currently supported.
 

@@ -1,4 +1,4 @@
-h2. Installing libnl on qemu
+## Installing libnl on qemu
 
 You will need libnl installed correctly on your guest in order to run iw, wpa_supplicant, etc.  What worked for me:
 
@@ -28,7 +28,7 @@ make install
 
 Hmmm... apparently this needs to recompile a bunch of files and is taking a long time.  Well, this is a one time step so we can live with it.
 
-h2. Troubleshooting
+## Troubleshooting
 
 1. Seems to be a bug in libnl... If you get nl_sock redefinition errors, 
 
