@@ -204,3 +204,9 @@ dot11MeshGateAnnouncements OBJECT-TYPE
 	DEFVAL { false }
 	::= { dot11MeshSTAConfigEntry 16 }
 </pre></code>
+### mesh_rssi_threshold 
+<code><pre>
+Controls the establishment of peer links with a peer candidate by checking if 
+average signal strength of the candidate station satisfies the threshold.
+The default value is zero (0).
+</pre></code>
