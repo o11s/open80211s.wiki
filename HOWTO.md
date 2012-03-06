@@ -4,7 +4,7 @@ This page explains how to set up a mesh network using open80211s and a supported
 
 ## Software Requirements 
 
-In order to set up a mesh you'll need a kernel and a few packages.  Internally we use a master project ["distro11s"](https://git.github.com/cozybit/distro11s) that can build a full mesh node from the different repositories listed below.  You are welcome to try that.
+In order to set up a mesh you'll need a kernel and a few packages.  Internally we use a master project ["distro11s"](https://www.github.com/cozybit/distro11s) that can build a full mesh node from the different repositories listed below.  You are welcome to try that.
 
 Or you can fetch the different components individually:
 
