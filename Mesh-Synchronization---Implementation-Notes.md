@@ -1,6 +1,6 @@
-1. [[Specification|Mesh-Synchronization#wiki-spec]]
-2. [[Framework|Mesh-Synchronization#wiki-frmwk]]
-3. [[Offset Tracking|Mesh-Synchronization#wiki-track]]
+1. [[Specification|Mesh-Synchronization---Implementation-Notes#wiki-spec]]
+2. [[Framework|Mesh-Synchronization---Implementation-Notes#wiki-frmwk]]
+3. [[Offset Tracking|Mesh-Synchronization---Implementation-Notes#wiki-track]]
 
 
 ## [[Offset Tracking|Mesh-Synchronization#wiki-track]]
