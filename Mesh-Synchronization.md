@@ -2,6 +2,7 @@
 ## Where is it implemented
 ## How is it implemented
 ### Framework
+\[ P(E) = {n \choose k} p^k (1-p)^{ n-k} \]
 
 The 802.11s specification defines an extensible mesh synchronization framework.  To achieve this extensibility, the framework has been implemented using the common _operations table_ pattern frequently used in the kernel.
 
