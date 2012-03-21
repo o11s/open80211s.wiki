@@ -1,17 +1,16 @@
 1. [[Specification|Mesh-Synchronization---Implementation-Notes#wiki-spec]]
-2. [[Framework|Mesh-Synchronization---Implementation-Notes#wiki-frmwk]]
-3. [[Offset Tracking|Mesh-Synchronization---Implementation-Notes#wiki-track]]
-
-
-## [[Offset Tracking|Mesh-Synchronization#wiki-track]]
+2. [[Files|Mesh-Synchronization---Implementation-Notes#wiki-files]]
+3. [[Framework|Mesh-Synchronization---Implementation-Notes#wiki-frmwk]]
+4. [[Offset Tracking|Mesh-Synchronization---Implementation-Notes#wiki-track]]
 
 ## Where is it specified <a name="spec"></a>
 
 Mesh Synchronization is specified in the _IEEE 802.11_ Standard.  For our implementation, we've used **IEEE Draft P802.11-REVmbTM/D12, November 2011**.
 
-## Where is it implemented
+## Where is it implemented <a name=files></a>
 
-## How is it implemented
+There have been changes required to ```nl80211```, ```cfg80211``` and ```mac80211```.  But the bulk of the mesh synchronization takes place in ```net/mac80211/mesh_sync.c```.  This should be your starting point if you intend to review and/or extend this code.
+
 ## <a name=frmwk><a/>Framework
 
 The 802.11s specification defines an extensible mesh synchronization framework.  To achieve this extensibility, the framework has been implemented using the common _operations table_ pattern frequently used in the kernel.
