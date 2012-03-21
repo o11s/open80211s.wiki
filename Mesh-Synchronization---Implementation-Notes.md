@@ -119,13 +119,13 @@ TODO: example
 To introduce small TSF jumps, you can use the following syntax:
 
 ```
-echo +=000002000 > /debugfs/path/to/tsf
+echo +=000002000 > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/tsf
 ```
 
 or
 
 ```
-echo -=000002000 > /debugfs/path/to/tsf
+echo -=000002000 > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/tsf
 ```
 
 ## Credits <a name=credits></a>
