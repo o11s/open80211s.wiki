@@ -9,8 +9,9 @@
 7. [[Timing Reference|Mesh-Synchronization---Implementation-Notes#wiki-tref]]
 8. [[Drift Adjustment|Mesh-Synchronization---Implementation-Notes#wiki-drift]]
 9. [[Workqueue|Mesh-Synchronization---Implementation-Notes#wiki-work]]
-10. [[Testing|Mesh-Synchronization---Implementation-Notes#wiki-test]]
-11. [[Credits|Mesh-Synchronization---Implementation-Notes#wiki-credits]]
+10. [[```iw```|Mesh-Synchronization---Implementation-Notes#wiki-test]]
+11. [[Testing|Mesh-Synchronization---Implementation-Notes#wiki-test]]
+12. [[Credits|Mesh-Synchronization---Implementation-Notes#wiki-credits]]
 
 ## Where is it specified <a name="spec"></a>
 
@@ -113,13 +114,14 @@ Station 00:03:7f:10:4e:0c (on mesh0)
 	TDLS peer:		no
 
 ```
-## Testing <a name="test"></a>
-
-Neighbor offset synchronization is defined as the default mandatory synchronization method in order to enable minimal synchronization capabilities. A vendor may implement any synchronization method using this framework to meet special application needs. You could switch to vendor specific modes using (```vendor_sync```) option when joining the mesh .
+Neighbor offset synchronization is defined as the default mandatory synchronization method. A vendor may implement different synchronization method using this framework to meet special application needs. You could switch to vendor specific modes using (```vendor_sync```) option when joining the mesh .
 
 ```
 iw $MESH_IFACE mesh join $MESH_ID vendor_sync on
 ```
+
+## Testing <a name="test"></a>
+
 Testing synchronization can get tricky on a real mesh network.  To be able to test synchronization in a controlled environment, we modified the wireless driver simulator (```mac80211_hwsim```) to report TSF time based on the kernel high-resolution clock.  We also introduced the ability to independently change the offset of each radio instantiated by ```mac80211_hwsim``` so we could introduce drift and observe the mesh synchronization mechanism in action.
 
 We also introduced a new kernel configuration option ```CONFIG_MAC80211_VERBOSE_MESH_SYNC_DEBUG``` that will dump a lot real-time information about mesh synchronization.
