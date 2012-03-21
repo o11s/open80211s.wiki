@@ -1,6 +1,8 @@
-* [[Specification|Mesh-Synchronization#wiki-spec]]
-** [[Framework|Mesh-Synchronization#wiki-frmwk]]
-** [[Offset Tracking|Mesh-Synchronization#wiki-track]]
+# [[Specification|Mesh-Synchronization#wiki-spec]]
+
+## [[Framework|Mesh-Synchronization#wiki-frmwk]]
+
+## [[Offset Tracking|Mesh-Synchronization#wiki-track]]
 
 ## Where is it specified <a name="spec"></a>
 
