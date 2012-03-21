@@ -26,5 +26,8 @@ Per-peer offset tracking takes place inside ```mesh_sync_offset_rx_bcn_presp()``
 ```
 sta->t_offset = (t_offset + 7 * sta->t_offset)/8
 ```
+When you review the code you will surely be tempted to re-order some statements to optimize the offset calculations:  think twice before doing so.  In particular, you have to consider that any access to the ```sta``` pointer must take place within the ```rcu_read_lock/unlock``` section, and also one cannot call any functions that might sleep within that section.  That includes the evident ```spin_lock()``` calls but also the calls to the driver to get or set the TSF counter (```drv_get/set_tsf()```).
+
+
 
 ## Credits
