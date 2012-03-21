@@ -108,4 +108,4 @@ echo -=000002000 > /debugfs/path/to/tsf
 
 ## Credits <a name=credits></a>
 
-This work was a collaboration between Marco Porsch <marco.porsch_AT_etit.tu-chemnitz.de>, Pavel Zubarev <pavel.zubarev_AT_gmail.com> and the friendly folks for cozybit Inc.
+This work was a collaboration between Marco Porsch, Pavel Zubarev and the friendly folks at cozybit Inc.
