@@ -1,9 +1,14 @@
+## Table of Contents
+
 1. [[Specification|Mesh-Synchronization---Implementation-Notes#wiki-spec]]
 2. [[Files|Mesh-Synchronization---Implementation-Notes#wiki-files]]
 3. [[Framework|Mesh-Synchronization---Implementation-Notes#wiki-frmwk]]
 4. [[Offset Tracking|Mesh-Synchronization---Implementation-Notes#wiki-track]]
 5. [[Jitter Mitigation|Mesh-Synchronization---Implementation-Notes#wiki-jitter]]
 6. [[Locking|Mesh-Synchronization---Implementation-Notes#wiki-lock]]
+7. [[Workqueue|Mesh-Synchronization---Implementation-Notes#wiki-work]]
+8. [[Testing|Mesh-Synchronization---Implementation-Notes#wiki-test]]
+9. [[Credits|Mesh-Synchronization---Implementation-Notes#wiki-credits]]
 
 ## Where is it specified <a name="spec"></a>
 
@@ -63,13 +68,15 @@ In a different execution thread, every time a beacon is about to be sent, the fu
 
 Note that ```ifmsh->sync_offset_clockdrift_max``` is only incremented while ```ifmsh->adjusting_tbtt``` is zero, and only decremented (or reset to zero) when ```ifmsh->adjusting_tbtt`` is non-zero.
 
-## TSF Adjustment Workqueue
+## TSF Adjustment Workqueue <a name=work></a>
 
 ```mesh_sync_offset_adjust_tbtt()``` is invoked within an ```rcu_read``` section, and therefore it is not possible to make calls to the driver tsf functions from within that function.  To resolve this we use the mesh workqueue which is only scheduled if the function determines that a TSF adjustment is needed.
 
 The call that schedules the workqueue is ```c set_bit(MESH_WORK_DRIFT_ADJUST, &ifmsh->wrkq_flags);```.
 And the handler that is invoked when the work queue is scheduled is on that same file, ```c mesh_sync_offset_adjust_tbtt```.  The workqueue handler is scheduled in process context and therefore is allowed to make any driver calls it requires.
 
-## Credits
+## Testing <a name=test><a/>
+
+## Credits <a name=credits></a>
 
 This work was a collaboration between Marco Porsch <marco.porsch_AT_etit.tu-chemnitz.de>, Pavel Zubarev <pavel.zubarev_AT_gmail.com> and the friendly folks for cozybit Inc.
