@@ -108,6 +108,9 @@ Station 00:03:7f:10:4e:0c (on mesh0)
 
 TODO: Explain how to switch from default to vendor specific modes.
 
+```
+iw $MESH_IFACE mesh join $MESH_ID vendor_sync on
+```
 Testing synchronization can get tricky on a real mesh network.  To be able to test synchronization in a controlled environment, we modified the wireless driver simulator (```mac80211_hwsim```) to report TSF time based on the kernel high-resolution clock.  We also introduced the ability to independently change the offset of each radio instantiated by ```mac80211_hwsim``` so we could introduce drift and observe the mesh synchronization mechanism in action.
 
 We also introduced a new kernel configuration option ```CONFIG_MAC80211_VERBOSE_MESH_SYNC_DEBUG``` that will dump a lot real-time information about mesh synchronization.
