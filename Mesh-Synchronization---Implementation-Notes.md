@@ -70,7 +70,7 @@ Note that ```ifmsh->sync_offset_clockdrift_max``` is only incremented while ```i
 
 ## TSF Adjustment Workqueue <a name="work"></a>
 
-```mesh_sync_offset_adjust_tbtt()``` is invoked within an ```rcu_read``` section, and therefore it is not possible to make calls to the driver tsf functions from within that function.  To resolve this we use the mesh workqueue which is only scheduled if the function determines that a TSF adjustment is needed.
+The function ```mesh_sync_offset_adjust_tbtt()``` is invoked from within an ```rcu_read``` section, and therefore it is not possible to make calls to the driver tsf functions from within that function.  To resolve this we use the mesh workqueue which is only scheduled if the function determines that a TSF adjustment is needed.
 
 The call that schedules the workqueue is ```set_bit(MESH_WORK_DRIFT_ADJUST, &ifmsh->wrkq_flags);```.
 And the handler that is invoked when the work queue is scheduled is on that same file, ```mesh_sync_offset_adjust_tbtt```.  The workqueue handler is scheduled in process context and therefore is allowed to make any driver calls it requires.
