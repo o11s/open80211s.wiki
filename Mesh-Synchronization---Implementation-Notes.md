@@ -17,11 +17,11 @@
 
 Mesh Synchronization is specified in the _IEEE 802.11_ Standard.  For our implementation, we've used **IEEE Draft P802.11-REVmbTM/D12, November 2011**.
 
-## Where is it implemented <a name=files></a>
+## Where is it implemented <a name="files"></a>
 
 There have been changes required to ```nl80211```, ```cfg80211``` and ```mac80211```.  But the bulk of the mesh synchronization takes place in ```net/mac80211/mesh_sync.c```.  This should be your starting point if you intend to review and/or extend this code.
 
-## <a name=frmwk><a/>Framework
+## <a name="frmwk"><a/>Framework
 
 The 802.11s specification defines an extensible mesh synchronization framework.  To achieve this extensibility, the framework has been implemented using the common _operations table_ pattern frequently used in the kernel.
 
@@ -86,7 +86,7 @@ The function ```mesh_sync_offset_adjust_tbtt()``` is invoked from within an ```r
 The call that schedules the workqueue is ```set_bit(MESH_WORK_DRIFT_ADJUST, &ifmsh->wrkq_flags);```.
 And the handler that is invoked when the work queue is scheduled is on that same file, ```mesh_sync_offset_adjust_tbtt```.  The workqueue handler is scheduled in process context and therefore is allowed to make any driver calls it requires.
 
-## iw <a name='iw'></a>
+## iw <a name="iw"></a>
 
 You could view the timing offset (Toffset) of each peer by doing a station dump.
 ```
@@ -140,6 +140,6 @@ or
 echo -=000002000 > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/tsf
 ```
 
-## Credits <a name=credits></a>
+## Credits <a name="credits"></a>
 
 This work was a collaboration between Marco Porsch, Pavel Zubarev and the friendly folks at cozybit Inc.
