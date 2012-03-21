@@ -35,6 +35,8 @@ The functions will be called by the ```open80211s``` protocol at different times
 
 Per-peer offset tracking takes place inside ```mesh_sync_offset_rx_bcn_presp()```.  The function is passed an ```struct ieee80211_rx_status``` that contains a filed (```rx_status->mactime```) with the local tsf value recorded at the reception of the first symbol of the beacon.  If the beacon comes from a known station (either an established peer or a peer candidate), the ```t_offset``` for that station (```sta```) is recorded in ```sta->t_offset``.  
 
+Once the ```t_offset``` for a particular peer is known, the flag ```WLAN_STA_TOFFSET_KNOWN``` is set on the station so that the can be reported to userspace (e.g. ```iw```).
+
 ## <a name="jitter"></a> Jitter Mitigation
 
 Jitter mitigation is essential for the correct adjustment of clock drifts, but the 802.11 specification does not define any jitter mitigation method.  Instead, there is only an implicit reference to it.  See Section 13.13.2.2.3:
@@ -53,7 +55,14 @@ In our implementation, it was simpler to compensate for jitter in the ```t_offse
 
 When you review the code you will surely be tempted to re-order some statements to optimize the offset calculations:  think twice before doing so.  In particular, you have to consider that any access to the ```sta``` pointer must take place within the ```rcu_read_lock/unlock``` section, and also one cannot call any functions that might sleep within that section.  That includes the evident ```spin_lock()``` calls but also the calls to the driver to get or set the TSF counter (```drv_get/set_tsf()```).
 
-Once the ```t_offset``` for a particular peer is known, the flag ```WLAN_STA_TOFFSET_KNOWN``` is set on the station so that the can be reported to userspace (e.g. ```iw```).
+## <a name="lock"></a> Drift Adjustment
+
+The function ```mesh_sync_offset_rx_bcn_presp()``` will record the maximum drift for all the stations and store it in the mesh interface variable ```ifmsh->sync_offset_clockdrift_max```.  Note there is only one such variable per mesh interface, and it will store the maximum clock drift for all the stations at any given time.  This calculation is omitted when the node is adjusting its tbtt (i.e. when ``ifmsh->adjusting_tbtt``` is non-zero).
+
+In a different execution thread, every time a beacon is about to be sent, the function ```mesh_sync_offset_adjust_tbtt()``` will check if the ```sync_offset_clockdrift_max``` exceeds a certain threshold.  The specification does not mention this minimum adjustment threshold (```TBTT_MINIMUM_ADJUSTMENT```) but it is necessary to prevent TSF adjustments that are smaller than the minimum TSF adjustment latency.  We are currently using a value of \[ 10 \micro{}s\] for this threshold, and may probably have to be revisited in the future.
+
+* adjust_tbtt() - this is called immediately before a beacon is about to be transmitted.
+
 
 ### 
 
