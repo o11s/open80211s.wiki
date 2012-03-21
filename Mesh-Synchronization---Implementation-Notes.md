@@ -106,7 +106,7 @@ Station 00:03:7f:10:4e:0c (on mesh0)
 ```
 ## Testing <a name="test"></a>
 
-TODO: Explain how to switch from default to vendor specific modes.
+Neighbor offset synchronization is defined as the default mandatory synchronization method in order to enable minimal synchronization capabilities. A vendor may implement any synchronization method using this framework to meet special application needs. You could switch to vendor specific modes using (```vendor_sync```) option when joining the mesh .
 
 ```
 iw $MESH_IFACE mesh join $MESH_ID vendor_sync on
