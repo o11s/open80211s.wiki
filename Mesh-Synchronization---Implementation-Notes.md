@@ -35,10 +35,13 @@ Per-peer offset tracking takes place inside ```mesh_sync_offset_rx_bcn_presp()``
 
 ## <a name="track"></a> Jitter Mitigation
 
-The 802.11 specification does not describe any jitter mitigation mechanism, but some jitter compensation is essential for the correct adjustment of clock drifts.  Consider the following scenario:  
-1. two stations have absolutely no drift relative to each other.
-2. due to a small jitter in tsf measurements in the kernel, \[ T_{ClockDrift} \] can take any value of {-1, 0, 1}.
+Jitter mitigation is essential for the correct adjustment of clock drifts, but the 802.11 specification does not define any jitter mitigation method.  Instead, there is only an implicit reference to it.  See Section 13.13.2.2.3:
 
+> When the previous TClockDrift values have been **_stable_** for a neighbor mesh STA, the mesh STA may
+substitute the previous TClockDrift value for the TClockDrift value in the measurement procedure and process
+the step d), at the time of a TBTT of the neighbor STA, without receiving a Beacon frame.
+
+(The italics above are not on the original text)
 
 To compensate for jitter, subsequent offset measurements are averaged using the following formula:
 
