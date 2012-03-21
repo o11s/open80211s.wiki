@@ -89,6 +89,7 @@ And the handler that is invoked when the work queue is scheduled is on that same
 ## iw <a name="iw"></a>
 
 You could view the timing offset (Toffset) of each peer by doing a station dump.
+
 ```
 $ iw $MESH_IFACE station dump 
 Station 00:03:7f:10:4e:0c (on mesh0)
@@ -101,7 +102,7 @@ Station 00:03:7f:10:4e:0c (on mesh0)
 	tx failed:	0
 	signal:  	-38 dBm
 	signal avg:	-36 dBm
----->>	Toffset:	-4451259 us  <<-----
+	Toffset:	-4451259 us  <-------
 	tx bitrate:	1.0 MBit/s
 	mesh llid:	20314
 	mesh plid:	38652
@@ -111,7 +112,7 @@ Station 00:03:7f:10:4e:0c (on mesh0)
 	preamble:	long
 	WMM/WME:	yes
 	MFP:		no
-	TDLS peer:		no
+	TDLS peer:	no
 ```
 
 ```Toffset``` is only visible on stations whose offset is tracked.  On other stations, or if synchronization is disabled, the ```Toffset``` line is not shown by ```iw```.
