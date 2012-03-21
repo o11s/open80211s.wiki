@@ -7,9 +7,10 @@
 5. [[Jitter Mitigation|Mesh-Synchronization---Implementation-Notes#wiki-jitter]]
 6. [[Locking|Mesh-Synchronization---Implementation-Notes#wiki-lock]]
 7. [[Timing Reference|Mesh-Synchronization---Implementation-Notes#wiki-tref]]
-8. [[Workqueue|Mesh-Synchronization---Implementation-Notes#wiki-work]]
-9. [[Testing|Mesh-Synchronization---Implementation-Notes#wiki-test]]
-10. [[Credits|Mesh-Synchronization---Implementation-Notes#wiki-credits]]
+8. [[Drift Adjustment|Mesh-Synchronization---Implementation-Notes#wiki-drift]]
+9. [[Workqueue|Mesh-Synchronization---Implementation-Notes#wiki-work]]
+10. [[Testing|Mesh-Synchronization---Implementation-Notes#wiki-test]]
+11. [[Credits|Mesh-Synchronization---Implementation-Notes#wiki-credits]]
 
 ## Where is it specified <a name="spec"></a>
 
