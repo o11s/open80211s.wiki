@@ -114,11 +114,13 @@ Station 00:03:7f:10:4e:0c (on mesh0)
 	TDLS peer:		no
 
 ```
-Neighbor offset synchronization is defined as the default mandatory synchronization method. A vendor may implement different synchronization method using this framework to meet special application needs. You could switch to vendor specific modes using (```vendor_sync```) option when joining the mesh .
+Neighbor offset synchronization is defined as the default mandatory synchronization method. A vendor may implement different synchronization method using this framework to meet special application needs. To switch to vendor specific modes use the (```vendor_sync```) option when joining the mesh.
 
 ```
 iw $MESH_IFACE mesh join $MESH_ID vendor_sync on
 ```
+
+Currently this option just disables the default neighbor offset synchronization and prints messages to the kernel log when the different handlers are installed.  It is useful only for testing and as example code.
 
 ## Testing <a name="test"></a>
 
