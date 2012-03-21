@@ -2,6 +2,8 @@
 2. [[Files|Mesh-Synchronization---Implementation-Notes#wiki-files]]
 3. [[Framework|Mesh-Synchronization---Implementation-Notes#wiki-frmwk]]
 4. [[Offset Tracking|Mesh-Synchronization---Implementation-Notes#wiki-track]]
+5. [[Jitter Mitigation|Mesh-Synchronization---Implementation-Notes#wiki-jitter]]
+6. [[Locking|Mesh-Synchronization---Implementation-Notes#wiki-lock]]
 
 ## Where is it specified <a name="spec"></a>
 
@@ -33,7 +35,7 @@ The functions will be called by the ```open80211s``` protocol at different times
 
 Per-peer offset tracking takes place inside ```mesh_sync_offset_rx_bcn_presp()```.  The function is passed an ```struct ieee80211_rx_status``` that contains a filed (```rx_status->mactime```) with the local tsf value recorded at the reception of the first symbol of the beacon.  If the beacon comes from a known station (either an established peer or a peer candidate), the ```t_offset``` for that station (```sta```) is recorded in ```sta->t_offset``.  
 
-## <a name="track"></a> Jitter Mitigation
+## <a name="jitter"></a> Jitter Mitigation
 
 Jitter mitigation is essential for the correct adjustment of clock drifts, but the 802.11 specification does not define any jitter mitigation method.  Instead, there is only an implicit reference to it.  See Section 13.13.2.2.3:
 
@@ -43,9 +45,11 @@ the step d), at the time of a TBTT of the neighbor STA, without receiving a Beac
 
 (The italics above are not on the original text)
 
-To compensate for jitter, subsequent offset measurements are averaged using the following formula:
+In our implementation, it was simpler to compensate for jitter in the ```t_offset``` measurement that we record for each peer.  We do this using the following weighted average formula:
 
 \[ avg\_t\_offset_{n+1} = {T_{offset} + 7 * avg\_t\_offset_{n} \over 8} \]
+
+## <a name="lock"></a> Locking
 
 When you review the code you will surely be tempted to re-order some statements to optimize the offset calculations:  think twice before doing so.  In particular, you have to consider that any access to the ```sta``` pointer must take place within the ```rcu_read_lock/unlock``` section, and also one cannot call any functions that might sleep within that section.  That includes the evident ```spin_lock()``` calls but also the calls to the driver to get or set the TSF counter (```drv_get/set_tsf()```).
 
