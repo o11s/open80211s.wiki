@@ -1,6 +1,6 @@
 [[Framework|Mesh-Synchronization#wiki-frmwk]]
 
-[[Offset Tracking|Mesh-Synchronization#track]]
+[[Offset Tracking|Mesh-Synchronization#wiki-track]]
 
 ## Where is it specified
 
@@ -25,7 +25,7 @@ The functions will be called by the ```open80211s``` protocol at different times
 * adjust_tbtt() - this is called immediately before a beacon is about to be transmitted.
 * add_vendor_ie() - this is called every time a beacon or a peer link management frame is about to be transmitted.
 
-h2(#track). Offset tracking
+## <a name="track"></a> Offset tracking
 
 Per-peer offset tracking takes place inside ```mesh_sync_offset_rx_bcn_presp()```.  The function is passed an ```struct ieee80211_rx_status``` that contains a filed (```rx_status->mactime```) with the local tsf value recorded at the reception of the first symbol of the beacon.  If the beacon comes from a known station (either an established peer or a peer candidate), the ```t_offset``` for that station (```sta```) is recorded in ```sta->t_offset``.  To compensate for jitter, subsequent offset measurements are averaged using the following formula:
 
