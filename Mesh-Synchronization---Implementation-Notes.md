@@ -78,7 +78,7 @@ And the handler that is invoked when the work queue is scheduled is on that same
 
 ## iw <a name='iw'></a>
 
-You could view the timing offset (Toffset) of each peer by doing a station dump
+You could view the timing offset (Toffset) of each peer by doing a station dump.
 ```
 $ iw $MESH_IFACE station dump 
 Station 00:03:7f:10:4e:0c (on mesh0)
