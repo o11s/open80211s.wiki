@@ -3,7 +3,7 @@
 ## Where is it specified
 ## Where is it implemented
 ## How is it implemented
-.h1(#frmwk) Framework
+h2(#frmwk). Framework
 
 The 802.11s specification defines an extensible mesh synchronization framework.  To achieve this extensibility, the framework has been implemented using the common _operations table_ pattern frequently used in the kernel.
 
