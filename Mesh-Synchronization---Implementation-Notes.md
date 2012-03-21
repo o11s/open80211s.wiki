@@ -59,7 +59,7 @@ When you review the code you will surely be tempted to re-order some statements 
 
 The function ```mesh_sync_offset_rx_bcn_presp()``` will record the maximum drift for all the stations and store it in the mesh interface variable ```ifmsh->sync_offset_clockdrift_max```.  Note there is only one such variable per mesh interface, and it will store the maximum clock drift for all the stations at any given time.  This calculation is omitted when the node is adjusting its tbtt (i.e. when ``ifmsh->adjusting_tbtt``` is non-zero).
 
-In a different execution thread, every time a beacon is about to be sent, the function ```mesh_sync_offset_adjust_tbtt()``` will check if the ```sync_offset_clockdrift_max``` exceeds a certain threshold.  The specification does not mention this minimum adjustment threshold (```TBTT_MINIMUM_ADJUSTMENT```) but it is necessary to prevent TSF adjustments that are smaller than the minimum TSF adjustment latency.  We are currently using a value of \[ 10 \micro{}s\] for this threshold, and may probably have to be revisited in the future.
+In a different execution thread, every time a beacon is about to be sent, the function ```mesh_sync_offset_adjust_tbtt()``` will check if the ```sync_offset_clockdrift_max``` exceeds a certain threshold.  The specification does not mention this minimum adjustment threshold (```TBTT_MINIMUM_ADJUSTMENT```) but it is necessary to prevent TSF adjustments that are smaller than the minimum TSF adjustment latency.  We are currently using a value of \[ 10 \mu{}s\] for this threshold, and may probably have to be revisited in the future.
 
 * adjust_tbtt() - this is called immediately before a beacon is about to be transmitted.
 
