@@ -66,9 +66,9 @@ The function ```mesh_sync_offset_rx_bcn_presp()``` will record the maximum drift
 
 In a different execution thread, every time a beacon is about to be sent, the function ```mesh_sync_offset_adjust_tbtt()``` will check if the ```sync_offset_clockdrift_max``` exceeds a certain threshold.  The specification does not mention this minimum adjustment threshold (```TBTT_MINIMUM_ADJUSTMENT```) but it is necessary to prevent TSF adjustments that are smaller than the minimum TSF adjustment latency.  We are currently using a value of \[ 10 \mu{}s\] for this threshold, and may probably have to be revisited in the future.  This function is also responsible for determining if the adjustment is small enough to be applied all at once or gradually applied over several beacons.
 
-Note that ```ifmsh->sync_offset_clockdrift_max``` is only incremented while ```ifmsh->adjusting_tbtt``` is zero, and only decremented (or reset to zero) when ```ifmsh->adjusting_tbtt`` is non-zero.
+Note that ```ifmsh->sync_offset_clockdrift_max``` is only incremented while ```ifmsh->adjusting_tbtt``` is zero, and only decremented (or reset to zero) when ```ifmsh->adjusting_tbtt``` is non-zero.
 
-## TSF Adjustment Workqueue <a name=work></a>
+## TSF Adjustment Workqueue <a name="work"></a>
 
 ```mesh_sync_offset_adjust_tbtt()``` is invoked within an ```rcu_read``` section, and therefore it is not possible to make calls to the driver tsf functions from within that function.  To resolve this we use the mesh workqueue which is only scheduled if the function determines that a TSF adjustment is needed.
 
