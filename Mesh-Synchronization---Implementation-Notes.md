@@ -75,7 +75,31 @@ Note that ```ifmsh->sync_offset_clockdrift_max``` is only incremented while ```i
 The call that schedules the workqueue is ```c set_bit(MESH_WORK_DRIFT_ADJUST, &ifmsh->wrkq_flags);```.
 And the handler that is invoked when the work queue is scheduled is on that same file, ```c mesh_sync_offset_adjust_tbtt```.  The workqueue handler is scheduled in process context and therefore is allowed to make any driver calls it requires.
 
+## iw <a name='iw'></a>
+
+TODO: document new options, show new Toffset output
+
 ## Testing <a name=test><a/>
+
+Testing synchronization can get tricky on a real mesh network.  To be able to test synchronization in a controlled environment, we modified the wireless driver simulator (```mac80211_hwsim```) to report TSF time based on the kernel high-resolution clock.  We also introduced the ability to independently change the offset of each radio instantiated by ```mac80211_hwsim``` so we could introduce drift and observe the mesh synchronization mechanism in action.
+
+We also introduced a new kernel configuration option ```CONFIG_MAC80211_VERBOSE_MESH_SYNC_DEBUG``` that will dump a lot real-time information about mesh synchronization.
+
+Once you have convinced yourself that mesh synchronization works you can try it on real hardware.  To manually introduce drift you can use the new ```tsf``` control variable via debugfs.
+
+TODO: example
+
+To introduce small TSF jumps, you can use the following syntax:
+
+```
+echo +=000002000 > /debugfs/path/to/tsf
+```
+
+or
+
+```
+echo -=000002000 > /debugfs/path/to/tsf
+```
 
 ## Credits <a name=credits></a>
 
