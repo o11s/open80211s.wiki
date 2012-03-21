@@ -102,7 +102,7 @@ Station 00:03:7f:10:4e:0c (on mesh0)
 	tx failed:	0
 	signal:  	-38 dBm
 	signal avg:	-36 dBm
-	Toffset:	-4451259 us  <-------
+------>	Toffset:	-4451259 us  <------
 	tx bitrate:	1.0 MBit/s
 	mesh llid:	20314
 	mesh plid:	38652
@@ -115,7 +115,7 @@ Station 00:03:7f:10:4e:0c (on mesh0)
 	TDLS peer:	no
 ```
 
-```Toffset``` is only visible on stations whose offset is tracked.  On other stations, or if synchronization is disabled, the ```Toffset``` line is not shown by ```iw```.
+The ```Toffset: ...``` line is only visible on stations whose offset is tracked.  On other stations, or if synchronization is disabled, the line is not shown.
 
 Neighbor offset synchronization is defined as the default mandatory synchronization method. A vendor may implement different synchronization method using this framework to meet special application needs. To switch to vendor specific modes use the (```vendor_sync```) option when joining the mesh.
 
