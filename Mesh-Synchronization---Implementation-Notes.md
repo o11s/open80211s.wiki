@@ -78,8 +78,13 @@ And the handler that is invoked when the work queue is scheduled is on that same
 ## iw <a name='iw'></a>
 
 TODO: document new options, show new Toffset output
+```
+iw mesh0 station dump
+TODO: show new Toffset output
+```
+## Testing <a name="test"></a>
 
-## Testing <a name=test><a/>
+TODO: Explain how to switch from default to vendor specific modes.
 
 Testing synchronization can get tricky on a real mesh network.  To be able to test synchronization in a controlled environment, we modified the wireless driver simulator (```mac80211_hwsim```) to report TSF time based on the kernel high-resolution clock.  We also introduced the ability to independently change the offset of each radio instantiated by ```mac80211_hwsim``` so we could introduce drift and observe the mesh synchronization mechanism in action.
 
