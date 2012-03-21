@@ -31,7 +31,16 @@ The functions will be called by the ```open80211s``` protocol at different times
 
 ## <a name="track"></a> Offset tracking
 
-Per-peer offset tracking takes place inside ```mesh_sync_offset_rx_bcn_presp()```.  The function is passed an ```struct ieee80211_rx_status``` that contains a filed (```rx_status->mactime```) with the local tsf value recorded at the reception of the first symbol of the beacon.  If the beacon comes from a known station (either an established peer or a peer candidate), the ```t_offset``` for that station (```sta```) is recorded in ```sta->t_offset``.  To compensate for jitter, subsequent offset measurements are averaged using the following formula:
+Per-peer offset tracking takes place inside ```mesh_sync_offset_rx_bcn_presp()```.  The function is passed an ```struct ieee80211_rx_status``` that contains a filed (```rx_status->mactime```) with the local tsf value recorded at the reception of the first symbol of the beacon.  If the beacon comes from a known station (either an established peer or a peer candidate), the ```t_offset``` for that station (```sta```) is recorded in ```sta->t_offset``.  
+
+## <a name="track"></a> Jitter Mitigation
+
+The 802.11 specification does not describe any jitter mitigation mechanism, but some jitter compensation is essential for the correct adjustment of clock drifts.  Consider the following scenario:  
+1. two stations have absolutely no drift relative to each other.
+2. due to a small jitter in tsf measurements in the kernel, \[ T_{ClockDrift} \] can take any value of {-1, 0, 1}.
+
+
+To compensate for jitter, subsequent offset measurements are averaged using the following formula:
 
 \[ avg\_t\_offset_{n+1} = {T_{offset} + 7 * avg\_t\_offset_{n} \over 8} \]
 
