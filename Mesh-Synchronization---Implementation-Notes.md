@@ -61,7 +61,15 @@ In our implementation, it was simpler to compensate for jitter in the ```t_offse
 
 When you review the code you will surely be tempted to re-order some statements to optimize the offset calculations:  think twice before doing so.  In particular, you have to consider that any access to the ```sta``` pointer must take place within the ```rcu_read_lock/unlock``` section, and also one cannot call any functions that might sleep within that section.  That includes the evident ```spin_lock()``` calls but also the calls to the driver to get or set the TSF counter (```drv_get/set_tsf()```).
 
-## <a name="lock"></a> Drift Adjustment
+## <a name="tref"></a> Timing Reference
+
+The specification states that \[ T_{offset} \] should be computed by comparing the timestamps of received beacons with the "frame reception time" (see the definition of \[ T_r \] in 13.13.2.2.2).  The "frame reception time" can be interpreted in in multiple ways.
+
+In mac80211, the driver provides the ```mactime``` for each received frames, which is defined as the time the first data symbol of the frame hits the PHY.  But the timestamp and the ```mactime``` **don't correspond to the same instants in time**.  The timestamp of the beacon is defined as _"the time that the data symbol containing the first bit of the timestamp is transmitted to the PHY plus the transmitting STA's delays through its local PHY from the  MAC-PHY interface to its interface with the WM"_ (802.11 11.1.2)
+
+In other words, if two nodes had perfectly synchronized clocks, the difference between ```mactime``` and the beacon timestamp would not be zero.  This difference would depend on the beacon transmission rate, which should be constant for any given MBSS.  This constant error would have no effect in clock drift calculations, though, as it would be canceled out.
+
+## <a name="drift"></a> Drift Adjustment
 
 The function ```mesh_sync_offset_rx_bcn_presp()``` will record the maximum drift for all the stations and store it in the mesh interface variable ```ifmsh->sync_offset_clockdrift_max```.  Note there is only one such variable per mesh interface, and it will store the maximum clock drift for all the stations at any given time.  This calculation is omitted when the node is adjusting its tbtt (i.e. when ``ifmsh->adjusting_tbtt``` is non-zero).
 
