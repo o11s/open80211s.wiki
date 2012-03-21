@@ -78,7 +78,7 @@ And the handler that is invoked when the work queue is scheduled is on that same
 
 ## iw <a name='iw'></a>
 
-TODO: document new options, show new Toffset output
+You could view the timing offset (Toffset) of each peer by doing a station dump
 ```
 $ iw $MESH_IFACE station dump 
 Station 00:03:7f:10:4e:0c (on mesh0)
@@ -116,8 +116,6 @@ Testing synchronization can get tricky on a real mesh network.  To be able to te
 We also introduced a new kernel configuration option ```CONFIG_MAC80211_VERBOSE_MESH_SYNC_DEBUG``` that will dump a lot real-time information about mesh synchronization.
 
 Once you have convinced yourself that mesh synchronization works you can try it on real hardware.  To manually introduce drift you can use the new ```tsf``` control variable via debugfs.
-
-TODO: example
 
 To introduce small TSF jumps, you can use the following syntax:
 
