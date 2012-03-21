@@ -79,8 +79,29 @@ And the handler that is invoked when the work queue is scheduled is on that same
 
 TODO: document new options, show new Toffset output
 ```
-iw mesh0 station dump
-TODO: show new Toffset output
+$ iw $MESH_IFACE station dump 
+Station 00:03:7f:10:4e:0c (on mesh0)
+	inactive time:	356 ms
+	rx bytes:	28190450
+	rx packets:	696028
+	tx bytes:	497
+	tx packets:	7
+	tx retries:	1
+	tx failed:	0
+	signal:  	-38 dBm
+	signal avg:	-36 dBm
+	Toffset:	-4451259 us
+	tx bitrate:	1.0 MBit/s
+	mesh llid:	20314
+	mesh plid:	38652
+	mesh plink:	ESTAB
+	authorized:	yes
+	authenticated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:		no
+
 ```
 ## Testing <a name="test"></a>
 
