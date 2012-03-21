@@ -28,6 +28,8 @@ sta->t_offset = (t_offset + 7 * sta->t_offset)/8
 ```
 When you review the code you will surely be tempted to re-order some statements to optimize the offset calculations:  think twice before doing so.  In particular, you have to consider that any access to the ```sta``` pointer must take place within the ```rcu_read_lock/unlock``` section, and also one cannot call any functions that might sleep within that section.  That includes the evident ```spin_lock()``` calls but also the calls to the driver to get or set the TSF counter (```drv_get/set_tsf()```).
 
+Once the ```t_offset``` for a particular peer is known, the flag ```WLAN_STA_TOFFSET_KNOWN``` is set on the station so that the can be reported to userspace (e.g. ```iw```).
 
+### 
 
 ## Credits
