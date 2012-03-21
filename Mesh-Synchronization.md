@@ -1,8 +1,10 @@
-[[Framework|Mesh-Synchronization#wiki-frmwk]]
+* [[Specification|Mesh-Synchronization#wiki-spec]]
+** [[Framework|Mesh-Synchronization#wiki-frmwk]]
+** [[Offset Tracking|Mesh-Synchronization#wiki-track]]
 
-[[Offset Tracking|Mesh-Synchronization#wiki-track]]
+## Where is it specified <a name="spec"></a>
 
-## Where is it specified
+Mesh Synchronization is specified in the _IEEE 802.11_ Standard.  For our implementation, we've used **IEEE Draft P802.11-REVmbTM/D12, November 2011**.
 
 ## Where is it implemented
 
