@@ -73,7 +73,10 @@ In other words, if two nodes had perfectly synchronized clocks, the difference b
 
 Due to that, we have considered "frame reception time" to mean **the time at which the first bit of the time stamp is received**.  With this definition, \[ T_r \] becomes:
 
-\[ T_r = mactime + 24 { bytes from start of frame until timestamp } * { 8 bits \over 1 byte} \] 
+```c
+/* 24 bytes of header * 8 bits/byte * 10 Kbps/Mbps / rate in Kbps */
+t_r = rx_status->mactime + (24 * 8 * 10 / rate);
+```
 
 ## <a name="drift"></a> Drift Adjustment
 
