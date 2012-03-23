@@ -2,7 +2,7 @@
 
 ## hwsim
 
-1. Clone distro11s from "git://github.com/cozybit/distro11s.git"
+1. Clone distro11s from ```git://github.com/cozybit/distro11s.git```
 2. Patch the qemu package list file as indicated below: 
 ```	
 diff --git a/board/qemu/pkglist b/board/qemu/pkglist
