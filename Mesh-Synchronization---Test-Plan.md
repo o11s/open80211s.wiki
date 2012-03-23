@@ -84,21 +84,17 @@ Note that STA3 is not tracking Toffset of the other neighbors as it is using
 the (non-functional) vendor synchronization method.
 
 4. Monitor Toffset of all peers once a second
-
+```
 while true; do iw mesh0 station dump | grep -e Station -e Toffset; sleep 1; done
-
+```
 5. Introduce clock drift. To introduce small TSF drifts, you can use the following syntax:
-
 ```
 echo +=000002000 > /sys/kernel/debug/ieee80211/phy0/netdev\:$MESH_IFACE/tsf
 ```
-
 OR
-
 ```
 echo -=000002000 > /sys/kernel/debug/ieee80211/phy0/netdev\:$MESH_IFACE/tsf
 ```
-
 6. Observe that drift is countered
 
 ## TEST2.hwsim
