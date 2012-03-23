@@ -128,8 +128,6 @@ iperf -s
 iperf -s $STA1_IPADDR
 ```
 6. Switch back to terminal1, with iperf still running and observe Toffset values. 
-7. Confirm Toffset values are within TOFFSET_DELTA_MINIMUM1 range.
+7. Confirm Toffset values are within TOFFSET_DELTA_MAXIMUM range.
 
-TOFFSET_DELTA_MINIMUM is calculated to the number of microseconds corresponding
-to a drift of 0.1 PPM for the duration of the test.
-
+TOFFSET_DELTA_MAXIMUM is calculated to the 0.01% of the duration of the test, which maximum drift specified in the IEEE 802.11 Std (See Section 10.1.3.7, TSF timer accuracy).
