@@ -64,7 +64,6 @@ iw phy0 interface add $MESH_IFACE type mesh
 iw $MESH_IFACE set channel <$CHANNEL>
 ```
 2. Create two mesh networks.
-
 ```
 # On STA1 and STA2
 iw $MESH_IFACE mesh join $MESH_ID
