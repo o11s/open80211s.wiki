@@ -45,6 +45,10 @@ If not, you will need to cross-compile and install the following components:
 
 # Tests
 
+## TEST1
+
+Goal: Determine if mesh synchronization takes place between neighbors in different MBSSs.
+
 ## TEST1.hwsim
 
 This script brings up two mesh interfaces (mesh0 and mesh1) with
@@ -72,7 +76,7 @@ iw $MESH_IFACE mesh join $MESH_ID
 iw $MESH_IFACE mesh join $MESH_ID vendor_sync on
 ```
 
-3. Observe Toffsets of all neighbours of STA1 and STA2 at the output of iw station dump. 
+3. Observe Toffsets of all neighbors of STA1 at the output of iw station dump. 
 ```
 iw mesh0 station dump | grep -e Station -e Toff
 Station 00:03:7f:10:4e:0c (on mesh0)
@@ -80,9 +84,6 @@ Station 00:03:7f:10:4e:0c (on mesh0)
 Station 00:03:7f:10:4e:11 (on mesh0)
 	Toffset:	-29907799 us
 ```
-Note that STA3 is not tracking Toffset of the other neighbors as it is using
-the (non-functional) vendor synchronization method.
-
 4. Monitor Toffset of all peers once a second
 ```
 while true; do iw mesh0 station dump | grep -e Station -e Toffset; sleep 1; done
@@ -96,6 +97,10 @@ OR
 echo -=000002000 > /sys/kernel/debug/ieee80211/phy0/netdev\:$MESH_IFACE/tsf
 ```
 6. Observe that drift is countered
+
+## TEST2
+
+Goal: Verify that time synchronization is not affected by the presence of traffic.
 
 ## TEST2.hwsim
 
