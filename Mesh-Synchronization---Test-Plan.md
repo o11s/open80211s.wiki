@@ -4,7 +4,6 @@
 
 1. Clone distro11s from "git://github.com/cozybit/distro11s.git"
 2. Patch the qemu package list file as indicated below: 
-
 ```	
 diff --git a/board/qemu/pkglist b/board/qemu/pkglist
 index 740bef9..114a3b2 100644
@@ -18,7 +17,6 @@ index 740bef9..114a3b2 100644
  iw;git;http://git.sipsolutions.net/iw.git;master;
  authsae;git;git://github.com/cozybit/authsae.git;master;
 ```
-
 3. Fetch and build the code
 ```
 cd distro11s
@@ -44,6 +42,8 @@ If not, you will need to cross-compile and install the following components:
 2. iw: ```git://github.com/cozybit/iw```
 3. libnl: ```git://git.infradead.org/users/tgr/libnl.git```
 
+
+# Tests
 
 ## TEST1.hwsim
 
