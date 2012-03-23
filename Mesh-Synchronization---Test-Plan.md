@@ -108,7 +108,6 @@ offsets in the presence of data traffic.
 Requirements: Three target machines namely STA1, STA2 and STA3.
 
 1. Bring up mesh interfaces on targets as
-
 ```
 iw phy0 interface add $MESH_IFACE type mesh
 iw $MESH_IFACE set channel <$CHANNEL>
@@ -116,7 +115,6 @@ ifconfig $MESH_IFACE <$IP_ADDR>
 iw $MESH_IFACE mesh join $MESH_ID
 ```
 2. Run tsfdrift on one of the stations
-
 3. Display Toffset of all peers for every second.
 ```
 while true; do iw mesh0 station dump | grep -e Station -e Toffset; sleep 1; done
