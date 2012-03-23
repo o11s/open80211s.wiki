@@ -65,11 +65,15 @@ When you review the code you will surely be tempted to re-order some statements 
 
 ## <a name="tref"></a> Timing Reference
 
-The specification states that \[ T_{offset} \] should be computed by comparing the timestamps of received beacons with the "frame reception time" (see the definition of \[ T_r \] in 13.13.2.2.2).  The "frame reception time" can be interpreted in in multiple ways.
+The specification states that \[ T_{offset} \] should be computed by comparing the timestamps of received beacons with the "frame reception time" (see the definition of \[ T_r \] in 13.13.2.2.2).  But "frame reception" is an ambiguous term.
 
-In mac80211, the driver provides the ```mactime``` for each received frames, which is defined as the time the first data symbol of the frame hits the PHY.  But the timestamp and the ```mactime``` **don't correspond to the same instants in time**.  The timestamp of the beacon is defined as _"the time that the data symbol containing the first bit of the timestamp is transmitted to the PHY plus the transmitting STA's delays through its local PHY from the  MAC-PHY interface to its interface with the WM"_ (802.11 11.1.2)
+In mac80211, the driver provides the ```mactime``` for each received frames, which is defined as the time the first data symbol of the frame hits the PHY.  The timestamp and the ```mactime``` **do not correspond to the same instants in time**.  The timestamp of the beacon is defined as _"the time that the data symbol containing the first bit of the timestamp is transmitted to the PHY plus the transmitting STA's delays through its local PHY from the  MAC-PHY interface to its interface with the WM"_ (802.11 11.1.2)
 
-In other words, if two nodes had perfectly synchronized clocks, the difference between ```mactime``` and the beacon timestamp would not be zero.  This difference would depend on the beacon transmission rate, which should be constant for any given MBSS.  This constant error would have no effect in clock drift calculations, though, as it would be canceled out.
+In other words, if two nodes had perfectly synchronized clocks, the difference between ```mactime``` and the beacon timestamp would not be zero.  This difference would depend on the beacon transmission rate, which should be constant for any given MBSS.  This constant error would have no effect in clock drift calculations, though, as it would be canceled out.  But would impact other uses of mesh synchronization like MCCA or power save.
+
+Due to that, we have considered "frame reception time" to mean **the time at which the first bit of the time stamp is received**.  With this definition, \[ T_r \] becomes:
+
+\[ T_r = mactime + 24 { bytes from start of frame until timestamp } * { 8 bits \over 1 byte} \] 
 
 ## <a name="drift"></a> Drift Adjustment
 
