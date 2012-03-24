@@ -130,7 +130,7 @@ iperf -s
 ```
 5. Start iperf client on STA2 and STA3
 ```
-iperf -s $STA1_IPADDR
+iperf -c $STA1_IPADDR
 ```
 6. Switch back to terminal1, with iperf still running and observe Toffset values. 
 7. Confirm Toffset values are within TOFFSET_DELTA_MAXIMUM range.
