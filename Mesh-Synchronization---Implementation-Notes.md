@@ -4,14 +4,13 @@
 2. [[Files|Mesh-Synchronization---Implementation-Notes#wiki-files]]
 3. [[Framework|Mesh-Synchronization---Implementation-Notes#wiki-frmwk]]
 4. [[Offset Tracking|Mesh-Synchronization---Implementation-Notes#wiki-track]]
-5. [[Jitter Mitigation|Mesh-Synchronization---Implementation-Notes#wiki-jitter]]
-6. [[Locking|Mesh-Synchronization---Implementation-Notes#wiki-lock]]
-7. [[Timing Reference|Mesh-Synchronization---Implementation-Notes#wiki-tref]]
-8. [[Drift Adjustment|Mesh-Synchronization---Implementation-Notes#wiki-drift]]
-9. [[Workqueue|Mesh-Synchronization---Implementation-Notes#wiki-work]]
-10. [[<code>iw</code>|Mesh-Synchronization---Implementation-Notes#wiki-iw]]
-11. [[Testing|Mesh-Synchronization---Implementation-Notes#wiki-test]]
-12. [[Credits|Mesh-Synchronization---Implementation-Notes#wiki-credits]]
+5. [[Locking|Mesh-Synchronization---Implementation-Notes#wiki-lock]]
+6. [[Timing Reference|Mesh-Synchronization---Implementation-Notes#wiki-tref]]
+7. [[Drift Adjustment|Mesh-Synchronization---Implementation-Notes#wiki-drift]]
+8. [[Workqueue|Mesh-Synchronization---Implementation-Notes#wiki-work]]
+9. [[<code>iw</code>|Mesh-Synchronization---Implementation-Notes#wiki-iw]]
+10. [[Testing|Mesh-Synchronization---Implementation-Notes#wiki-test]]
+11. [[Credits|Mesh-Synchronization---Implementation-Notes#wiki-credits]]
 
 ## Where is it specified <a name="spec"></a>
 
@@ -30,34 +29,18 @@ The table is an array of ```struct ieee80211_mesh_sync_ops``` which provides def
 struct ieee80211_mesh_sync_ops {
         void (*rx_bcn_presp)(...);
         void (*adjust_tbtt)(...);
-        void (*add_vendor_ie)(...);
 };
 ```
 The functions will be called by the ```open80211s``` protocol at different times as required to track timing offset and correct drift.
 
 * rx_bcn_presp() - this is called every time a mesh beacon is received.  
 * adjust_tbtt() - this is called immediately before a beacon is about to be transmitted.
-* add_vendor_ie() - this is called every time a beacon or a peer link management frame is about to be transmitted.
 
 ## <a name="track"></a> Offset tracking
 
 Per-peer offset tracking takes place inside ```mesh_sync_offset_rx_bcn_presp()```.  The function is passed an ```struct ieee80211_rx_status``` that contains the field (```.mactime```) set to the local tsf value recorded at the reception of the first symbol of the beacon.  If the beacon comes from a known station (either an established peer or a peer candidate), the ```t_offset``` for that station (```sta```) is recorded in ```sta->t_offset``.  
 
 Once the ```t_offset``` for a particular peer is known, the flag ```WLAN_STA_TOFFSET_KNOWN``` is set on the station so that the can be reported to userspace (e.g. ```iw```).
-
-## <a name="jitter"></a> Jitter Mitigation
-
-Jitter mitigation is essential for the correct adjustment of clock drifts, but the 802.11 specification does not define any jitter mitigation method.  Instead, there is only an implicit reference to it.  See Section 13.13.2.2.3:
-
-> When the previous TClockDrift values have been **_stable_** for a neighbor mesh STA, the mesh STA may
-substitute the previous TClockDrift value for the TClockDrift value in the measurement procedure and process
-the step d), at the time of a TBTT of the neighbor STA, without receiving a Beacon frame.
-
-(The italics above are not on the original text)
-
-In our implementation, it was simpler to compensate for jitter in the ```t_offset``` measurement that we record for each peer.  We do this using the following weighted average formula:
-
-\[ avg\_t\_offset_{n+1} = {T_{offset} + 7 * avg\_t\_offset_{n} \over 8} \]
 
 ## <a name="lock"></a> Locking
 
@@ -80,11 +63,9 @@ t_r = rx_status->mactime + (24 * 8 * 10 / rate);
 
 ## <a name="drift"></a> Drift Adjustment
 
-The function ```mesh_sync_offset_rx_bcn_presp()``` will record the maximum drift for all the stations and store it in the mesh interface variable ```ifmsh->sync_offset_clockdrift_max```.  Note there is only one such variable per mesh interface, and it will store the maximum clock drift for all the stations at any given time.  This calculation is omitted when the node is adjusting its tbtt (i.e. when ``ifmsh->adjusting_tbtt``` is non-zero).
+The function ```mesh_sync_offset_rx_bcn_presp()``` will record the maximum drift for all the stations and store it in the mesh interface variable ```ifmsh->sync_offset_clockdrift_max```.  Note there is only one such variable per mesh interface, and it will store the maximum clock drift for all the stations at any given time.  
 
-In a different execution thread, every time a beacon is about to be sent, the function ```mesh_sync_offset_adjust_tbtt()``` will check if the ```sync_offset_clockdrift_max``` exceeds a certain threshold.  The specification does not mention this minimum adjustment threshold (```TBTT_MINIMUM_ADJUSTMENT```) but it is necessary to prevent TSF adjustments that are smaller than the minimum TSF adjustment latency.  We are currently using a value of \[ 10 \mu{}s\] for this threshold, and may probably have to be revisited in the future.  This function is also responsible for determining if the adjustment is small enough to be applied all at once or gradually applied over several beacons.
-
-Note that ```ifmsh->sync_offset_clockdrift_max``` is only incremented while ```ifmsh->adjusting_tbtt``` is zero, and only decremented (or reset to zero) when ```ifmsh->adjusting_tbtt``` is non-zero.
+In a different execution thread, every time a beacon is about to be sent, the function ```mesh_sync_offset_adjust_tbtt()``` will check if the ```sync_offset_clockdrift_max``` exceeds a certain threshold.  The specification does not mention this minimum adjustment threshold (```TBTT_MINIMUM_ADJUSTMENT```) but it is necessary to prevent TSF adjustments that are smaller than the minimum TSF adjustment latency.  We are currently using a value of \[ 10 \mu{}s\] for this threshold, and this may probably have to be revisited in the future.  This function is also responsible for determining if the adjustment is small enough to be applied all at once or gradually applied over several beacons.  When the adjustment is applied over several beacons, each correction is 0.04% of the beacon interval.  See [[the code here|https://github.com/cozybit/open80211s/blob/ft-mesh-sync-tmp/net/mac80211/mesh_sync.c#L46]].
 
 ## TSF Adjustment Workqueue <a name="work"></a>
 
