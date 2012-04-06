@@ -134,12 +134,11 @@ or
 echo -=000002000 > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/tsf
 ```
 
-## Known Issues
+## Known Issues <a name="known"></a>
 
 1. When testing on ```ath9k``` hardware we have observed sporadic TSF resets.  Apparently this is caused by a [known ath9k issue](www.spinics.net/lists/linux-wireless/msg65927.html) that is not fully resolved.  When that happens, you might see the following error in your kernel logs: "Failed to stop TX DMA, queues=0x001!".  Our implementation of the mesh synchronization algorithm detects that situation and adjusts the Toffset setpoint accordingly.
 
-2. The TSF adjustment latency has been measured to be around 2-3 microseconds and this provokes an overcorrection in TSF.  To counter this effect, we introduced a constant margin correction to the setpoint: 
-https://github.com/cozybit/open80211s/commit/0d13e45a1d158ed270ad5cecb62507d8e6e0499c  This latency may vary across different platforms, and maybe the correction may need to be tuned.
+2. The TSF adjustment latency has been measured to be around 2-3 microseconds and this provokes an overcorrection in TSF.  To counter this effect, we introduced a constant margin correction to the setpoint (see this [commit](https://github.com/cozybit/open80211s/commit/0d13e45a1d158ed270ad5cecb62507d8e6e0499c))  This latency may vary across different platforms, and maybe the correction may need to be tuned.
 
 3. Currently only neighbors in the current MBSS are tracked.  See [this issue](https://github.com/cozybit/open80211s/issues/10)
 
