@@ -3,7 +3,9 @@
 1. [[Specification|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-spec]]
 2. [[Files|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-files]]
 3. [[HT Protection|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-protection]]
-3. [[Basic Rates|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-basic]]
+4. [[Basic Rates|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-basic]]
+5. [[Peering|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-peering]]
+5. [[Testing|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-testing]]
 
 ## Where is it specified <a name="spec"></a>
 
@@ -20,9 +22,46 @@ Currently, we support only two protection modes
 2. no-protection mode - this is the default protection mode when a mesh starts. This is selected when all our established stations are HT supported.
 
 Protection mode has to be determined at two check points,
-* When a new peer joins the mesh
-* When a peer leaves the mesh
 
- ## Basic rates <a name="basic"></a>
+* When a new peer joins the mesh.
+* When a peer leaves the mesh.
 
-Section 13.2.3 of IEEE 80211s standard requires BSSBasicRateSet of mesh nodes to be identical to establish peer link. Mesh uses mandatory rates as default basic rates and advertises them in Information Elements
+## Basic Rates <a name="basic"></a>
+
+Section 13.2.3 of IEEE 80211s standard requires BSSBasicRateSet of mesh nodes to be identical to establish peer link. Mesh uses mandatory rates as default basic rates and advertises them in their Rate Information Elements. 
+
+XXX: show a wireshark capture with basic rates advertised?
+
+## Peering <a name="peering"></a>
+
+ Basic rates are checked during peering. BSSBasicRateSet has to match between mesh nodes to establish peer link. Now with non-HT mixed mode protection enabled, peering is allowed between HT and non-HT. However, between two HT stations, peering is disallowed if there is channel type mismatch as HT-mixed mode protection is not yet implemented.
+
+## Testing <a name="testing"></a>
+
+ To be able to test BSSBasicRateSet mismatch, you would need the patch "Allow user to configure basic rates when joining" from the branch <a href=https://github.com/cozybit/open80211s/tree/ft-ht-prot-complete>ft-ht-prot-complete</a>. This will allow basic rates to be configured when joining a mesh. 
+
+To join a mesh named bazooka with basic rates 2, 5.5 and 11 Mbps, you can use the following syntax:
+
+```
+iw mesh0 mesh join bazooka basic-rates 2,5.5,11
+```
+
+ To measure the performance with HT protection implemented for mesh, you could perform the following simple test.
+
+Goal:
+
+Better throughput fairness for non-HT stations over that of non-protected HT transmissions. 
+
+Setup:
+
+Three mesh nodes, namely A,B and C are required. Configure mesh nodes such that A and B are HT enabled while C operates as a non-HT station. Now join the three mesh nodes to form a mesh network. 
+
+Description:
+
+Measure the throughput rate between HT and non-HT stations when there is traffic flowing between HT stations. Compare the throughput measured with a same experiment repeated without HT protection.
+
+Results:
+
+We observed fairness is achieved between HT and non-HT stations. 
+
+XXX: Attach a plot comparing throughput with and without HT-protection
