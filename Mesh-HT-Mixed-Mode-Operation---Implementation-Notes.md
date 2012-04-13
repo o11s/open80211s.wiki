@@ -4,6 +4,7 @@
 2. [[Files|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-files]]
 3. [[HT Protection|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-protection]]
 4. [[Basic Rates|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-basic]]
+4. [[Basic MCS Set|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-basicmcs]]
 5. [[Peering|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-peering]]
 6. [[Testing|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-testing]]
 7. [[Limitations|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-limitations]]
@@ -57,6 +58,16 @@ iw mesh0 mesh join bazooka basic-rates 2,5.5,11
 ```
 
 XXX: show a wireshark capture with basic rates advertised?
+
+## Basic MCS Set <a name="basic-mcs"></a>
+
+ For two HT mesh STAs to peer, their advertised BSSBasicMCSSets must match. In open80211s the default set is chosen as 0xff, the mandatory phy rate bitmask. To configure a custom BSSBasicMCSSet, use the debugfs interface:
+
+```
+echo 0xdeadbeef > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/basic_mcs
+```
+
+Unsupported rates will be masked out, and the resulting set copied to ```vif->bss_conf.basic_mcs_set``` and advertised in the HT Operation IE.
 
 ## Peering <a name="peering"></a>
 
