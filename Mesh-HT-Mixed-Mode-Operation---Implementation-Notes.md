@@ -17,7 +17,8 @@ Changes have be made to ```nl80211```, ```cfg80211``` and ```mac80211```. ```net
 
 ## Protection mode <a name="protection"></a>
 
-Currently, we support only two protection modes 
+Protection mode selection takes place inside ```mesh_set_ht_prot_mode()```. The function iterates through all station entries in its ```sta_list``` and sets a flag ```non_ht_sta``` on seeing any non-HT station that has ESTAB any link with us. Currently, we support only two protection modes 
+
 1. non-HT mixed mode - this is selected when we see any of our established stations doesn't support HT
 2. no-protection mode - this is the default protection mode when a mesh starts. This is selected when all our established stations are HT supported.
 
@@ -26,6 +27,16 @@ Protection mode has to be determined at two check points,
 * When a new peer joins the mesh.
 * When a peer leaves the mesh.
 
+Only way to determine the current protection mode in operation is via dmesg.
+
+```
+dmesg | grep protection
+
+XXX: dmesg output comes here
+```
+
+Note: This function don't determine protection mode, if the node doesn't support HT. The function silently returns to the caller.
+ 
 ## Basic Rates <a name="basic"></a>
 
 Section 13.2.3 of IEEE 80211s standard requires BSSBasicRateSet of mesh nodes to be identical to establish peer link. Mesh uses mandatory rates as default basic rates and advertises them in their Rate Information Elements. 
@@ -48,19 +59,21 @@ iw mesh0 mesh join bazooka basic-rates 2,5.5,11
 
  To measure the performance with HT protection implemented for mesh, you could perform the following simple test.
 
-Goal:
+###Goal:
 
 Better throughput fairness for non-HT stations over that of non-protected HT transmissions. 
 
-Setup:
+###Setup:
 
 Three mesh nodes, namely A,B and C are required. Configure mesh nodes such that A and B are HT enabled while C operates as a non-HT station. Now join the three mesh nodes to form a mesh network. 
 
-Description:
+XXX: setup diagram comes here
+
+###Description:
 
 Measure the throughput rate between HT and non-HT stations when there is traffic flowing between HT stations. Compare the throughput measured with a same experiment repeated without HT protection.
 
-Results:
+###Results:
 
 We observed fairness is achieved between HT and non-HT stations. 
 
