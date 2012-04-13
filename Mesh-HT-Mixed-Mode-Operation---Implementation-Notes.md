@@ -5,7 +5,8 @@
 3. [[HT Protection|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-protection]]
 4. [[Basic Rates|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-basic]]
 5. [[Peering|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-peering]]
-5. [[Testing|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-testing]]
+6. [[Testing|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-testing]]
+7. [[Limitations|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-limitations]]
 
 ## Where is it specified <a name="spec"></a>
 
@@ -100,6 +101,10 @@ Measure the throughput rate between HT and non-HT stations when there is traffic
 
 ####Results:
 
-We observed fairness is given between HT and non-HT stations transmissions. Packet loss between HT transmissions is considerably reduced. Packet loss (~20%) as upper bound is observed with no HT protections. After implementing HT protections, packet loss of 0.8% is measured as the upper bound. 
+We observed fairness is given between HT and non-HT stations transmissions. See the graph below. Packet loss between HT transmissions is considerably reduced. Packet loss (~20%) as upper bound is observed with no HT protections. After implementing HT protections, packet loss of 0.8% is measured as the upper bound. 
 
 ![HT protection performance plot](measure-HTprotection-performance.png)
+
+## Limitations <a name="limitations"></a>
+
+* Currently, we consider only ESTABLISHED stations when determining the HT protection mode.
