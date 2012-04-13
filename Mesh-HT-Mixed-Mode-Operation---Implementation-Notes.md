@@ -41,33 +41,50 @@ $ dmesg | grep -e protection -e nonHT
 XXX: output from zotacs?
 ```
 
-Note: This function doesn't determine protection mode, if the station itself doesn't support HT. The function silently returns to the caller.
+###Note: This function doesn't determine protection mode, if the station itself doesn't support HT. The function silently returns to the caller.
  
 ## Basic Rates <a name="basic"></a>
 
-Section 13.2.3 of IEEE 80211s standard requires BSSBasicRateSet of mesh nodes to be identical to establish peer link. Mesh uses mandatory rates as default basic rates and advertises them in their Rate Information Elements. 
+Section 13.2.3 of IEEE 80211s standard requires BSSBasicRateSet of mesh nodes to be identical to establish peer link. The utility function ```ieee80211_sta_get_rates``` is modified to get the basic rates. Mesh uses mandatory rates,```ieee80211_mandatory_rates()```, as default basic rates and advertises them in their Rate Information Elements. 
 
-XXX: show a wireshark capture with basic rates advertised?
-
-## Peering <a name="peering"></a>
-
- Basic rates are checked during peering. BSSBasicRateSet has to match between mesh nodes to establish peer link. Now with non-HT mixed mode protection enabled, peering is allowed between HT and non-HT. However, between two HT stations, peering is disallowed if there is channel type mismatch as HT-mixed mode protection is not yet implemented.
-
-## Testing <a name="testing"></a>
-
- To be able to test BSSBasicRateSet mismatch, you would need the patch "Allow user to configure basic rates when joining" from the branch <a href=https://github.com/cozybit/open80211s/tree/ft-ht-prot-complete>ft-ht-prot-complete</a>. This will allow basic rates to be configured when joining a mesh. 
-
-To join a mesh named bazooka with basic rates 2, 5.5 and 11 Mbps, you can use the following syntax:
+Users could configure the basic rates when they join a mesh. To join a mesh named bazooka with basic rates 2, 5.5 and 11 Mbps, you could use the following syntax:
 
 ```
 iw mesh0 mesh join bazooka basic-rates 2,5.5,11
 ```
 
+XXX: show a wireshark capture with basic rates advertised?
+
+## Peering <a name="peering"></a>
+
+ BSSBasicRateSet has to match between mesh nodes to establish a peer link. Now, with non-HT mixed mode protection enabled, peering is allowed between HT and non-HT stations. However, between two HT stations, peering is disallowed if there is channel type mismatch as HT-mixed mode protection is not yet implemented.
+
+## Testing <a name="testing"></a>
+
+###BSSBasicRate mismatch check
+
+ To be able to test if peer links are established only when the BSSBasicRateSet is matched, you could follow the simple test. 
+
+ Three mesh nodes, namely A, B and C, with same mesh profile are needed. Configure the basic rates on mesh stations when you join them. Two stations (A and B) uses same basic rates while the third station, C, is configured with a different basic rate than the other. 
+
+ ```
+(on STA A)
+ iw mesh0 mesh join bazooka basic-rates 1,2
+(on STA B)
+ iw mesh0 mesh join bazooka basic-rates 1,2
+(on STA C)
+ iw mesh0 mesh join bazooka basic-rates 2,5.5
+ ```
+ Expect to see a peer link is established between stations A and B while C is left out.
+
+ 
+###Performance with HT protection
+
  To measure the performance with HT protection implemented for mesh, you could perform the following simple test.
 
 ###Goal:
 
-Better throughput fairness for non-HT stations over that of non-protected HT transmissions. 
+Better throughput fairness observed for non-HT stations over that of non-protected HT transmissions. 
 
 ###Setup:
 
@@ -77,10 +94,10 @@ XXX: setup diagram comes here
 
 ###Description:
 
-Measure the throughput rate between HT and non-HT stations when there is traffic flowing between HT stations. Compare the throughput measured with a same experiment repeated without HT protection.
+Measure the throughput rate between HT and non-HT stations when there is traffic flowing between HT stations. Compare the throughput measured with a similar experiment repeated without HT protection.
 
 ###Results:
 
-We observed fairness is achieved between HT and non-HT stations. 
+We observed throughput fairness is achieved between HT and non-HT stations. 
 
 XXX: Attach a plot comparing throughput with and without HT-protection
