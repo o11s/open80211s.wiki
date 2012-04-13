@@ -41,7 +41,9 @@ $ dmesg | grep -e protection -e nonHT
 XXX: output from zotacs?
 ```
 
-###Note: This function doesn't determine protection mode, if the station itself doesn't support HT. The function silently returns to the caller.
+###Note: 
+
+This function doesn't determine protection mode, if the station itself doesn't support HT. The function silently returns to the caller.
  
 ## Basic Rates <a name="basic"></a>
 
