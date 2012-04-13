@@ -86,18 +86,18 @@ XXX: show a wireshark capture with basic rates advertised?
 
 Better throughput fairness observed for non-HT stations over that of non-protected HT transmissions. 
 
-###Setup:
+####Setup:
 
 Three mesh nodes, namely A,B and C are required. Configure mesh nodes such that A and B are HT enabled while C operates as a non-HT station. Now join the three mesh nodes to form a mesh network. 
 
 XXX: setup diagram comes here
 
-###Description:
+####Description:
 
 Measure the throughput rate between HT and non-HT stations when there is traffic flowing between HT stations. Compare the throughput measured with a similar experiment repeated without HT protection.
 
-###Results:
+####Results:
 
-We observed throughput fairness is achieved between HT and non-HT stations. 
+We observed fairness is given between HT and non-HT stations transmissions. Packet loss between HT transmissions is considerably reduced. Packet loss (~20%) as upper bound is observed with no HT protections. After implementing HT protections, packet loss of 0.8% is measured as the upper bound. 
 
 XXX: Attach a plot comparing throughput with and without HT-protection
