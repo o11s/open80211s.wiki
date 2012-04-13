@@ -119,3 +119,4 @@ We observed fairness is given between HT and non-HT stations transmissions. See 
 ## Limitations <a name="limitations"></a>
 
 * Currently, we consider only ESTABLISHED stations when determining the HT protection mode.
+* HT protection and basic rate checking is currently being implemented in the secure mesh counterpart, [authsae](https://github.com/cozybit/authsae).
