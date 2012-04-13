@@ -30,12 +30,18 @@ Protection mode has to be determined at two check points,
 Only way to determine the current protection mode in operation is via dmesg.
 
 ```
-dmesg | grep protection
+$ dmesg | grep -e protection -e nonHT
+[  857.303489] mesh_plink 42:00:00:00:00:00: nonHT sta (42:00:00:00:04:00) is present
+[  857.303496] mesh_plink 42:00:00:00:00:00: protection mode changed to 3
+[  857.303796] mesh_plink 42:00:00:00:01:00: nonHT sta (42:00:00:00:04:00) is present
+[  857.303804] mesh_plink 42:00:00:00:01:00: protection mode changed to 3
+--->[  874.007964] mesh_plink 42:00:00:00:00:00: protection mode changed to 0 <--- nonHT station leaves mesh
+[  874.012593] mesh_plink 42:00:00:00:01:00: protection mode changed to 0
 
-XXX: dmesg output comes here
+XXX: output from zotacs?
 ```
 
-Note: This function don't determine protection mode, if the node doesn't support HT. The function silently returns to the caller.
+Note: This function doesn't determine protection mode, if the station itself doesn't support HT. The function silently returns to the caller.
  
 ## Basic Rates <a name="basic"></a>
 
