@@ -69,6 +69,8 @@ echo 0xdeadbeef > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/basic_mcs
 
 Unsupported rates will be masked out, and the resulting set copied to ```vif->bss_conf.basic_mcs_set``` and advertised in the HT Operation IE.
 
+NOTE: when configuring the MCS set, the user enters the set in big-endian notation. This is then converted to little-endian byte order before being stored in the kernel and transmitted.
+
 ## Peering <a name="peering"></a>
 
  BSSBasicRateSet has to match between mesh nodes to establish a peer link. Now, with non-HT mixed mode protection enabled, peering is allowed between HT and non-HT stations. However, between two HT stations, peering is disallowed if there is channel type mismatch as HT-mixed mode protection is not yet implemented.
