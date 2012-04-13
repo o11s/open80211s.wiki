@@ -92,7 +92,7 @@ Better throughput fairness observed for non-HT stations over that of non-protect
 
 Three mesh nodes, namely A,B and C are required. Configure mesh nodes such that A and B are HT enabled while C operates as a non-HT station. Now join the three mesh nodes to form a mesh network. 
 
-XXX: setup diagram comes here
+![setup for the HT protection performance](measuring-prot-perf-setup.png)
 
 ####Description:
 
@@ -103,4 +103,3 @@ Measure the throughput rate between HT and non-HT stations when there is traffic
 We observed fairness is given between HT and non-HT stations transmissions. Packet loss between HT transmissions is considerably reduced. Packet loss (~20%) as upper bound is observed with no HT protections. After implementing HT protections, packet loss of 0.8% is measured as the upper bound. 
 
 ![HT protection performance plot](measure-HTprotection-performance.png)
-XXX: Attach a plot comparing throughput with and without HT-protection
