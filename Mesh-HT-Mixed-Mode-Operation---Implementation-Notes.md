@@ -55,9 +55,9 @@ Users could configure the basic rates via debugfs:
 ```
 echo 11 > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/basic_rates
 ```
-###Snapshot of wireshark showing basic rates advertised in mesh rate IEs
+###Snapshot of wireshark showing custom basic rates advertised in mesh rate IEs
 
-![Snapshot of wireshark showing basic rates advertised in mesh IEs](wireshark-capture-basic-rates.png)
+![Snapshot of wireshark showing basic rates advertised in mesh IEs](wireshark-capture-basic-custom.png)
 
 ## Basic MCS Set <a name="basicmcs"></a>
 
@@ -123,4 +123,4 @@ We observed fairness is given between HT and non-HT stations transmissions. See 
 * Currently, we consider only ESTABLISHED stations when determining the HT protection mode.
 * When configuring the BSSBasicRateSet or BSSBasicMCSSet through debugfs, we currently can't mask out unsupported rates. This is due to the way the open80211s stack and channel selection interact. More effort is required to fix this, and will be addressed in a future patch. This bug also currently prevents an nl80211 interface for configuring the basic rate sets when joining a mesh.
 * HT protection and basic rate checking is currently being implemented in the secure mesh counterpart, [authsae](https://github.com/cozybit/authsae).
-* Configuring RateSet could only be done on a running mesh.
+* Configuring RateSets may only be done on a running mesh, otherwise RateSets will be initialized to default values on ```iw mesh join```.
