@@ -20,11 +20,11 @@ Changes have be made to ```nl80211```, ```cfg80211``` and ```mac80211```. ```net
 
 ## The Code <a name="code"></a>
 
-Grab the patches from the [**ft-ht-prot-release** integration branch in the open80211s repo](https://github.com/cozybit/open80211s/tree/ft-ht-prot-release).
+Grab the patches from the [**ft-ht-prot-release** integration branch in the open80211s repo](https://github.com/cozybit/open80211s/tree/rel-ht-prot).
 
 ## Protection mode <a name="protection"></a>
 
-Protection mode selection takes place inside ```mesh_set_ht_prot_mode()```. This function iterates through all station entries in its ```sta_list```, looks for any non-HT station that are in ESTAB. Currently, only two protection modes are supported:
+Protection mode selection takes place inside ```mesh_set_ht_prot_mode()```. This function iterates through all mesh peers in its ```sta_list``` and looks for any non-HT station. Currently, only two protection modes are supported:
 
 1. non-HT mixed mode - this is the default protection mode when a mesh starts. This is selected when any mesh peers do not support HT.
 2. no-protection mode -  this is selected when all peers support HT.
@@ -34,7 +34,7 @@ Protection mode has to be determined at two check points,
 * When a new peer joins the mesh.
 * When a peer leaves the mesh.
 
-Only way to determine the current protection mode in operation is via ```dmesg```.
+Add CONFIG_MAC80211_VERBOSE_MPL_DEBUG=y to your kernel .config to see mesh peering debug messages. Then determine the current protection mode in operation via ```dmesg```.
 
 ```
 $ dmesg | grep -e protection -e nonHT
@@ -55,6 +55,9 @@ Users may configure the basic rates via debugfs:
 ```
 echo 11 > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/basic_rates
 ```
+
+Where "11" is a hexadecimal bitmap of desired basic rates.
+
 ###Snapshot of wireshark showing custom basic rates advertised in mesh rate IEs
 
 ![Snapshot of wireshark showing basic rates advertised in mesh IEs](wireshark-capture-basic-custom.png)
@@ -64,9 +67,10 @@ echo 11 > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/basic_rates
  For two HT mesh STAs to peer, their advertised BSSBasicMCSSets must match. In open80211s the default set is chosen as 0xff, the mandatory phy rate bitmask. To configure a custom BSSBasicMCSSet, use the debugfs interface:
 
 ```
-echo 0xdeadbeef > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/basic_mcs
+echo deadbeef > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/basic_mcs
 ```
 
+Where "deadbeef" is a hexadecimal bitmap of desired basic MCS rates.
 The configured set is copied to ```vif.bss_conf.basic_mcs_set``` and advertised in the HT Operation IE.
 
 NOTE: when configuring the MCS set, the user enters the set in big-endian notation. This is then converted to little-endian byte order before being stored in the kernel and transmitted.
@@ -100,7 +104,7 @@ NOTE: when configuring the MCS set, the user enters the set in big-endian notati
 
 ###Goal:
 
-Better throughput fairness observed for non-HT stations over that of non-protected HT transmissions. 
+Better throughput fairness observed for non-HT peers over that of non-protected HT transmissions. 
 
 ####Setup:
 
@@ -110,11 +114,11 @@ Three mesh nodes A,B and C are required. Configure mesh nodes such that A and B 
 
 ####Description:
 
-Measure the throughput rate between HT and non-HT stations when there is traffic flowing between HT stations. Compare the throughput measured with a similar experiment repeated without the HT protection patches.
+Measure the throughput rate between HT and non-HT peers when there is traffic flowing between HT peers. Compare the throughput measured with a similar experiment repeated without the HT protection patches.
 
 ####Results:
 
-We observed fairness is given between HT and non-HT station transmissions. See the graph below. Packet loss between HT transmissions is considerably reduced when HT protection is enabled. Packet loss (~20%) as upper bound is observed with no HT protection. After implementing HT protection, packet loss of 0.8% is measured as the upper bound. 
+We observed fairness is given between HT and non-HT peer transmissions. See the graph below. Packet loss between HT transmissions is considerably reduced when HT protection is enabled. Packet loss (~20%) as upper bound is observed with no HT protection. After implementing HT protection, packet loss of 0.8% is measured as the upper bound. 
 
 ![HT protection performance plot](measure-HTprotection-performance.png)
 
