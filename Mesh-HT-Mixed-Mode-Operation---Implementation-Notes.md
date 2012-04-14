@@ -56,7 +56,7 @@ Users could configure the basic rates via debugfs:
 echo 11 > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/basic_rates
 ```
 
-XXX: show a wireshark capture with basic rates advertised?
+![Snapshot of wireshark showing basic rates advertised in mesh IEs](wireshark-capture-basic-rates.png)
 
 ## Basic MCS Set <a name="basicmcs"></a>
 
@@ -72,7 +72,7 @@ NOTE: when configuring the MCS set, the user enters the set in big-endian notati
 
 ## Peering <a name="peering"></a>
 
- BSSBasicRateSet has to match between mesh nodes to establish a peer link. Now, with non-HT mixed mode protection enabled, peering is allowed between HT and non-HT stations. However, between two HT stations, peering is disallowed if there is channel type mismatch as HT-mixed mode protection is not yet implemented.
+ BSSBasicRateSet and BSSBasicMCSSet has to match between mesh nodes to establish a peer link. Now, with non-HT mixed mode protection enabled, peering is allowed between HT and non-HT stations. However, between two HT stations, peering is disallowed if there is channel type mismatch as HT-mixed mode protection is not yet implemented.
 
 ## Testing <a name="testing"></a>
 
