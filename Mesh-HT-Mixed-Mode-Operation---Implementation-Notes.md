@@ -20,14 +20,14 @@ Changes have be made to ```nl80211```, ```cfg80211``` and ```mac80211```. ```net
 
 ## The Code <a name="code"></a>
 
-Grab the patches from the "ft-ht-prot-release" integration branch in the [open80211s repo](https://github.com/cozybit/open80211s/tree/ft-ht-prot-release).
+Grab the patches from the **ft-ht-prot-release** integration branch in the [open80211s repo](https://github.com/cozybit/open80211s/tree/ft-ht-prot-release).
 
 ## Protection mode <a name="protection"></a>
 
-Protection mode selection takes place inside ```mesh_set_ht_prot_mode()```. The function iterates through all station entries in its ```sta_list``` and sets a flag ```non_ht_sta``` on seeing any non-HT station that in ESTAB. Currently, we support only two protection modes 
+Protection mode selection takes place inside ```mesh_set_ht_prot_mode()```. This function iterates through all station entries in its ```sta_list```, looks for any non-HT station that are in ESTAB. Currently, we support only two protection modes:
 
-1. non-HT mixed mode - this is the default protection mode when a mesh starts. This is selected when we see any of our established stations doesn't support HT
-2. no-protection mode -  this is selected when all our established stations are HT supported.
+1. non-HT mixed mode - this is the default protection mode when a mesh starts. This is selected when any stations in an established peer link do not support HT.
+2. no-protection mode -  this is selected when all our established stations support HT.
 
 Protection mode has to be determined at two check points,
 
@@ -48,9 +48,9 @@ $ dmesg | grep -e protection -e nonHT
 
 ## Basic Rates <a name="basic"></a>
 
-Section 13.2.3 of IEEE 80211s standard requires BSSBasicRateSet of mesh nodes to be identical to establish peer link. The utility function ```ieee80211_sta_get_rates``` is modified to get the basic rates. Mesh uses mandatory rates,```ieee80211_mandatory_rates()```, as default basic rates and advertises them in their Rate Information Elements. 
+Section 13.2.3 of the IEEE 802.11s standard requires BSSBasicRateSet of mesh nodes to be identical so as to establish peerings. The utility function ```ieee80211_sta_get_rates``` is modified to get the basic rates. Mesh uses mandatory rates,```ieee80211_mandatory_rates()```, as default basic rates and advertises them in their Rate Information Elements. 
 
-Users could configure the basic rates via debugfs:
+Users may configure the basic rates via debugfs:
 
 ```
 echo 11 > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/basic_rates
@@ -73,15 +73,15 @@ NOTE: when configuring the MCS set, the user enters the set in big-endian notati
 
 ## Peering <a name="peering"></a>
 
- BSSBasicRateSet and BSSBasicMCSSet has to match between mesh nodes to establish a peer link. Now, with non-HT mixed mode protection enabled, peering is allowed between HT and non-HT stations. However, between two HT stations, peering is disallowed if there is channel type mismatch as HT-mixed mode protection is not yet implemented.
+ BSSBasicRateSet and BSSBasicMCSSet must match between mesh nodes in order to establish a peer link. Now, with non-HT mixed mode protection enabled, peering is allowed between HT and non-HT stations. However peering between two HT stations with mismatched channel types is disabled, as HT-mixed mode protection is not yet implemented.
 
 ## Testing <a name="testing"></a>
 
 ###BSSBasicRate mismatch check
 
- To be able to test if peer links are established only when the BSSBasicRateSet is matched, you could follow the simple test. 
+ To be able to test if peer links are established only when the BSSBasicRateSet is matched, you could perform this simple test. 
 
- Three mesh nodes, namely A, B and C, with same mesh profile are needed. Configure the basic rates on mesh stations when you join them. Two stations (A and B) uses same basic rates while the third station, C, is configured with a different basic rate than the other. 
+ Three mesh nodes A, B and C, with same mesh profile are needed. Two stations (A and B) uses the same basic rates while the third station, C, is configured with a different basic rate than the others.
 
  ```
 (on STA A)
@@ -104,23 +104,23 @@ Better throughput fairness observed for non-HT stations over that of non-protect
 
 ####Setup:
 
-Three mesh nodes, namely A,B and C are required. Configure mesh nodes such that A and B are HT enabled while C operates as a non-HT station. Now join the three mesh nodes to form a mesh network. 
+Three mesh nodes A,B and C are required. Configure mesh nodes such that A and B are HT enabled while C operates as a non-HT station. Now join the three mesh nodes to form a mesh network. 
 
 ![setup for the HT protection performance](measuring-prot-perf-setup.png)
 
 ####Description:
 
-Measure the throughput rate between HT and non-HT stations when there is traffic flowing between HT stations. Compare the throughput measured with a similar experiment repeated without HT protection.
+Measure the throughput rate between HT and non-HT stations when there is traffic flowing between HT stations. Compare the throughput measured with a similar experiment repeated without the HT protection patches.
 
 ####Results:
 
-We observed fairness is given between HT and non-HT stations transmissions. See the graph below. Packet loss between HT transmissions is considerably reduced. Packet loss (~20%) as upper bound is observed with no HT protections. After implementing HT protections, packet loss of 0.8% is measured as the upper bound. 
+We observed fairness is given between HT and non-HT station transmissions. See the graph below. Packet loss between HT transmissions is considerably reduced when HT protection is enabled. Packet loss (~20%) as upper bound is observed with no HT protection. After implementing HT protection, packet loss of 0.8% is measured as the upper bound. 
 
 ![HT protection performance plot](measure-HTprotection-performance.png)
 
 ## Limitations <a name="limitations"></a>
 
 * Currently, we consider only ESTABLISHED stations when determining the HT protection mode.
-* When configuring the BSSBasicRateSet or BSSBasicMCSSet through debugfs, we currently can't mask out unsupported rates. This is due to the way the open80211s stack and channel selection interact. More effort is required to fix this, and will be addressed in a future patch. This bug also currently prevents an nl80211 interface for configuring the basic rate sets when joining a mesh.
+* When configuring the BSSBasicRateSet or BSSBasicMCSSet through debugfs, we currently can't mask out unsupported rates. This is due to the way the open80211s stack and channel selection interact. More effort is required to fix this, and will be addressed in a future patch. This bug also currently prevents an nl80211 interface for configuring the basic rate sets when joining a mesh. 
+* Configuring RateSets may only be done on a running mesh, otherwise RateSets will be initialized to default values on ```iw mesh join```. This limitation will be addressed along with the above. 
 * HT protection and basic rate checking is currently being implemented in the secure mesh counterpart, [authsae](https://github.com/cozybit/authsae).
-* Configuring RateSets may only be done on a running mesh, otherwise RateSets will be initialized to default values on ```iw mesh join```.
