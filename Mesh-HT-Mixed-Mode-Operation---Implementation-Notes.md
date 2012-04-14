@@ -24,7 +24,7 @@ Grab the patches from the **ft-ht-prot-release** integration branch in the [open
 
 ## Protection mode <a name="protection"></a>
 
-Protection mode selection takes place inside ```mesh_set_ht_prot_mode()```. This function iterates through all station entries in its ```sta_list```, looks for any non-HT station that are in ESTAB. Currently, we support only two protection modes:
+Protection mode selection takes place inside ```mesh_set_ht_prot_mode()```. This function iterates through all station entries in its ```sta_list```, looks for any non-HT station that are in ESTAB. Currently, only two protection modes are supported:
 
 1. non-HT mixed mode - this is the default protection mode when a mesh starts. This is selected when any mesh peers do not support HT.
 2. no-protection mode -  this is selected when all peers support HT.
@@ -120,7 +120,7 @@ We observed fairness is given between HT and non-HT station transmissions. See t
 
 ## Limitations <a name="limitations"></a>
 
-* Currently, we consider only ESTABLISHED stations when determining the HT protection mode.
-* When configuring the BSSBasicRateSet or BSSBasicMCSSet through debugfs, we currently can't mask out unsupported rates. This is due to the way the open80211s stack and channel selection interact. More effort is required to fix this, and will be addressed in a future patch. This bug also currently prevents an nl80211 interface for configuring the basic rate sets when joining a mesh. 
-* Configuring RateSets may only be done on a running mesh, otherwise RateSets will be initialized to default values on ```iw mesh join```. This limitation will be addressed along with the above. 
-* HT protection and basic rate checking is currently being implemented in the secure mesh counterpart, [authsae](https://github.com/cozybit/authsae).
+* Currently, only mesh peers are considered when determining the HT protection mode.
+* When configuring the BSSBasicRateSet or BSSBasicMCSSet through debugfs, unsupported rates cannot be masked out. This is due to the way the open80211s stack and channel selection interact.  This limitation also currently prevents configuring the basic rate set when joining a mesh. 
+* Configuring RateSets may only be done on a running mesh, otherwise RateSets will be initialized to default values on ```iw mesh join```. 
+* HT protection and basic rate checking is not implemented in the secure mesh counterpart, [authsae](https://github.com/cozybit/authsae).  That work is in progress.
