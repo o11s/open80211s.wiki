@@ -20,7 +20,7 @@ Changes have be made to ```nl80211```, ```cfg80211``` and ```mac80211```. ```net
 
 ## The Code <a name="code"></a>
 
-Grab the patches from the [**ft-ht-prot-release** integration branch in the open80211s repo](https://github.com/cozybit/open80211s/tree/rel-ht-prot).
+Grab the patches from the [**rel-ht-prot** integration branch in the open80211s repo](https://github.com/cozybit/open80211s/tree/rel-ht-prot).
 
 ## Protection mode <a name="protection"></a>
 
