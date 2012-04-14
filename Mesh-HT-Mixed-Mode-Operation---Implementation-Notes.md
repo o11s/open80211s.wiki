@@ -55,6 +55,7 @@ Users could configure the basic rates via debugfs:
 ```
 echo 11 > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/basic_rates
 ```
+###Snapshot of wireshark showing basic rates advertised in mesh rate IEs
 
 ![Snapshot of wireshark showing basic rates advertised in mesh IEs](wireshark-capture-basic-rates.png)
 
