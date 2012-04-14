@@ -19,7 +19,7 @@ Changes have be made to ```nl80211```, ```cfg80211``` and ```mac80211```. ```net
 
 ## Protection mode <a name="protection"></a>
 
-Protection mode selection takes place inside ```mesh_set_ht_prot_mode()```. The function iterates through all station entries in its ```sta_list``` and sets a flag ```non_ht_sta``` on seeing any non-HT station that has ESTAB any link with us. Currently, we support only two protection modes 
+Protection mode selection takes place inside ```mesh_set_ht_prot_mode()```. The function iterates through all station entries in its ```sta_list``` and sets a flag ```non_ht_sta``` on seeing any non-HT station that in ESTAB. Currently, we support only two protection modes 
 
 1. non-HT mixed mode - this is selected when we see any of our established stations doesn't support HT
 2. no-protection mode - this is the default protection mode when a mesh starts. This is selected when all our established stations are HT supported.
@@ -43,23 +43,19 @@ $ dmesg | grep -e protection -e nonHT
 XXX: output from zotacs?
 ```
 
-###Note: 
-
-This function doesn't determine protection mode, if the station itself doesn't support HT. The function silently returns to the caller.
- 
 ## Basic Rates <a name="basic"></a>
 
 Section 13.2.3 of IEEE 80211s standard requires BSSBasicRateSet of mesh nodes to be identical to establish peer link. The utility function ```ieee80211_sta_get_rates``` is modified to get the basic rates. Mesh uses mandatory rates,```ieee80211_mandatory_rates()```, as default basic rates and advertises them in their Rate Information Elements. 
 
-Users could configure the basic rates when they join a mesh. To join a mesh named bazooka with basic rates 2, 5.5 and 11 Mbps, you could use the following syntax:
+Users could configure the basic rates via debugfs:
 
 ```
-iw mesh0 mesh join bazooka basic-rates 2,5.5,11
+echo 0xdeadbeef > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/basic_mcs
 ```
 
 XXX: show a wireshark capture with basic rates advertised?
 
-## Basic MCS Set <a name="basic-mcs"></a>
+## Basic MCS Set <a name="basicmcs"></a>
 
  For two HT mesh STAs to peer, their advertised BSSBasicMCSSets must match. In open80211s the default set is chosen as 0xff, the mandatory phy rate bitmask. To configure a custom BSSBasicMCSSet, use the debugfs interface:
 
