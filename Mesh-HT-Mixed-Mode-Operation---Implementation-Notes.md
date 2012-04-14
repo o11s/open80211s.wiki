@@ -2,6 +2,7 @@
 
 1. [[Specification|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-spec]]
 2. [[Files|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-files]]
+3. [[Code|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-code]]
 3. [[HT Protection|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-protection]]
 4. [[Basic Rates|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-basic]]
 4. [[Basic MCS Set|Mesh-HT-Mixed-Mode-Operation---Implementation-Notes#wiki-basicmcs]]
@@ -17,12 +18,16 @@ Protection rules for HT mesh STA in a MBSS is specified in section 9.23.3.5 of I
 
 Changes have be made to ```nl80211```, ```cfg80211``` and ```mac80211```. ```net/mac80211/mesh_plink.c``` should be your starting point if you intend to review and/or extend this code.
 
+## The Code <a name="code"></a>
+
+Grab the patches from the "ft-ht-prot-relase" integration branch in the [open80211s repo](https://github.com/cozybit/).
+
 ## Protection mode <a name="protection"></a>
 
 Protection mode selection takes place inside ```mesh_set_ht_prot_mode()```. The function iterates through all station entries in its ```sta_list``` and sets a flag ```non_ht_sta``` on seeing any non-HT station that in ESTAB. Currently, we support only two protection modes 
 
-1. non-HT mixed mode - this is selected when we see any of our established stations doesn't support HT
-2. no-protection mode - this is the default protection mode when a mesh starts. This is selected when all our established stations are HT supported.
+1. non-HT mixed mode - this is the default protection mode when a mesh starts. This is selected when we see any of our established stations doesn't support HT
+2. no-protection mode -  This is selected when all our established stations are HT supported.
 
 Protection mode has to be determined at two check points,
 
@@ -63,7 +68,7 @@ XXX: show a wireshark capture with basic rates advertised?
 echo 0xdeadbeef > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/basic_mcs
 ```
 
-Unsupported rates will be masked out, and the resulting set copied to ```vif->bss_conf.basic_mcs_set``` and advertised in the HT Operation IE.
+The configured set is copied to ```vif.bss_conf.basic_mcs_set``` and advertised in the HT Operation IE.
 
 NOTE: when configuring the MCS set, the user enters the set in big-endian notation. This is then converted to little-endian byte order before being stored in the kernel and transmitted.
 
@@ -117,4 +122,5 @@ We observed fairness is given between HT and non-HT stations transmissions. See 
 ## Limitations <a name="limitations"></a>
 
 * Currently, we consider only ESTABLISHED stations when determining the HT protection mode.
+* When configuring the BSSBasicRateSet or BSSBasicMCSSet through debugfs, we currently can't mask out unsupported rates. This is due to the way the open80211s stack and channel selection interact. More effort is required to fix this, and will be addressed in a future patch. This bug also currently prevents an nl80211 interface for configuring the basic rate sets when joining a mesh.
 * HT protection and basic rate checking is currently being implemented in the secure mesh counterpart, [authsae](https://github.com/cozybit/authsae).
