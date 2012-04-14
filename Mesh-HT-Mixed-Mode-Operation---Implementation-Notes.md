@@ -26,15 +26,15 @@ Grab the patches from the **ft-ht-prot-release** integration branch in the [open
 
 Protection mode selection takes place inside ```mesh_set_ht_prot_mode()```. This function iterates through all station entries in its ```sta_list```, looks for any non-HT station that are in ESTAB. Currently, we support only two protection modes:
 
-1. non-HT mixed mode - this is the default protection mode when a mesh starts. This is selected when any stations in an established peer link do not support HT.
-2. no-protection mode -  this is selected when all our established stations support HT.
+1. non-HT mixed mode - this is the default protection mode when a mesh starts. This is selected when any mesh peers do not support HT.
+2. no-protection mode -  this is selected when all peers support HT.
 
 Protection mode has to be determined at two check points,
 
 * When a new peer joins the mesh.
 * When a peer leaves the mesh.
 
-Only way to determine the current protection mode in operation is via dmesg.
+Only way to determine the current protection mode in operation is via ```dmesg```.
 
 ```
 $ dmesg | grep -e protection -e nonHT
