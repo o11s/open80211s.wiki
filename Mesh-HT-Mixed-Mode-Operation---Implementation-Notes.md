@@ -20,14 +20,14 @@ Changes have be made to ```nl80211```, ```cfg80211``` and ```mac80211```. ```net
 
 ## The Code <a name="code"></a>
 
-Grab the patches from the "ft-ht-prot-relase" integration branch in the [open80211s repo](https://github.com/cozybit/open80211s/tree/ft-ht-prot-release).
+Grab the patches from the "ft-ht-prot-release" integration branch in the [open80211s repo](https://github.com/cozybit/open80211s/tree/ft-ht-prot-release).
 
 ## Protection mode <a name="protection"></a>
 
 Protection mode selection takes place inside ```mesh_set_ht_prot_mode()```. The function iterates through all station entries in its ```sta_list``` and sets a flag ```non_ht_sta``` on seeing any non-HT station that in ESTAB. Currently, we support only two protection modes 
 
 1. non-HT mixed mode - this is the default protection mode when a mesh starts. This is selected when we see any of our established stations doesn't support HT
-2. no-protection mode -  This is selected when all our established stations are HT supported.
+2. no-protection mode -  this is selected when all our established stations are HT supported.
 
 Protection mode has to be determined at two check points,
 
@@ -44,8 +44,6 @@ $ dmesg | grep -e protection -e nonHT
 [  857.303804] mesh_plink 42:00:00:00:01:00: protection mode changed to 3
 --->[  874.007964] mesh_plink 42:00:00:00:00:00: protection mode changed to 0 <--- nonHT station leaves mesh
 [  874.012593] mesh_plink 42:00:00:00:01:00: protection mode changed to 0
-
-XXX: output from zotacs?
 ```
 
 ## Basic Rates <a name="basic"></a>
@@ -124,3 +122,4 @@ We observed fairness is given between HT and non-HT stations transmissions. See 
 * Currently, we consider only ESTABLISHED stations when determining the HT protection mode.
 * When configuring the BSSBasicRateSet or BSSBasicMCSSet through debugfs, we currently can't mask out unsupported rates. This is due to the way the open80211s stack and channel selection interact. More effort is required to fix this, and will be addressed in a future patch. This bug also currently prevents an nl80211 interface for configuring the basic rate sets when joining a mesh.
 * HT protection and basic rate checking is currently being implemented in the secure mesh counterpart, [authsae](https://github.com/cozybit/authsae).
+* Configuring RateSet could only be done on a running mesh.
