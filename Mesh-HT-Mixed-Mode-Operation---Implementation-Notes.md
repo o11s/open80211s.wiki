@@ -50,7 +50,7 @@ Section 13.2.3 of IEEE 80211s standard requires BSSBasicRateSet of mesh nodes to
 Users could configure the basic rates via debugfs:
 
 ```
-echo 0xdeadbeef > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/basic_mcs
+echo 11 > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/basic_rates
 ```
 
 XXX: show a wireshark capture with basic rates advertised?
@@ -81,11 +81,11 @@ NOTE: when configuring the MCS set, the user enters the set in big-endian notati
 
  ```
 (on STA A)
- iw mesh0 mesh join bazooka basic-rates 1,2
+ echo 11 > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/basic_rates
 (on STA B)
- iw mesh0 mesh join bazooka basic-rates 1,2
+ echo 11 > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/basic_rates
 (on STA C)
- iw mesh0 mesh join bazooka basic-rates 2,5.5
+ echo 2 > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/basic_rates
  ```
  Expect to see a peer link is established between stations A and B while C is left out.
 
