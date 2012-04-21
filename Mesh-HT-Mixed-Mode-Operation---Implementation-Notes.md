@@ -127,4 +127,4 @@ We observed fairness is given between HT and non-HT peer transmissions. See the 
 * Currently, only mesh peers are considered when determining the HT protection mode.
 * When configuring the BSSBasicRateSet or BSSBasicMCSSet through debugfs, unsupported rates cannot be masked out. This is due to the way the open80211s stack and channel selection interact.  This limitation also currently prevents configuring the basic rate set when joining a mesh. 
 * Configuring RateSets may only be done on a running mesh, otherwise RateSets will be initialized to default values on ```iw mesh join```. 
-* HT protection and basic rate checking is not implemented in the secure mesh counterpart, [authsae](https://github.com/cozybit/authsae).  That work is in progress.
+* HT protection and basic rate checking is not implemented in the secure mesh counterpart, [authsae](https://github.com/cozybit/authsae).  The remaining work is documented [here] (docs/secure_htmix.pdf)
