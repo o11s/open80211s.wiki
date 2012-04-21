@@ -78,7 +78,7 @@ NOTE: when configuring the MCS set, the user enters the set in big-endian notati
 
 ## Peering <a name="peering"></a>
 
- BSSBasicRateSet and BSSBasicMCSSet must match between mesh nodes in order to establish a peer link. Now, with non-HT mixed mode protection enabled, peering is allowed between HT and non-HT stations. However peering between two HT stations with mismatched channel types is disabled, as HT-mixed mode protection is not yet implemented.
+ BSSBasicRateSet must match between mesh nodes in order to establish a peer link. Now, with HT mixed mode protection enabled, peering is allowed between HT and non-HT stations. However, peering is disallowed if there is a HT40+/- mismatch.
 
 ## Testing <a name="testing"></a>
 
