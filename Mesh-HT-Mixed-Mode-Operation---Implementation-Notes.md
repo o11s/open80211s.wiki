@@ -64,7 +64,7 @@ Where "11" is a hexadecimal bitmap of desired basic rates.
 
 ## Basic MCS Set <a name="basicmcs"></a>
 
- For two HT mesh STAs to peer, their advertised BSSBasicMCSSets must match. In open80211s the default set is chosen as 0xff, the mandatory phy rate bitmask. To configure a custom BSSBasicMCSSet, use the debugfs interface:
+In open80211s the default set is chosen as 0xff, the mandatory phy rate bitmask. To configure a custom BSSBasicMCSSet, use the debugfs interface:
 
 ```
 echo deadbeef > /sys/kernel/debug/ieee80211/phy0/netdev\:mesh0/basic_mcs
