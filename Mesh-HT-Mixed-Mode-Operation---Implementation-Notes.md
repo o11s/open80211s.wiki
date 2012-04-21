@@ -24,10 +24,11 @@ Grab the patches from the [**rel-ht-prot** integration branch in the open80211s 
 
 ## Protection mode <a name="protection"></a>
 
-Protection mode selection takes place inside ```mesh_set_ht_prot_mode()```. This function iterates through all mesh peers in its ```sta_list``` and looks for any non-HT station. Currently, only two protection modes are supported:
+Protection mode selection takes place inside ```mesh_set_ht_prot_mode()```. This function iterates through all mesh peers in its ```sta_list``` and looks for any non-HT station. Currently, three protection modes are supported:
 
 1. non-HT mixed mode - this is the default protection mode when a mesh starts. This is selected when any mesh peers do not support HT.
-2. no-protection mode -  this is selected when all peers support HT.
+2. 20MHz-protection mode - this is selected when all stations in a 20/40 MHz MBSS are HT peers and at least one HT20 station is present.
+2. no-protection mode -  this is selected when all peers in a HT MBSS have the same channel type.
 
 Protection mode has to be determined at two check points,
 
