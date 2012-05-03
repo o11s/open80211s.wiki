@@ -2,7 +2,7 @@ OpenWrt can be built for your favorite router hardware with o11s support.  You w
 
 ## Get compat-wireless with the latest o11s patches
 
-You can "build it yourself":/cozybit/open80211s/wiki/Compat[[WirelessBuilding]] or download it from "here":http://o11s.org/files/compat-wireless-2.6-o11s-0.4.2.tar.bz2. 
+You can ["build it yourself"](https://github.com/cozybit/open80211s/wiki/CompatWirelessBuilding) or download it from ["here"](http://o11s.org/files/compat-wireless-2.6-o11s-0.4.2.tar.bz2).
 
 ## Configure Openwrt
 
