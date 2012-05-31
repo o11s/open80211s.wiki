@@ -281,7 +281,7 @@ mpp$ ifconfig $MESH_IFACE up
 mpp$ brctl addbr br0
 mpp$ brctl stp br0 off
 mpp$ brctl addif br0 eth1
-mpp$ brctl addif br0 mesh
+mpp$ brctl addif br0 $MESH_IFACE
 mpp$ ifconfig $MESH_IFACE down
 mpp$ ifconfig eth1 down
 mpp$ ifconfig $MESH_IFACE 0.0.0.0 up
@@ -304,4 +304,4 @@ Once you do this, all the nodes in your mesh will proactively create paths to yo
 Gates introduce some management and data traffic overhead.  You should keep the number of gates down on your network.
 
 
-[Comments?  Questions?  Praise?  Flames?](http://o11s.org/mailman/listinfo/devel)
+[Comments?  Questions?  Praise?  Flames?](http://lists.open80211s.org/cgi-bin/mailman/listinfo/devel)
