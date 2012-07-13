@@ -38,10 +38,10 @@ export TARGET AR6002_REV
 ## Firmware source
 
 get it on bluto:
-`git clone ssh://bluto.local:/public/scm/git/ath6k_tf.git`
+`git clone ssh://bluto.local/scm/git/ath6k_tf.git`
 
 
 # The driver
 
 get it on bluto:
-`git clone ssh://bluto.local:/public/scm/git/ath6k.git`
+`git clone ssh://bluto.local/scm/git/ath6k.git`
