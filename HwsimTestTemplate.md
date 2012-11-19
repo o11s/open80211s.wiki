@@ -42,6 +42,9 @@ for phy in ${PHYS}; do
 		# This interface will live under a separate network namespace
 		# bound to a different shell
 		echo iw phy ${phy} set netns \$BASHPID > mesh${i}_up_in_netns.sh
+                # ^^^^ This does not work anymore ^^^
+                # we cannot pull phy's from a different namespace only push 
+                # them, which requires knowing the target PID in advance :(
 		echo iw phy ${phy} interface add mesh${i} type mesh >> mesh${i}_up_in_netns.sh
 		echo ifconfig mesh${i} hw ether 42:00:00:00:0${i}:00 >> mesh${i}_up_in_netns.sh
 		echo ip address add dev mesh${i} 192.168.77.$((10 + i))/24 >> mesh${i}_up_in_netns.sh
