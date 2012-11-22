@@ -1,104 +1,128 @@
-### Download compat-wireless
+## Under Development:  I'm still testing this recipe.  This comment will be removed when it's solid.
 
+This page describes how to setup and use an Open80211S development environment using compat-drivers.  It is aimed at newcomers to Linux kernel development.  Application installation instructions are for Ubuntu and you may have to adapt them to your distribution.
+
+Note that compat-wireless is now called compat-drivers and it is part of the 'backport' project.  The following instructions for building Open80211S using compat-drivers are based on information in these pages:
+* [Compat-Drivers Documentation](https://backports.wiki.kernel.org/index.php/Documentation/compat-drivers)
+* [Compat-Drivers Hacking](https://backports.wiki.kernel.org/index.php/Documentation/compat-drivers/hacking)
+* [Getting Required Code](https://backports.wiki.kernel.org/index.php/Code#Getting_all_required_code)
+
+### Install necessary build tools
+Note that not all of these will be necessary for everybody, but I've found them all useful.
 ```
-git clone https://github.com/mcgrof/compat-wireless.git
-git clone https://github.com/mcgrof/compat.git
+sudo apt-get install build-essential libssl-dev linux-headers-`uname -r` libncurses5-dev quilt guilt exuberant-ctags libnl-dev
 ```
 
-### Fetch o11s kernel
+### Download the compat-drivers code
+We will be following the instructions for generating a "stable release" using the Open80211S git repository as our 'linux-next'.  Two scripts are provided for getting the necessary source trees for compat-drivers.  The scripts work as provided, but you might want to examine them to better understand what they do.  In particular, you might want to modify the 'PREFIX' variable in these scripts so that they place the downloaded trees in your desired location.  By default, everything is dropped in your $HOME directory. (The following is a direct quote from
+[Getting Required Code](https://backports.wiki.kernel.org/index.php/Code#Getting_all_required_code).
+```
+wget https://github.com/mcgrof/compat/raw/master/bin/get-compat-trees
+wget https://github.com/mcgrof/compat/raw/master/bin/get-compat-kernels
+
+chmod 755 get-compat-trees get-compat-kernels 
+
+./get-compat-trees
+./get-compat-kernels 
+```
+The get-compat-trees script clones '_compat_', '_devel/compat-drivers_', '_linux-next_', and '_linux-stable_' into your $HOME directory (unless you've changed $PREFIX.)
+
+Note that the latter of these scripts (get-compat-kernels) is really not necessary if you are only building for the kernel version you have installed.
+
+### Fetch the o11s kernel
 ```
 git clone git://github.com/cozybit/open80211s.git
 ```
+Link it to the linux-stable repo.
+```
+cd open80211s
+git remote add stable ../linux-stable  # Assumes open80211s is in the same folder as linux-stable
+git fetch stable
+git fetch -t stable
+git describe  # Should return the kernel commit open80211s is derived from.
+```
 
-### Required Tools
-
-- quilt (for refreshing)
-- realpath
-
-### Generate Archive
-
-Use this script in the directory above:
+### Checkout the 'correct' versions of the code
+For a clean build, the compat and compat-drivers git trees have to be set to the kernel rev branch that matches the most recent branch point of the Open80211S tree.  To determine which version is needed, check the top of the open80211s/Makefile.  It will look something like this:
 
 ```
-#!/bin/bash -e
+VERSION = 3
+PATCHLEVEL = 6
+SUBLEVEL = 0
+EXTRAVERSION =
+NAME = Terrified Chipmunk
+```
 
-dir=$(realpath $(dirname $0))
+This indicates that current version of Open80211S is branched off of the 3.6 kernel.  We'll need the '3.6.y' branch of the various backport git trees.
 
-export GIT_TREE=$dir/open80211s
-export GIT_COMPAT_TREE=$dir/compat
+```
+cd ...../compat-drivers
+git checkout -b linux-3.6.y origin/linux-3.6.y
+cd ...../compat
+git checkout -b linux-3.6.y origin/linux-3.6.y
+cd ...../linux-stable
+git checkout -b linux-3.6.y origin/linux-3.6.y
+```
 
-cd compat-wireless
+### Update compat-drivers with the Open80211S stuff and make
+```
+cd ...../compat-drivers
+export GIT_TREE=../open80211s   # Assumes open80211s is in the same folder as compat-drivers
+export GIT_COMPAT_TREE=../compat  # Assumes compat is in the same folder as compat-drivers  
 ./scripts/admin-update.sh
-cd ..
-
-tar cfvj compat-wireless-o11s.tar.bz2 compat-wireless
+make [-jN]  # -jN is optional and specifies the number of cores to use
 ```
+This will build all of the drivers by default.  If you see errors from the `admin-update.sh` script, please see the section 'Correcting Patch Errors' below.
 
-It is possible that admin-update.sh fails to apply some patches. In this case, run './scripts/admin-update.sh refresh', and use the quilt tool to refresh the compat-wireless patches against open80211s.
+Once the make is complete, you can install the driver(s) of interest or create a tarball that can be moved to the target machines for installation.
 
-* If the hunk that fails applies to a driver that you are not interested in, just delete the hunk from the patch.
-* If the entire patch applies to drivers that you are not interested in, delete the entire patch.
-
-Then remember to run ./scripts/driver-select <your_driver_of_interest_here> to avoid running into build errors for other drivers.
-
-A recent build of compat-wireless based on our 0.5 release is available  here. Note:This compat-wireless build probably only works with ath9k, ath9k_htc and ath5k drivers. See below on how to build just the ath9k drivers.
-
-### Limited Testing
-
-compat-wireless is designed to compile on a wide range of kernel versions. We did not test all of them. In fact, we only tested Ubuntu 9.10, 10.04.3 and 10.10
-
+### Installing The Driver
+To install a driver, the driver-select script is used to select the driver to install and then `sudo make install` installs the driver.  Run `./scripts/driver-select` without arguments to see the list of drivers and driver groups that may be installed.
 ```
-$ cat /etc/issue
-Ubuntu 10.04.3 LTS \n \l
-$ uname -a
-Linux phooey 2.6.31-23-generic #75-Ubuntu SMP Fri Mar 18 18:08:39 UTC 2011 i686 GNU/Linux
-$ tar xf compat-wireless-2.6-o11s-0.4.2.tar.bz2
-$ cd compat-wireless
-
-$ ./scripts/driver-select ath9k 
-Processing new driver-select request...
-Backing up makefile: Makefile.bk
-Backup exists: Makefile.bk
-Backup exists: Makefile.bk
-Backup exists: Makefile.bk
-Backup exists: Makefile.bk
-Backing up makefile: drivers/net/wireless/Makefile.bk
-Backing up makefile: drivers/net/wireless/ath/Makefile.bk
-Backing up makefile: net/wireless/Makefile.bk
-Backing up makefile: drivers/ssb/Makefile.bk
-Backing up makefile: drivers/bcma/Makefile.bk
-Backing up makefile: drivers/misc/eeprom/Makefile.bk
-Backup exists: Makefile.bk
-$ make
-(...)
- MODPOST 9 modules
-(...)
-  LD [M]  /home/user/compat-wireless/net/wireless/cfg80211.ko
-make[1]: Leaving directory `/usr/src/linux-headers-2.6.31-23-generic'
-$ sudo make install
-$ sudo make wlunload
-$ sudo modprobe ath9k
+cd ...../compat-drivers
+./scripts/driver-select ath
+sudo make install
 ```
+This will install the selected driver(s) into the `/lib/modules/`uname -r`/updates/net/wireless` directory. 
+Currently activated drivers may be unloaded using `sudo make wlunload`.
+* The new driver may be activated using `sudo modprobe driver-name` (e.g. `sudo modprobe ath9k_htc`).
+* Information on which drivers are currently activated may be found with `lsmod | grep 80211`.
+* To discover what driver file is actually being used, use `modinfo driver-name` (e.g. `modinfo ath9k_htc`).  The full path to the driver file being used is at the top of the information returned.
 
-### Notes
-
-If you need to support multiple drivers from different vendors, the driver-select.sh script provided by compat-wireless won't let you do it. A work around:
+If you need to support more than one driver on a machine, it's a little tricky.  The driver-select.sh script provided won't let you do it. A work around:
 
 ```
- 1. ./scripts/driver-select iwlagn
- 2. make install
- 3. edit Makefile:
+ 1. Edit compat-drivers/Makefile to remove the uninstall target from install:
 
  - install: uninstall install-modules install-scripts
  + install: install-modules install-scripts
 
- 4. ./scripts/driver-select ath
- 5. make install
-
-Test:
-
- 6. ls /lib/modules-${KERNEL_VERSION}/updates/drivers/net/wireless/*
- And confirm that both drivers show up.
-
-If this works for you, please share your success with the mailing list.
+ 2. ./scripts/driver-select driver1
+ 3. sudo make install
+ 4. ./scripts/driver-select restore   # Restores the tree to the initial state
+ 5. ./scripts/driver-select driver2
+ 6. sudo make install
 ```
+
+### Correcting Patch Errors
+It is possible that admin-update.sh fails to apply some patches. In this case, run `./scripts/admin-update.sh refresh`, and use the quilt tool to refresh the compat-wireless patches against open80211s.  You have several options:
+
+* If possible, correct the patch by examining the reject file(s) and applying the patch by hand.  Once the patch has been applied, simply run `quilt refresh` (as specified in the admin-update.sh error message) and then re-run `./scripts/admin-update.sh refresh`.  Repeat until clean, then `make`.
+* If the hunk that fails applies to a driver that you are not interested in, just delete the hunk from the patch.
+* If the entire patch applies to drivers that you are not interested in, delete the entire patch.
+
+Then remember to run `./scripts/driver-select <your_driver_of_interest_here>` to avoid running into build errors for other drivers.  To discover what drivers and what driver groups can be selected (or what argument to use to select them) run `./scripts/driver-select` with no arguments.  To restore a compat-drivers tree to a neutral state with no driver selected, execute `./scripts/driver-select restore`.
+
+### To build for a different kernel version than what's installed on the build machine
+TODO
+````
+compat-drivers$ make KLIB=/home/pstoaks/sandbox/wl/compat-ksrc/lib/modules/3.5.7-030507-generic
+````
+
+### Uninstalling Drivers
+TODO
+
+````
+compat-drivers$ sudo make wlunload
+compat-drivers$ sudo make uninstall
+````
