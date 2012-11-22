@@ -53,22 +53,22 @@ EXTRAVERSION =
 NAME = Terrified Chipmunk
 ```
 
-This indicates that current version of Open80211S is branched off of the 3.6 kernel.  We'll need the '3.6.y' branch of the various backport git trees.
+This indicates that current version of Open80211S is branched off of the 3.6 kernel.  We'll need the '3.6.y' branch of the various backport git trees.  (To discover what branch names are available in a repository, use `git branch -a`).
 
 ```
-cd ...../compat-drivers
+cd ../compat
 git checkout -b linux-3.6.y origin/linux-3.6.y
-cd ...../compat
+cd ../linux-stable
 git checkout -b linux-3.6.y origin/linux-3.6.y
-cd ...../linux-stable
+cd ../devel/compat-drivers
 git checkout -b linux-3.6.y origin/linux-3.6.y
 ```
 
 ### Update compat-drivers with the Open80211S stuff and make
 ```
-cd ...../compat-drivers
-export GIT_TREE=../open80211s   # Assumes open80211s is in the same folder as compat-drivers
-export GIT_COMPAT_TREE=../compat  # Assumes compat is in the same folder as compat-drivers  
+cd ../compat-drivers
+export GIT_TREE=../../open80211s   # Adjust for actual folder location relative to compat-drivers
+export GIT_COMPAT_TREE=../../compat   # Adjust for actual folder location relative to compat-drivers  
 ./scripts/admin-update.sh
 make [-jN]  # -jN is optional and specifies the number of cores to use
 ```
@@ -80,7 +80,7 @@ Once the make is complete, you can install the driver(s) of interest or create a
 To install a driver, the driver-select script is used to select the driver to install and then `sudo make install` installs the driver.  Run `./scripts/driver-select` without arguments to see the list of drivers and driver groups that may be installed.
 ```
 cd ...../compat-drivers
-./scripts/driver-select ath
+./scripts/driver-select ath  # 'ath' is a driver group
 sudo make install
 ```
 This will install the selected driver(s) into the `/lib/modules/`uname -r`/updates/net/wireless` directory. 
