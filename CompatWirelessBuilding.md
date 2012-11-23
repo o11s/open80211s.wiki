@@ -1,5 +1,3 @@
-## Under Development:  I'm still testing this recipe.  This comment will be removed when it's solid.
-
 This page describes how to setup and use an Open80211S development environment using compat-drivers.  It is aimed at newcomers to Linux kernel development.  Application installation instructions are for Ubuntu and you may have to adapt them to your distribution.
 
 Note that compat-wireless is now called compat-drivers and it is part of the 'backport' project.  The following instructions for building Open80211S using compat-drivers are based on information in these pages:
@@ -25,9 +23,9 @@ chmod 755 get-compat-trees get-compat-kernels
 ./get-compat-trees
 ./get-compat-kernels 
 ```
-The get-compat-trees script clones '_compat_', '_devel/compat-drivers_', '_linux-next_', and '_linux-stable_' into your $HOME directory (unless you've changed $PREFIX.)
+The get-compat-trees script clones '_compat_', '_devel/compat-drivers_', '_linux-next_', and '_linux-stable_' into your $HOME directory (unless you've changed `$PREFIX`.)
 
-Note that the latter of these scripts (get-compat-kernels) is really not necessary if you are only building for the kernel version you have installed.
+Note that the latter of these scripts (get-compat-kernels) is really not necessary if you are only building for the kernel version you have installed.  It's use is described in the section **To build for a different kernel version than what's installed on the build machine** below.
 
 ### Fetch the o11s kernel
 ```
@@ -83,25 +81,27 @@ cd ...../compat-drivers
 ./scripts/driver-select ath  # 'ath' is a driver group
 sudo make install
 ```
-This will install the selected driver(s) into the `/lib/modules/`uname -r`/updates/net/wireless` directory. 
+This will install the selected driver(s) into the `/lib/modules/`uname -r`/updates/drivers/net/wireless` directory. 
 Currently activated drivers may be unloaded using `sudo make wlunload`.
 * The new driver may be activated using `sudo modprobe driver-name` (e.g. `sudo modprobe ath9k_htc`).
 * Information on which drivers are currently activated may be found with `lsmod | grep 80211`.
 * To discover what driver file is actually being used, use `modinfo driver-name` (e.g. `modinfo ath9k_htc`).  The full path to the driver file being used is at the top of the information returned.
 
-If you need to support more than one driver on a machine, it's a little tricky.  The driver-select.sh script provided won't let you do it. A work around:
+If you need to support more than one driver on a machine, it's a little tricky.  The driver-select.sh script provided won't let you do it. Here is a work-around:
 
 ```
- 1. Edit compat-drivers/Makefile to remove the uninstall target from install:
+ 1. ./scripts/driver-select restore   # To ensure no drivers are selected
+ 2. Edit compat-drivers/Makefile to remove the uninstall target from install:
 
  - install: uninstall install-modules install-scripts
  + install: install-modules install-scripts
 
- 2. ./scripts/driver-select driver1
- 3. sudo make install
- 4. ./scripts/driver-select restore   # Restores the tree to the initial state
- 5. ./scripts/driver-select driver2
- 6. sudo make install
+ 3. ./scripts/driver-select driver1
+ 4. sudo make install
+ 5. ./scripts/driver-select restore   # Restores the tree to the initial state
+ 6. ./scripts/driver-select driver2
+ 7. sudo make install
+ 8. /lib/modules/`uname -r`/updates/drivers/net/wireless  # To make sure both drivers have been installed
 ```
 
 ### Correcting Patch Errors
@@ -113,16 +113,20 @@ It is possible that admin-update.sh fails to apply some patches. In this case, r
 
 Then remember to run `./scripts/driver-select <your_driver_of_interest_here>` to avoid running into build errors for other drivers.  To discover what drivers and what driver groups can be selected (or what argument to use to select them) run `./scripts/driver-select` with no arguments.  To restore a compat-drivers tree to a neutral state with no driver selected, execute `./scripts/driver-select restore`.
 
-### To build for a different kernel version than what's installed on the build machine
-TODO
-````
-compat-drivers$ make KLIB=/home/pstoaks/sandbox/wl/compat-ksrc/lib/modules/3.5.7-030507-generic
-````
-
 ### Uninstalling Drivers
-TODO
+To uninstall drivers that have been installed (reverting to the original, kernel-provided drivers):
 
 ````
 compat-drivers$ sudo make wlunload
 compat-drivers$ sudo make uninstall
+compat-drivers$ ls /lib/modules/`uname -r`/updates/drivers/net # To verify that they've been cleaned up
+Reboot
+````
+
+### To build for a different kernel version than what's installed on the build machine
+It should be possible to build for a different version of the kernel than what you have installed on the build machine.  To do this, you'll need to run the `git-compat-kernels` script mentioned in the section **Download the compat-drivers code** (above.)  If run as user, this creates a folder in the `KSRC_PREFIX` folder (defaults to $HOME, defined in the script) named `compat-ksrc`.  If run as 'root', the additional kernel headers and modules are put in `/usr/src` and `/usr/lib/modules`.
+
+You can then build against one of the supported kernel versions by defining the `KLIB` Makefile variable, as shown here:
+````
+compat-drivers$ make KLIB=/home/pstoaks/sandbox/wl/compat-ksrc/lib/modules/3.5.7-030507-generic -j3
 ````
