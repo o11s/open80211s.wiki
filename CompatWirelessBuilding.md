@@ -1,6 +1,6 @@
-This page describes how to setup and use an Open80211S development environment using compat-drivers.  It is aimed at newcomers to Linux kernel development.  Application installation instructions are for Ubuntu and you may have to adapt them to your distribution.
+This page describes how to setup and use an open80211s development environment using compat-drivers.  It is aimed at newcomers to Linux kernel development.  Application installation instructions are for Ubuntu and you may have to adapt them to your distribution.
 
-Note that compat-wireless is now called compat-drivers and it is part of the 'backport' project.  The following instructions for building Open80211S using compat-drivers are based on information in these pages:
+Note that compat-wireless is now called compat-drivers and it is part of the 'backport' project.  The following instructions for building open80211s using compat-drivers are based on information in these pages:
 * [Compat-Drivers Documentation](https://backports.wiki.kernel.org/index.php/Documentation/compat-drivers)
 * [Compat-Drivers Hacking](https://backports.wiki.kernel.org/index.php/Documentation/compat-drivers/hacking)
 * [Getting Required Code](https://backports.wiki.kernel.org/index.php/Code#Getting_all_required_code)
@@ -12,7 +12,7 @@ sudo apt-get install build-essential libssl-dev linux-headers-`uname -r` libncur
 ```
 
 ### Download the compat-drivers code
-We will be following the instructions for generating a "stable release" using the Open80211S git repository as our 'linux-next'.  Two scripts are provided for getting the necessary source trees for compat-drivers.  The scripts work as provided, but you might want to examine them to better understand what they do.  In particular, you might want to modify the 'PREFIX' variable in these scripts so that they place the downloaded trees in your desired location.  By default, everything is dropped in your $HOME directory. (The following is a direct quote from
+We will be following the instructions for generating a "stable release" using the open80211s git repository as our 'linux-next'.  Two scripts are provided for getting the necessary source trees for compat-drivers.  The scripts work as provided, but you might want to examine them to better understand what they do.  In particular, you might want to modify the 'PREFIX' variable in these scripts so that they place the downloaded trees in your desired location.  By default, everything is dropped in your $HOME directory. (The following is a direct quote from
 [Getting Required Code](https://backports.wiki.kernel.org/index.php/Code#Getting_all_required_code).
 ```
 wget https://github.com/mcgrof/compat/raw/master/bin/get-compat-trees
@@ -42,7 +42,7 @@ git describe  # Should return the kernel commit open80211s is derived from.
 ```
 
 ### Checkout the 'correct' versions of the code
-For a clean build, the compat and compat-drivers git trees have to be set to the kernel rev branch that matches the most recent branch point of the Open80211S tree.  To determine which version is needed, check the top of the open80211s/Makefile.  It will look something like this:
+For a clean build, the compat and compat-drivers git trees have to be set to the kernel rev branch that matches the most recent branch point of the open80211s tree.  To determine which version is needed, check the top of the open80211s/Makefile.  It will look something like this:
 
 ```
 VERSION = 3
@@ -52,7 +52,7 @@ EXTRAVERSION =
 NAME = Terrified Chipmunk
 ```
 
-This indicates that current version of Open80211S is branched off of the 3.6 kernel.  We'll need the '3.6.y' branch of the various backport git trees.  (To discover what branch names are available in a repository, use `git branch -a`).
+This indicates that current version of open80211s is branched off of the 3.6 kernel.  We'll need the '3.6.y' branch of the various backport git trees.  (To discover what branch names are available in a repository, use `git branch -a`).
 
 ```
 cd ../compat
@@ -63,7 +63,7 @@ cd ../devel/compat-drivers
 git checkout -b linux-3.6.y origin/linux-3.6.y
 ```
 
-### Update compat-drivers with the Open80211S stuff and make
+### Update compat-drivers with the open80211s stuff and make
 ```
 cd ../compat-drivers
 export GIT_TREE=../../open80211s   # Adjust for actual folder location relative to compat-drivers
