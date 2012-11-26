@@ -23,12 +23,13 @@ chmod 755 get-compat-trees get-compat-kernels
 ./get-compat-trees
 ./get-compat-kernels 
 ```
-The get-compat-trees script clones '_compat_', '_devel/compat-drivers_', '_linux-next_', and '_linux-stable_' into your $HOME directory (unless you've changed `$PREFIX`.)
+The get-compat-trees script clones _compat_, _compat-drivers_, _linux-next_, and _linux-stable_ into your $HOME directory (unless you've changed `$PREFIX`.)
 
 Note that the latter of these scripts (get-compat-kernels) is really not necessary if you are only building for the kernel version you have installed.  It's use is described in the section **To build for a different kernel version than what's installed on the build machine** below.
 
 ### Fetch the o11s kernel
 ```
+cd $PREFIX       # $PREFIX being the same directory used by get-compat-trees
 git clone git://github.com/cozybit/open80211s.git
 ```
 Link it to the linux-stable repo.
@@ -77,7 +78,7 @@ Once the make is complete, you can install the driver(s) of interest or create a
 ### Installing The Driver
 To install a driver, the driver-select script is used to select the driver to install and then `sudo make install` installs the driver.  Run `./scripts/driver-select` without arguments to see the list of drivers and driver groups that may be installed.
 ```
-cd ...../compat-drivers
+cd ../devel/compat-drivers
 ./scripts/driver-select ath  # 'ath' is a driver group
 sudo make install
 ```
