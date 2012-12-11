@@ -1,0 +1,96 @@
+**Abstract**
+
+Mesh powersave is designed to allow a longer uptime for battery-powered mesh devices. Therefore, in times of no activity the radio receiver is switched off to conserve power. To determine times of inactivity power mode management, indication and scheduling are used.
+
+***
+
+**General info**
+
+The mesh powersave implementation consists of two separable parts. One part are the general powersave basics like management, indication, frame buffering and release, which allow coexistence in a network with powersaving nodes. They are also used as a basis for the second part of the implementation; the powersave doze and wakeup scheduling.
+
+***
+
+**Local PS mode management**
+
+The basic primitive for mesh powersave is the _enum nl80211_mesh_power_mode_, which holds the possible modes _unknown, active, light sleep, deep sleep_. _unknown_ is used only as the initial value when the own power mode is not set because no peering is established or when a peer's power mode is not known.
+
+Each node maintains a peer-specific power mode for established peer links and a non-peer power mode for all other non-peer neighbors.
+The peer-specific power mode is set up in the _local_pm_ field of the _sta_info_ structure on peer link establishment. It is set to the user-defined default power mode that is stored as part of the _struct mesh_config_. To avoid frame losses when switching to a lower power state after peering (and for possible use in a per-link dynamic powersave), the corresponding function can be called with a delay parameter that sets a per-STA timer accordingly. The _local_pm_ is updated when the PS status if the peering status of a neighbor changes.
+
+The non-peer power mode is set depending on the peer-specific power modes in the function _ieee80211_mps_local_status_update_: if there is at least one link in light or deep sleep mode, the non-peer power mode will be deep sleep mode. To allow successful peering, 802.11-2012 defines to temporarily set the non-peer power mode to active mode during peering.
+
+***
+
+**Indication**
+
+Both, the peer-specific power mode and the non-peer power mode are indicated in different frame types. The peer-specific power mode is announced in all individually-addressed QoS data frames. One special case is that after a power mode change the STAs indicate the new power mode with an individually-addressed QoS Null frame to the respective peer.
+
+The non-peer power mode is announced in management frames and group-addressed frames.
+In group addressed Mesh QoS Data frames the Mesh Power Save Level field in the QoS Control field indicates whether the local STA has any deep sleep peers. In beacon (and probe response) frames STAs indicate whether they have any deep sleep peers.
+
+For performance reasons, calls to the function setting the frame flags are placed in HWMP routing routines, as there the STA pointer is already available.
+
+***
+
+**Tracking**
+
+For each neighbor the non-peer power mode is stored and updated on each frame receipt. Individually-addressed QoS Data frames from peers contain their peer-specific power mode towards the receiver STA. The recive path handler _ieee80211_rx_h_sta_process_ is modified to extract information on both power modes on frame receipt of the respective frame type.
+
+***
+
+**Frame buffering**
+
+We have to PS buffer frames towards:
+* peers in light/deep sleep towards us
+* non-peers with non-peer deep sleep power mode
+* in case the peers peer-specific power mode is unknown use its non-peer power mode
+
+The trigger for buffering frames are the STA flag _WLAN_STA_PS_ for individually-addressed frames towards that STA, and the counter _num_sta_ps_ for all group-addressed frames; if there is at least one PS neighbor around, all group-addressed frames are buffered until the next DTIM beacon.
+
+In case a neighbor changes its power mode or peering status, we update the setting of the WLAN_STA_PS flag. This flag triggers the frame buffering routines for individually-addressed frames in the tx path used for client mode. Each _sta_info_ structure contains a frame buffer list called _ps_tx_buf_, which is used to buffer individually-addressed frames towards PS neighbors. Since drivers are not prepared for mesh PS routines, we do not inform the driver about the neighbor STA being in PS mode towards us (as _sta_ps_start_ would do).
+
+Some of the structures needed for PS previously belonged to the AP-specific structure _ieee80211_if_ap_. Thus, the _ps_data_ structure has been extracted and added to _ieee80211_if_mesh_ as well. This structure contains the TIM map, a counter how of PS neighbors and the group-addressed frame buffer. Functions using this structure are modified for mesh mode.
+
+***
+
+**Additional IEs**
+
+For frame release in mesh PS mode two additional IEs are used:
+* Awake Window IE
+* TIM IE
+
+The Awake Window IE announces the awake window value that determines how long the STA stays awake after sending its beacon. 
+
+The TIM IE, similarly as in AP mode, announces buffered individually-addressed frames for a peer STA in a bitmap field. In mesh mode the LLID/PLID are used (mod by 2007, which is the max capacity of the TIM bitmap).
+
+***
+
+**Frame release**
+
+Group-addressed frames are released after the next DTIM beacon, similarly to AP mode.
+How buffered individually-addressed frames are released depends on whether the STA is a peer or not. For non-peers IEEE802.11-2012 does not define anything specifically. We chose to release a single frame per beacon interval (these should only be peering/authentication frames, that are supposed to wake up the peer). Frames towards a peer STA are released in mesh Peer Service Periods (MPSPs).
+
+The start and format of a MPSP depends on multiple conditions:
+* receipt of a neighbor beacon with Awake Window IE
+* receipt of a trigger frame
+* buffered data indicated in received beacon
+* buffered data locally
+
+MPSPs are frame release periods between two peer STAs. Both STAs can be owner and/or recipient. The owner is transmitting while a recipient is only receiving frames.
+
+MPSPs start and end with a MPSP trigger frame. The setting of RSPI and EOSP frame flags determine if a MPSP starts or ends and which STA is the owner, recipient or both during the MPSP. The indication of buffered frames at the peer and the status of the local buffers determine which type of MPSP is started when a peer beacon is received. The buffered frames are transmitted only after the MPSP trigger frame has been acknowledged. To end a MPSP the owner sets the EOSP flag in the last QoS Data frame. In case the last
+frame is not a QoS data frame, we append a QoS Null frame after the last frame.
+
+We count the number of currently active MPSPs the local STA is owner and/or recipient in. This will be used to disallow doze state during ongoing MPSPs.
+
+***
+
+**Current limitations and bugs**
+
+Sometimes frames with RSPI flag are sent out, although they have not been intentionally created that way. Does not cause critical issues but causes overhead when peer has to neglect the MPSP start. Seen with ath9k and ath9k_htc.
+
+In HT channels MPSPs behave imperfectly and show large delay spikes and frame losses. This seems to be a problem with the driver/firmware/HW trying to perform frame aggregation.
+
+Authenticated mesh peering is currently not working when either node is configured to be in power save mode before the peering starts.
+
+ath9k_htc shows bad behavior when transmitting when being in powersave. Many frames get lost and delay is irregular.
