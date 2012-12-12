@@ -85,6 +85,17 @@ We count the number of currently active MPSPs the local STA is owner and/or reci
 
 ***
 
+**Doze/wakeup scheduling** 
+
+At first the driver is expected to register the mps_ops to mac80211 if it is capable of mesh PS. If the mps_ops are registered and the current PS link state allows to put the radio to doze state, mac80211 will configure the driver with the IEEE80211_CONF_PS flag similar to client mode. In difference to client mode PS, followingly mac80211 will control doze/wakeup explicitly by mps_ops calls to the driver.
+
+The design goal was to have all the functionality in mac80211 for the sake of maintainability and easy adaption of drivers. This comes of the cost of imperfect timing due to stack delay (beacon RX in HW until it arrives in mac80211) and use of jiffies as time reference instead of TSF timestamps.
+
+The interface mac80211<->driver is a minimal version of what Johannes proposed here:
+http://www.spinics.net/lists/linux-wireless/msg98881.html
+
+***
+
 **Current limitations and bugs**
 
 Sometimes frames with RSPI flag are sent out, although they have not been intentionally created that way. Does not cause critical issues but causes overhead when peer has to neglect the MPSP start. Seen with ath9k and ath9k_htc.
@@ -93,4 +104,6 @@ In HT channels MPSPs behave imperfectly and show large delay spikes and frame lo
 
 Authenticated mesh peering is currently not working when either node is configured to be in power save mode before the peering starts.
 
-ath9k_htc shows bad behavior when transmitting when being in powersave. Many frames get lost and delay is irregular.
+ath9k_htc shows bad behavior when transmitting when being in powersave. Many frames get lost and delay is irregular. Also the device gets stuck in a high power state and needs to be shut down completely to resolve this (see bug #16 https://github.com/cozybit/open80211s/issues/16).
+
+For carl9170 the device crashes after some time ("lost command responses/traps" -> device restart). Also it shows bad behavior when transmitting when being in powersave.
