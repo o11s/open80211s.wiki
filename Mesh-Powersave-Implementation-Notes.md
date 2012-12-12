@@ -1,16 +1,23 @@
-**Abstract**
+## Table of Contents
+
+1. [[Abstract|Mesh-Powersave-Implementation-Notes#wiki-abstract]]
+2. [[General info|Mesh-Powersave-Implementation-Notes#wiki-general]]
+3. [[Local PS mode management|Mesh-Powersave-Implementation-Notes#wiki-management]]
+4. [[Indication|Mesh-Powersave-Implementation-Notes#wiki-indication]]
+5. [[Tracking|Mesh-Powersave-Implementation-Notes#wiki-tracking]]
+6. [[Frame buffering|Mesh-Powersave-Implementation-Notes#wiki-buffering]]
+
+##Abstract <a name="abstract"></a>
 
 Mesh powersave is designed to allow a longer uptime for battery-powered mesh devices. Therefore, in times of no activity the radio receiver is switched off to conserve power. To determine times of inactivity power mode management, indication and scheduling are used.
 
-***
 
-**General info**
+##General info <a name="general"></a>
 
 The mesh powersave implementation consists of two separable parts. One part are the general powersave basics like management, indication, frame buffering and release, which allow coexistence in a network with powersaving nodes. They are also used as a basis for the second part of the implementation; the powersave doze and wakeup scheduling.
 
-***
 
-**Local PS mode management**
+##Local PS mode management <a name="management"></a>
 
 The basic primitive for mesh powersave is the _enum nl80211_mesh_power_mode_, which holds the possible modes _unknown, active, light sleep, deep sleep_. _unknown_ is used only as the initial value when the own power mode is not set because no peering is established or when a peer's power mode is not known.
 
@@ -19,9 +26,8 @@ The peer-specific power mode is set up in the _local_pm_ field of the _sta_info_
 
 The non-peer power mode is set depending on the peer-specific power modes in the function _ieee80211_mps_local_status_update_: if there is at least one link in light or deep sleep mode, the non-peer power mode will be deep sleep mode. To allow successful peering, 802.11-2012 defines to temporarily set the non-peer power mode to active mode during peering.
 
-***
 
-**Indication**
+##Indication <a name="indication"></a>
 
 Both, the peer-specific power mode and the non-peer power mode are indicated in different frame types. The peer-specific power mode is announced in all individually-addressed QoS data frames. One special case is that after a power mode change the STAs indicate the new power mode with an individually-addressed QoS Null frame to the respective peer.
 
@@ -30,15 +36,13 @@ In group addressed Mesh QoS Data frames the Mesh Power Save Level field in the Q
 
 For performance reasons, calls to the function setting the frame flags are placed in HWMP routing routines, as there the STA pointer is already available.
 
-***
 
-**Tracking**
+##Tracking <a name="tracking"></a>
 
 For each neighbor the non-peer power mode is stored and updated on each frame receipt. Individually-addressed QoS Data frames from peers contain their peer-specific power mode towards the receiver STA. The recive path handler _ieee80211_rx_h_sta_process_ is modified to extract information on both power modes on frame receipt of the respective frame type.
 
-***
 
-**Frame buffering**
+##Frame buffering <a name="buffering"></a>
 
 We have to PS buffer frames towards:
 * peers in light/deep sleep towards us
@@ -51,9 +55,8 @@ In case a neighbor changes its power mode or peering status, we update the setti
 
 Some of the structures needed for PS previously belonged to the AP-specific structure _ieee80211_if_ap_. Thus, the _ps_data_ structure has been extracted and added to _ieee80211_if_mesh_ as well. This structure contains the TIM map, a counter how of PS neighbors and the group-addressed frame buffer. Functions using this structure are modified for mesh mode.
 
-***
 
-**Additional IEs**
+##Additional IEs <a name="ies"></a>
 
 For frame release in mesh PS mode two additional IEs are used:
 * Awake Window IE
@@ -63,9 +66,8 @@ The Awake Window IE announces the awake window value that determines how long th
 
 The TIM IE, similarly as in AP mode, announces buffered individually-addressed frames for a peer STA in a bitmap field. In mesh mode the LLID/PLID are used (mod by 2007, which is the max capacity of the TIM bitmap).
 
-***
 
-**Frame release**
+##Frame release <a name="release"></a>
 
 Group-addressed frames are released after the next DTIM beacon, similarly to AP mode.
 How buffered individually-addressed frames are released depends on whether the STA is a peer or not. For non-peers IEEE802.11-2012 does not define anything specifically. We chose to release a single frame per beacon interval (these should only be peering/authentication frames, that are supposed to wake up the peer). Frames towards a peer STA are released in mesh Peer Service Periods (MPSPs).
@@ -83,9 +85,8 @@ frame is not a QoS data frame, we append a QoS Null frame after the last frame.
 
 We count the number of currently active MPSPs the local STA is owner and/or recipient in. This will be used to disallow doze state during ongoing MPSPs.
 
-***
 
-**Doze/wakeup scheduling** 
+##Doze/wakeup scheduling <a name="scheduling"></a>
 
 At first the driver is expected to register the mps_ops to mac80211 if it is capable of mesh PS. If the mps_ops are registered and the current PS link state allows to put the radio to doze state, mac80211 will configure the driver with the IEEE80211_CONF_PS flag similar to client mode. In difference to client mode PS, followingly mac80211 will control doze/wakeup explicitly by mps_ops calls to the driver.
 
@@ -94,9 +95,8 @@ The design goal was to have all the functionality in mac80211 for the sake of ma
 The interface mac80211<->driver is a minimal version of what Johannes proposed here:
 http://www.spinics.net/lists/linux-wireless/msg98881.html
 
-***
 
-**Current limitations and bugs**
+##Current limitations and bugs <a name="limitations"></a>
 
 Sometimes frames with RSPI flag are sent out, although they have not been intentionally created that way. Does not cause critical issues but causes overhead when peer has to neglect the MPSP start. Seen with ath9k and ath9k_htc.
 
