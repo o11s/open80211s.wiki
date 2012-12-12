@@ -39,6 +39,11 @@ The last state is reflected in the [**ft-powersave** integration branch in the o
 
 The mesh powersave implementation consists of two separable parts. One part are the general powersave basics like management, indication, frame buffering and release, which allow coexistence in a network with powersaving nodes. They are also used as a basis for the second part of the implementation; the powersave doze and wakeup scheduling.
 
+The design goal was to have all the functionality in mac80211 for the sake of maintainability and easy adaption of drivers. This comes of the cost of imperfect scheduling timing due to stack delay (beacon RX in HW until it arrives in mac80211) and use of jiffies as time reference instead of TSF timestamps. This is compensated with increased safety margin.s
+
+The interface mac80211<->driver is a minimal version (according to the current requirements) of what Johannes proposed here:
+http://www.spinics.net/lists/linux-wireless/msg98881.html
+
 
 ##Local PS mode management <a name="management"></a>
 
@@ -111,13 +116,11 @@ We count the number of currently active MPSPs the local STA is owner and/or reci
 
 ##Doze/wakeup scheduling <a name="scheduling"></a>
 
-At first the driver is expected to register the mps_ops to mac80211 if it is capable of mesh PS. If the mps_ops are registered and the current PS link state allows to put the radio to doze state, mac80211 will configure the driver with the IEEE80211_CONF_PS flag similar to client mode. In difference to client mode PS, followingly mac80211 will control doze/wakeup explicitly by mps_ops calls to the driver.
+At first the driver is expected to register the mps_ops to mac80211 if it is capable of mesh PS. If not the device will be able to coexist in a mesh with PS nodes and may even be configured for PS mode but will not actually conserve power itself.
 
-The design goal was to have all the functionality in mac80211 for the sake of maintainability and easy adaption of drivers. This comes of the cost of imperfect timing due to stack delay (beacon RX in HW until it arrives in mac80211) and use of jiffies as time reference instead of TSF timestamps.
+```ieee80211_mps_local_status_update``` updates the local Ps status of the individual links and calls ```ieee80211_mps_hw_conf```. If the mps_ops are registered and the current PS link state allows to put the radio to doze state, it will configure the driver with the ```IEEE80211_CONF_PS``` flag similar to client mode and set the ```mps_enabled``` flag of the ```struct ieee80211_local```. In difference to client mode PS, followingly mac80211 will control doze/wakeup explicitly by ```mps_ops``` calls to the driver.
 
-The interface mac80211<->driver is a minimal version of what Johannes proposed here:
-http://www.spinics.net/lists/linux-wireless/msg98881.html
-
+After ```mps_enabled``` is set, 
 
 ##Current limitations and bugs <a name="bugs"></a>
 
