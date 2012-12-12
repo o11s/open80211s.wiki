@@ -124,6 +124,10 @@ After ```mps_enabled``` is set, ```ieee80211_mps_schedule_update``` becomes acti
 
 Also triggered after ```mps_enabled``` is set is the mesh Awake Window. The beginning is marked by the ```ieee80211_beacon_get_tim``` call from the driver after the SWBA interrupt. ```ieee80211_mps_awake_window_start``` sets a timer, which on expiry will call ```ieee80211_mps_awake_window_end``` which issues a ```hw_doze``` call. There is no ```hw_wakeup``` call during the awake window start, as all tested hardware wakes up automatically on SWBA.
 
+```mps_ops``` currently contains two ops: ```hw_doze``` and ```hw_wakeup```. While ```hw_wakeup``` contains no additional logic, ```hw_doze``` performs a check on the local list of ```sta_info``` if any PS status flag permits doze state. That may be a scheduled beacon receipt or broadcast after DTIM (CAB). If no obstacles are found the status variables in ifmsh are updated and the doze call is issued.
+
+Storing redundant status variables for MPSPs, beacons and CAB in ifmsh has a reason; ```ieee80211_mps_hw_doze_allow``` is an exported function that may be called from the driver very frequently. We try to avoid iterating the sta_info list here. ```ieee80211_mps_hw_doze_allow``` is used for drivers like ath9k that have a tight wakeup/sleep loop that frequently tries to resume sleep state (e.g. within the awake window, during TX, after each frame receipt). Here ```ieee80211_mps_hw_doze_allow``` blocks the driver resuming doze prematurely.
+
 
 ##Current limitations and bugs <a name="bugs"></a>
 
