@@ -6,6 +6,11 @@
 4. [[Indication|Mesh-Powersave-Implementation-Notes#wiki-indication]]
 5. [[Tracking|Mesh-Powersave-Implementation-Notes#wiki-tracking]]
 6. [[Frame buffering|Mesh-Powersave-Implementation-Notes#wiki-buffering]]
+7. [[Additional IEs|Mesh-Powersave-Implementation-Notes#wiki-ies]]
+8. [[Frame release|Mesh-Powersave-Implementation-Notes#wiki-release]]
+9. [[Doze/wakeup scheduling|Mesh-Powersave-Implementation-Notes#wiki-scheduling]]
+10. [[Current limitations and bugs|Mesh-Powersave-Implementation-Notes#wiki-bugs]]
+
 
 ##Abstract <a name="abstract"></a>
 
