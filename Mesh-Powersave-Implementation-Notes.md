@@ -120,7 +120,10 @@ At first the driver is expected to register the mps_ops to mac80211 if it is cap
 
 ```ieee80211_mps_local_status_update``` updates the local Ps status of the individual links and calls ```ieee80211_mps_hw_conf```. If the mps_ops are registered and the current PS link state allows to put the radio to doze state, it will configure the driver with the ```IEEE80211_CONF_PS``` flag similar to client mode and set the ```mps_enabled``` flag of the ```struct ieee80211_local```. In difference to client mode PS, followingly mac80211 will control doze/wakeup explicitly by ```mps_ops``` calls to the driver.
 
-After ```mps_enabled``` is set, ```ieee80211_mps_schedule_update``` becomes active and stores timing information of received peer beacons in the ```sta_info``` structure. This information is used to set per-STA timers for the next TBTT of the peer. A parameter ```margin``` is used to compensate delays, beacon shifts and collisions.
+After ```mps_enabled``` is set, ```ieee80211_mps_schedule_update``` becomes active and stores timing information of received peer beacons in the ```sta_info``` structure. This information is used to set per-STA timers for the next TBTT of the peer. A parameter ```margin``` is used to compensate delays, beacon shifts and beacon losses. The margin is the time to wakeup before the calculated TBTT and to stay up after this time has passed. After that the beacon is considered missed and the next TBTT is projected, timers are set accordingly and the hardware is put to doze state until then. The margin is increased with the beacon miss count.
+
+Also triggered after ```mps_enabled``` is set is the mesh Awake Window. The beginning is marked by the ```ieee80211_beacon_get_tim``` call from the driver after the SWBA interrupt. ```ieee80211_mps_awake_window_start``` sets a timer, which on expiry will call ```ieee80211_mps_awake_window_end``` which issues a ```hw_doze``` call. There is no ```hw_wakeup``` call during the awake window start, as all tested hardware wakes up automatically on SWBA.
+
 
 ##Current limitations and bugs <a name="bugs"></a>
 
