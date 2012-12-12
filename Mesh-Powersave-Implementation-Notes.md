@@ -1,17 +1,17 @@
 ## Table of Contents
 
 0. [[Abstract|Mesh-Powersave-Implementation-Notes#wiki-abstract]]
-2. [[Where is it specified|Mesh-Powersave-Implementation-Notes#wiki-spec]]
-3. [[Files|Mesh-Powersave-Implementation-Notes#wiki-files]]
-4. [[General info|Mesh-Powersave-Implementation-Notes#wiki-general]]
-5. [[Local PS mode management|Mesh-Powersave-Implementation-Notes#wiki-management]]
-4. [[Indication|Mesh-Powersave-Implementation-Notes#wiki-indication]]
-5. [[Tracking|Mesh-Powersave-Implementation-Notes#wiki-tracking]]
-6. [[Frame buffering|Mesh-Powersave-Implementation-Notes#wiki-buffering]]
-7. [[Additional IEs|Mesh-Powersave-Implementation-Notes#wiki-ies]]
-8. [[Frame release|Mesh-Powersave-Implementation-Notes#wiki-release]]
-9. [[Doze/wakeup scheduling|Mesh-Powersave-Implementation-Notes#wiki-scheduling]]
-10. [[Current limitations and bugs|Mesh-Powersave-Implementation-Notes#wiki-bugs]]
+0. [[Where is it specified|Mesh-Powersave-Implementation-Notes#wiki-spec]]
+0. [[Files|Mesh-Powersave-Implementation-Notes#wiki-files]]
+0. [[General info|Mesh-Powersave-Implementation-Notes#wiki-general]]
+0. [[Local PS mode management|Mesh-Powersave-Implementation-Notes#wiki-management]]
+0. [[Indication|Mesh-Powersave-Implementation-Notes#wiki-indication]]
+0. [[Tracking|Mesh-Powersave-Implementation-Notes#wiki-tracking]]
+0. [[Frame buffering|Mesh-Powersave-Implementation-Notes#wiki-buffering]]
+0. [[Additional IEs|Mesh-Powersave-Implementation-Notes#wiki-ies]]
+0. [[Frame release|Mesh-Powersave-Implementation-Notes#wiki-release]]
+0. [[Doze/wakeup scheduling|Mesh-Powersave-Implementation-Notes#wiki-scheduling]]
+0. [[Current limitations and bugs|Mesh-Powersave-Implementation-Notes#wiki-bugs]]
 
 
 ##Abstract <a name="abstract"></a>
