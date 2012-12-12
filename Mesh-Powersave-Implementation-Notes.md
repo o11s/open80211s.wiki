@@ -120,7 +120,7 @@ At first the driver is expected to register the mps_ops to mac80211 if it is cap
 
 ```ieee80211_mps_local_status_update``` updates the local Ps status of the individual links and calls ```ieee80211_mps_hw_conf```. If the mps_ops are registered and the current PS link state allows to put the radio to doze state, it will configure the driver with the ```IEEE80211_CONF_PS``` flag similar to client mode and set the ```mps_enabled``` flag of the ```struct ieee80211_local```. In difference to client mode PS, followingly mac80211 will control doze/wakeup explicitly by ```mps_ops``` calls to the driver.
 
-After ```mps_enabled``` is set, 
+After ```mps_enabled``` is set, ```ieee80211_mps_schedule_update``` becomes active and stores timing information of received peer beacons. This information is used to set per-STA timers for the next TBTT of the peer. A parameter ```margin``` is used to compensate delays, beacon shifts and collisions. See 
 
 ##Current limitations and bugs <a name="bugs"></a>
 
