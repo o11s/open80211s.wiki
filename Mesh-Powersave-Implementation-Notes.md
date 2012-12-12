@@ -1,8 +1,10 @@
 ## Table of Contents
 
 1. [[Abstract|Mesh-Powersave-Implementation-Notes#wiki-abstract]]
-2. [[General info|Mesh-Powersave-Implementation-Notes#wiki-general]]
-3. [[Local PS mode management|Mesh-Powersave-Implementation-Notes#wiki-management]]
+2. [[Where is it specified|Mesh-Powersave-Implementation-Notes#wiki-spec]]
+3. [[Files|Mesh-Powersave-Implementation-Notes#wiki-files]]
+4. [[General info|Mesh-Powersave-Implementation-Notes#wiki-general]]
+5. [[Local PS mode management|Mesh-Powersave-Implementation-Notes#wiki-management]]
 4. [[Indication|Mesh-Powersave-Implementation-Notes#wiki-indication]]
 5. [[Tracking|Mesh-Powersave-Implementation-Notes#wiki-tracking]]
 6. [[Frame buffering|Mesh-Powersave-Implementation-Notes#wiki-buffering]]
@@ -15,6 +17,18 @@
 ##Abstract <a name="abstract"></a>
 
 Mesh powersave is designed to allow a longer uptime for battery-powered mesh devices. Therefore, in times of no activity the radio receiver is switched off to conserve power. To determine times of inactivity power mode management, indication and scheduling are used.
+
+
+## Where is it specified <a name="spec"></a>
+
+Powersave in a mesh MBSS is specified in section 13.14 of the IEEE standard 802.11-2012.
+
+
+## Where is it implemented <a name="files"></a>
+
+Changes have be made to ```nl80211```, ```cfg80211``` and ```mac80211```. ```net/mac80211/mesh_ps.c``` is the central hub for all mesh PS code if you intend to review and/or extend it. Hooks are placed in multiple places in transmit and receive paths, routing and peering code.
+
+The last state is reflected in the [**ft-powersave** integration branch in the open80211s repo](https://github.com/cozybit/open80211s/tree/ft-powersave).
 
 
 ##General info <a name="general"></a>
@@ -101,7 +115,7 @@ The interface mac80211<->driver is a minimal version of what Johannes proposed h
 http://www.spinics.net/lists/linux-wireless/msg98881.html
 
 
-##Current limitations and bugs <a name="limitations"></a>
+##Current limitations and bugs <a name="bugs"></a>
 
 * Sometimes frames with RSPI flag are sent out, although they have not been intentionally created that way. Does not cause critical issues but causes overhead when peer has to neglect the MPSP start. Seen with ath9k and ath9k_htc.
 
