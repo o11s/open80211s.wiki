@@ -1,6 +1,6 @@
 ## Table of Contents
 
-[[Abstract|Mesh-Powersave-Implementation-Notes#wiki-abstract]]
+0. [[Abstract|Mesh-Powersave-Implementation-Notes#wiki-abstract]]
 2. [[Where is it specified|Mesh-Powersave-Implementation-Notes#wiki-spec]]
 3. [[Files|Mesh-Powersave-Implementation-Notes#wiki-files]]
 4. [[General info|Mesh-Powersave-Implementation-Notes#wiki-general]]
