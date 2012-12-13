@@ -42,8 +42,8 @@ The mesh powersave implementation consists of two separable parts. One part are 
 
 The design goal was to have all the functionality in mac80211 for the sake of maintainability and easy adaption of drivers. This comes of the cost of imperfect scheduling timing due to stack delay (beacon RX in HW until it arrives in mac80211) and use of jiffies as time reference instead of TSF timestamps. This is compensated with increased safety margin.s
 
-The interface mac80211<->driver is a minimal version (according to the current requirements) of what Johannes proposed here:
-http://www.spinics.net/lists/linux-wireless/msg98881.html
+The interface mac80211<->driver is a minimal version (according to the current requirements) of what Johannes proposed [here](http://www.spinics.net/lists/linux-wireless/msg98881.html).
+
 
 
 ##Local PS mode management <a name="management"></a>
