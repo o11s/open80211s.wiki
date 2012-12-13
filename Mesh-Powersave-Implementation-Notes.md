@@ -129,7 +129,7 @@ After mps_enabled is set, ```ieee80211_mps_schedule_update``` becomes active and
 
 [[/images_mps/margin.png|frame|alt=This image shows how we deal with missing beacons and jitter. The margin parameter is chosen to compensate the usual jitter. Since beacons are missed regularly we just go to sleep after missing one. The margin is increased with each miss to compensate possible drift and reset upon successful receipt.|width=630px]]
 
-After ```mps_enabled``` is set also the mesh Awake Window routines are triggered. The beginning is marked by the ```ieee80211_beacon_get_tim``` call from the driver after the SWBA interrupt. ```ieee80211_mps_awake_window_start``` sets a timer, which on expiry will call ```ieee80211_mps_awake_window_end``` which issues a hw_doze call. There is no hw_wakeup call during the awake window start, as all tested hardware wakes up automatically on SWBA.
+After mps_enabled is set also the mesh Awake Window routines are triggered. The beginning is marked by the ```ieee80211_beacon_get_tim``` call from the driver after the SWBA interrupt. ```ieee80211_mps_awake_window_start``` sets a timer, which on expiry will call ```ieee80211_mps_awake_window_end``` which issues a hw_doze call. There is no hw_wakeup call during the awake window start, as all tested hardware wakes up automatically on SWBA.
 
 [[/images_mps/scheduling_overall.png|frame|alt=This image shows the resulting behaviour of a mesh STA with a single peer which it is in light sleep towards. The STA stays awake for the Awake Window duration after sending its beacon and wakes up for its peer's beacon.|width=630px]]
 
