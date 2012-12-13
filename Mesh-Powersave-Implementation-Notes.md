@@ -28,12 +28,12 @@ Mesh powersave is designed to allow a longer uptime for battery-powered mesh dev
 
 ## Where is it specified <a name="spec"></a>
 
-Powersave in a mesh MBSS is specified in section 13.14 of the IEEE standard 802.11-2012.
+Powersave in a mesh BSS is specified in section 13.14 of the IEEE standard 802.11-2012.
 
 
 ## Where is it implemented <a name="files"></a>
 
-Changes have be made to nl80211, cfg80211 and mac80211. net/mac80211/mesh_ps.c is the central hub for all mesh PS code if you intend to review and/or extend it. Hooks are placed in multiple places in transmit and receive paths, routing and peering code.
+Changes have be made to _nl80211_, _cfg80211_ and _mac80211_. ```net/mac80211/mesh_ps.c``` is the central hub for all mesh PS code if you intend to review and/or extend it. Hooks are placed in multiple places in transmit and receive paths, routing and peering code.
 
 The last state is reflected in the [**ft-powersave** integration branch in the open80211s repo](https://github.com/cozybit/open80211s/tree/ft-powersave).
 
@@ -42,14 +42,14 @@ The last state is reflected in the [**ft-powersave** integration branch in the o
 
 The mesh powersave implementation consists of two separable parts. One part are the general powersave basics like [[management|Mesh-Powersave-Implementation-Notes#wiki-management]], [[indication|Mesh-Powersave-Implementation-Notes#wiki-indication]], [[tracking|Mesh-Powersave-Implementation-Notes#wiki-tracking]], [[frame buffering|Mesh-Powersave-Implementation-Notes#wiki-buffering]] and [[release|Mesh-Powersave-Implementation-Notes#wiki-release]], which allow coexistence in a network with powersaving nodes. They are also used as a basis for the second part of the implementation; the [[powersave doze and wakeup scheduling|Mesh-Powersave-Implementation-Notes#wiki-scheduling]] and its [[hooks into the driver|Mesh-Powersave-Implementation-Notes#wiki-driver]].
 
-The design goal was to have all the functionality in mac80211 for the sake of maintainability and easy adaption of drivers. This comes with the cost of imperfect scheduling timing due to stack delay (beacon RX in HW until it arrives in mac80211) and use of jiffies as time reference instead of TSF timestamps. This is compensated with increased safety margins.
+The design goal was to have all the functionality in _mac80211_ for the sake of maintainability and easy adaption of drivers. This comes with the cost of imperfect scheduling timing due to stack delay (beacon RX in HW until it arrives in _mac80211_) and use of jiffies as time reference instead of TSF timestamps. This is compensated with increased safety margins.
 
-The interface mac80211<->driver is a minimal version of what Johannes proposed [here](http://www.spinics.net/lists/linux-wireless/msg98881.html) (adapted to the current requirements) .
+The interface _mac80211_<->driver is a minimal version of what Johannes proposed [here](http://www.spinics.net/lists/linux-wireless/msg98881.html) (adapted to the current requirements) .
 
 
 ##Local PS mode management <a name="management"></a>
 
-The basic primitive for mesh powersave is the enum nl80211_mesh_power_mode, which holds the possible modes unknown, active, light sleep, deep sleep. unknown is used only as the initial value when the own power mode is not set because no peering is established or when a peer's power mode is not known.
+The basic primitive for mesh powersave is the _enum nl80211_mesh_power_mode_, which holds the possible modes _unknown_, _active_, _light sleep_, _deep sleep_. _unknown_ is used only as the initial value when the own power mode is not set because no peering is established or when a peer's power mode is not known.
 
 Each node maintains a peer-specific power mode for established peer links and a non-peer power mode for all other non-peer neighbors.
 The peer-specific power mode is set up in the _local_pm_ field of the _sta_info_ structure on peer link establishment. It is set to the user-defined default power mode that is stored as part of the struct mesh_config. To avoid frame losses when switching to a lower power state after peering (and for possible use in a per-link dynamic powersave), the corresponding function can be called with a delay parameter that sets a per-STA timer accordingly. The local_pm is updated when the PS status if the peering status of a neighbor changes.
