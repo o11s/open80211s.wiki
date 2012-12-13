@@ -15,6 +15,7 @@ add images from slides
 0. [[Additional IEs|Mesh-Powersave-Implementation-Notes#wiki-ies]]
 0. [[Frame release|Mesh-Powersave-Implementation-Notes#wiki-release]]
 0. [[Doze/wakeup scheduling|Mesh-Powersave-Implementation-Notes#wiki-scheduling]]
+0. [[Driver extensions|Mesh-Powersave-Implementation-Notes#wiki-driver]]
 0. [[Userspace access|Mesh-Powersave-Implementation-Notes#wiki-userspace]]
 0. [[Current limitations and bugs|Mesh-Powersave-Implementation-Notes#wiki-bugs]]
 
@@ -38,9 +39,9 @@ The last state is reflected in the [**ft-powersave** integration branch in the o
 
 ##General info <a name="general"></a>
 
-The mesh powersave implementation consists of two separable parts. One part are the general powersave basics like [[management|Mesh-Powersave-Implementation-Notes#wiki-management]], [[indication|Mesh-Powersave-Implementation-Notes#wiki-indication]], [[tracking|Mesh-Powersave-Implementation-Notes#wiki-tracking]], [[frame buffering|Mesh-Powersave-Implementation-Notes#wiki-buffering]] and [[release|Mesh-Powersave-Implementation-Notes#wiki-release]], which allow coexistence in a network with powersaving nodes. They are also used as a basis for the second part of the implementation; the [[powersave doze and wakeup scheduling|Mesh-Powersave-Implementation-Notes#wiki-scheduling]].
+The mesh powersave implementation consists of two separable parts. One part are the general powersave basics like [[management|Mesh-Powersave-Implementation-Notes#wiki-management]], [[indication|Mesh-Powersave-Implementation-Notes#wiki-indication]], [[tracking|Mesh-Powersave-Implementation-Notes#wiki-tracking]], [[frame buffering|Mesh-Powersave-Implementation-Notes#wiki-buffering]] and [[release|Mesh-Powersave-Implementation-Notes#wiki-release]], which allow coexistence in a network with powersaving nodes. They are also used as a basis for the second part of the implementation; the [[powersave doze and wakeup scheduling|Mesh-Powersave-Implementation-Notes#wiki-scheduling]] and its [[hooks into the driver|Mesh-Powersave-Implementation-Notes#wiki-driver]].
 
-The design goal was to have all the functionality in mac80211 for the sake of maintainability and easy adaption of drivers. This comes of the cost of imperfect scheduling timing due to stack delay (beacon RX in HW until it arrives in mac80211) and use of jiffies as time reference instead of TSF timestamps. This is compensated with increased safety margin.s
+The design goal was to have all the functionality in mac80211 for the sake of maintainability and easy adaption of drivers. This comes of the cost of imperfect scheduling timing due to stack delay (beacon RX in HW until it arrives in mac80211) and use of jiffies as time reference instead of TSF timestamps. This is compensated with increased safety margin.
 
 The interface mac80211<->driver is a minimal version (according to the current requirements) of what Johannes proposed [here](http://www.spinics.net/lists/linux-wireless/msg98881.html).
 
@@ -128,6 +129,11 @@ Also triggered after mps_enabled is set is the mesh Awake Window. The beginning 
 mps_ops currently contains two ops: hw_doze and hw_wakeup. While hw_wakeup contains no additional logic, hw_doze performs a check on the local list of sta_info if any PS status flag permits doze state. That may be a scheduled beacon receipt or broadcast after DTIM (CAB). If no obstacles are found the status variables in ifmsh are updated and the doze call is issued.
 
 Storing redundant status variables for MPSPs, beacons and CAB in ifmsh has a reason; ieee80211_mps_hw_doze_allow is an exported function that may be called from the driver very frequently. We try to avoid iterating the sta_info list here. ieee80211_mps_hw_doze_allow is used for drivers like ath9k that have a tight wakeup/sleep loop that frequently tries to resume sleep state (e.g. within the awake window, during TX, after each frame receipt). Here ieee80211_mps_hw_doze_allow blocks the driver resuming doze prematurely.
+
+
+##Driver extensions <a name="driver"></a>
+The design goal of the current implementation was to concentrate most functions in mac80211. Thus, the required changes to the driver are minimal. First, the driver needs to register its mps_ops on mesh interface_add.
+Second, the driver has to implement the required calls mps_doze and mps_wakeup. These should override the driver's PS status variables that are already implemented in mac80211 (beacon and CAB). In case the driver sets any hardware wakeup scheduling for the AP, also this should be overridden. Third and last, if the driver has a sleep/wakeup loop, it has to add ieee80211_mps_doze_allow as an additional check before going to sleep.
 
 
 ##Userspace access <a name="userspace"></a>
