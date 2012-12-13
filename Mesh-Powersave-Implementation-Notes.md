@@ -25,8 +25,8 @@ add images from slides
 
 Mesh powersave is designed to allow a longer uptime for battery-powered mesh devices. Therefore, in times of no activity the radio receiver is switched off to conserve power. To determine times of inactivity power mode management, indication and scheduling are used.
 
-[[/images_mps/link_active.png|frame|alt=link_active|width=650px]]
-[[/images_mps/link_light.png|frame|alt=link_light|width=650px]]
+[[/images_mps/link_active.png|frame|alt=link_active|width=630px]]
+[[/images_mps/link_light.png|frame|alt=link_light|width=630px]]
 
 ## Where is it specified <a name="spec"></a>
 
