@@ -115,7 +115,7 @@ MPSPs are frame release periods between two peer STAs. Both STAs can be owner an
 MPSPs start and end with a MPSP trigger frame. The setting of RSPI and EOSP frame flags determine if a MPSP starts or ends and which STA is the owner, recipient or both during the MPSP. The indication of buffered frames at the peer and the status of the local buffers determine which type of MPSP is started when a peer beacon is received. The buffered frames are transmitted only after the MPSP trigger frame has been acknowledged. To end a MPSP the owner sets the EOSP flag in the last QoS Data frame. In case the last
 frame is not a QoS data frame, we append a QoS Null frame after the last frame.
 
-[[/images_mps/mpsp.svg|frame|alt=mpsp]]
+[[/images_mps/mpsp.png|frame|alt=mpsp|width=630px]]
 
 We count the number of currently active MPSPs the local STA is owner and/or recipient in. This will be used to disallow doze state during ongoing MPSPs.
 
@@ -128,12 +128,12 @@ ieee80211_mps_local_status_update updates the local Ps status of the individual 
 
 After mps_enabled is set, ieee80211_mps_schedule_update becomes active and stores timing information of received peer beacons in the sta_info structure. This information is used to set per-STA timers for the next TBTT of the peer. A parameter margin is used to compensate delays, beacon shifts and beacon losses. The margin is the time to wakeup before the calculated TBTT and to stay up after this time has passed. After that the beacon is considered missed and the next TBTT is projected, timers are set accordingly and the hardware is put to doze state until then. The margin is increased with the beacon miss count.
 
-[[/images_mps/beacon_miss.png|frame|alt=beacon_miss]]
-[[/images_mps/margin.svg|frame|alt=margin]]
+[[/images_mps/beacon_miss.png|frame|alt=beacon_miss|width=630px]]
+[[/images_mps/margin.png|frame|alt=margin|width=630px]]
 
 Also triggered after mps_enabled is set is the mesh Awake Window. The beginning is marked by the ieee80211_beacon_get_tim call from the driver after the SWBA interrupt. ieee80211_mps_awake_window_start sets a timer, which on expiry will call ieee80211_mps_awake_window_end which issues a hw_doze call. There is no hw_wakeup call during the awake window start, as all tested hardware wakes up automatically on SWBA.
 
-[[/images_mps/scheduling_overall.svg|frame|alt=scheduling_overall]]
+[[/images_mps/scheduling_overall.png|frame|alt=scheduling_overall|width=630px]]
 
 mps_ops currently contains two ops: hw_doze and hw_wakeup. While hw_wakeup contains no additional logic, hw_doze performs a check on the local list of sta_info if any PS status flag permits doze state. That may be a scheduled beacon receipt or broadcast after DTIM (CAB). If no obstacles are found the status variables in ifmsh are updated and the doze call is issued.
 
