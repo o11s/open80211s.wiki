@@ -51,7 +51,7 @@ http://www.spinics.net/lists/linux-wireless/msg98881.html
 The basic primitive for mesh powersave is the ```enum nl80211_mesh_power_mode```, which holds the possible modes ```unknown, active, light sleep, deep sleep```. ```unknown``` is used only as the initial value when the own power mode is not set because no peering is established or when a peer's power mode is not known.
 
 Each node maintains a peer-specific power mode for established peer links and a non-peer power mode for all other non-peer neighbors.
-The peer-specific power mode is set up in the _local_pm_ field of the _sta_info_ structure on peer link establishment. It is set to the user-defined default power mode that is stored as part of the ```struct mesh_config```. To avoid frame losses when switching to a lower power state after peering (and for possible use in a per-link dynamic powersave), the corresponding function can be called with a delay parameter that sets a per-STA timer accordingly. The ```local_pm``` is updated when the PS status if the peering status of a neighbor changes.
+The peer-specific power mode is set up in the ```local_pm``` field of the ```sta_info``` structure on peer link establishment. It is set to the user-defined default power mode that is stored as part of the ```struct mesh_config```. To avoid frame losses when switching to a lower power state after peering (and for possible use in a per-link dynamic powersave), the corresponding function can be called with a delay parameter that sets a per-STA timer accordingly. The ```local_pm``` is updated when the PS status if the peering status of a neighbor changes.
 
 The non-peer power mode is set depending on the peer-specific power modes in the function ```ieee80211_mps_local_status_update```: if there is at least one link in light or deep sleep mode, the non-peer power mode will be deep sleep mode. To allow successful peering, 802.11-2012 defines to temporarily set the non-peer power mode to active mode during peering.
 
@@ -138,7 +138,7 @@ Storing redundant status variables for MPSPs, beacons and CAB in ifmsh has a rea
 
 * Authenticated mesh peering is currently not working when either node is configured to be in power save mode before the peering starts.
 
-* ath9k_htc shows bad behavior when transmitting when being in powersave. Many frames get lost and delay is irregular. Also the device gets stuck in a high power state and needs to be shut down completely to resolve this (see bug #16 https://github.com/cozybit/open80211s/issues/16).
+* ath9k_htc shows bad behavior when transmitting when being in powersave. Many frames get lost and delay is irregular. Also the device gets stuck in a high power state and needs to be shut down completely to resolve this (see [bug #16](https://github.com/cozybit/open80211s/issues/16).
 
 * For carl9170 the device crashes after some time ("lost command responses/traps" -> device restart). Also it shows bad behavior when transmitting when being in powersave.
 
