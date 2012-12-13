@@ -23,10 +23,11 @@ add images from slides
 
 ##Abstract <a name="abstract"></a>
 
-Mesh powersave is designed to allow a longer uptime for battery-powered mesh devices. Therefore, in times of no activity the radio receiver is switched off to conserve power. To determine times of inactivity power mode management, indication and scheduling are used.
+Mesh powersave is designed to allow a longer uptime for battery-powered mesh devices. Therefore, in times of no activity the radio receiver is switched off to conserve power. When data passing a mesh link in powersave, the data is transmitted in bursts which allows to power down the receiver in the times of no activity. 
 
-[[/images_mps/link_active.png|frame|alt=link_active|width=630px]]
-[[/images_mps/link_light.png|frame|alt=link_light|width=630px]]
+[[/images_mps/link_active.png|frame|alt=1Mbps UDP data passing a link in active mode|width=630px]]
+[[/images_mps/link_light.png|frame|alt=1Mbps UDP data passing a link in light sleep mode|width=630px]]
+
 
 ## Where is it specified <a name="spec"></a>
 
@@ -115,7 +116,7 @@ MPSPs are frame release periods between two peer STAs. Both STAs can be owner an
 MPSPs start and end with a MPSP trigger frame. The setting of RSPI and EOSP frame flags determine if a MPSP starts or ends and which STA is the owner, recipient or both during the MPSP. The indication of buffered frames at the peer and the status of the local buffers determine which type of MPSP is started when a peer beacon is received. The buffered frames are transmitted only after the MPSP trigger frame has been acknowledged. To end a MPSP the owner sets the EOSP flag in the last QoS Data frame. In case the last
 frame is not a QoS data frame, we append a QoS Null frame after the last frame.
 
-[[/images_mps/mpsp.png|frame|alt=mpsp|width=630px]]
+[[/images_mps/mpsp.png|frame|alt=This example shows a MPSP where both STA are owner and recipient (both are transmitting data).|width=630px]]
 
 We count the number of currently active MPSPs the local STA is owner and/or recipient in. This will be used to disallow doze state during ongoing MPSPs.
 
@@ -128,12 +129,13 @@ ieee80211_mps_local_status_update updates the local Ps status of the individual 
 
 After mps_enabled is set, ieee80211_mps_schedule_update becomes active and stores timing information of received peer beacons in the sta_info structure. This information is used to set per-STA timers for the next TBTT of the peer. A parameter margin is used to compensate delays, beacon shifts and beacon losses. The margin is the time to wakeup before the calculated TBTT and to stay up after this time has passed. After that the beacon is considered missed and the next TBTT is projected, timers are set accordingly and the hardware is put to doze state until then. The margin is increased with the beacon miss count.
 
-[[/images_mps/beacon_miss.png|frame|alt=beacon_miss|width=630px]]
-[[/images_mps/margin.png|frame|alt=margin|width=630px]]
+[[/images_mps/beacon_miss.png|frame|alt=These plot depict interval lengths between consecutive beacons. The upper image shows that regularly beacons are missing and the resulting interval between consecutive beacons is two or three times the regular beacon interval. The lower image shows the beacon jitter in more detail to estimate the usual spread of beacon RX times.|width=630px]]
+
+[[/images_mps/margin.png|frame|alt=This image shows how we deal with missing beacons and jitter. The margin parameter is chosen to compensate the usual jitter. Since missing beacons is regularly happening we just go to sleep after missing one. The margin is increased with each miss to compensate possible drift and reset upon successful receipt.|width=630px]]
 
 Also triggered after mps_enabled is set is the mesh Awake Window. The beginning is marked by the ieee80211_beacon_get_tim call from the driver after the SWBA interrupt. ieee80211_mps_awake_window_start sets a timer, which on expiry will call ieee80211_mps_awake_window_end which issues a hw_doze call. There is no hw_wakeup call during the awake window start, as all tested hardware wakes up automatically on SWBA.
 
-[[/images_mps/scheduling_overall.png|frame|alt=scheduling_overall|width=630px]]
+[[/images_mps/scheduling_overall.png|frame|alt=This image shows the resulting behaviour of a mesh STA with a single peer which it is in light sleep towards. The STA stays awake for the Awake Window duration after sending its beacon and wakes up for its peer's beacon.|width=630px]]
 
 mps_ops currently contains two ops: hw_doze and hw_wakeup. While hw_wakeup contains no additional logic, hw_doze performs a check on the local list of sta_info if any PS status flag permits doze state. That may be a scheduled beacon receipt or broadcast after DTIM (CAB). If no obstacles are found the status variables in ifmsh are updated and the doze call is issued.
 
