@@ -143,7 +143,7 @@ In case of behavioural differences to the current hardware (e.g. no wakeup on SW
 
 ##Userspace access <a name="userspace"></a>
 
-Mesh power modes can be controlled with nl80211. Following are examples with iw.
+Mesh power modes can be controlled with nl80211. Following are some examples using iw.
 
 We bring up a mesh point ZOTAC10 with default power mode set to light sleep.
 ```
@@ -280,7 +280,7 @@ For testing the mesh powersave code, three tests are recommended:
 
 Following are some consumption characteristics of different USB devices:
 
-|device                      | idle (down) | active (PS) | active (no PS) |
+| device                     | idle (down) | active (PS) | active (no PS) |
 |----------------------------|-------------|-------------|----------------|
 | TL-WN821 (ath9k)           | 37mA        | 150mA       | 232mA          |
 | TL-WN721 (ath9k)           | 37mA        | 56mA        | 118mA          |
