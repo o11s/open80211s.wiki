@@ -8,6 +8,7 @@ add images from slides
 0. [[Where is it specified|Mesh-Powersave-Implementation-Notes#wiki-spec]]
 0. [[Files|Mesh-Powersave-Implementation-Notes#wiki-files]]
 0. [[General info|Mesh-Powersave-Implementation-Notes#wiki-general]]
+0. [[Userspace access|Mesh-Powersave-Implementation-Notes#wiki-userspace]]
 0. [[Local PS mode management|Mesh-Powersave-Implementation-Notes#wiki-management]]
 0. [[Indication|Mesh-Powersave-Implementation-Notes#wiki-indication]]
 0. [[Tracking|Mesh-Powersave-Implementation-Notes#wiki-tracking]]
@@ -45,6 +46,7 @@ The interface mac80211<->driver is a minimal version (according to the current r
 http://www.spinics.net/lists/linux-wireless/msg98881.html
 
 
+##Userspace access <a name="userspace"></a>
 Mesh power modes can be controlled with nl80211. Following are examples with iw.
 
 We bring up a mesh point ZOTAC10 with default power mode set to light sleep.
