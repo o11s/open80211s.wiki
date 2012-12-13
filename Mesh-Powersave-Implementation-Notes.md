@@ -42,10 +42,9 @@ The last state is reflected in the [**ft-powersave** integration branch in the o
 
 The mesh powersave implementation consists of two separable parts. One part are the general powersave basics like [[management|Mesh-Powersave-Implementation-Notes#wiki-management]], [[indication|Mesh-Powersave-Implementation-Notes#wiki-indication]], [[tracking|Mesh-Powersave-Implementation-Notes#wiki-tracking]], [[frame buffering|Mesh-Powersave-Implementation-Notes#wiki-buffering]] and [[release|Mesh-Powersave-Implementation-Notes#wiki-release]], which allow coexistence in a network with powersaving nodes. They are also used as a basis for the second part of the implementation; the [[powersave doze and wakeup scheduling|Mesh-Powersave-Implementation-Notes#wiki-scheduling]] and its [[hooks into the driver|Mesh-Powersave-Implementation-Notes#wiki-driver]].
 
-The design goal was to have all the functionality in mac80211 for the sake of maintainability and easy adaption of drivers. This comes of the cost of imperfect scheduling timing due to stack delay (beacon RX in HW until it arrives in mac80211) and use of jiffies as time reference instead of TSF timestamps. This is compensated with increased safety margin.
+The design goal was to have all the functionality in mac80211 for the sake of maintainability and easy adaption of drivers. This comes with the cost of imperfect scheduling timing due to stack delay (beacon RX in HW until it arrives in mac80211) and use of jiffies as time reference instead of TSF timestamps. This is compensated with increased safety margins.
 
-The interface mac80211<->driver is a minimal version (according to the current requirements) of what Johannes proposed [here](http://www.spinics.net/lists/linux-wireless/msg98881.html).
-
+The interface mac80211<->driver is a minimal version of what Johannes proposed [here](http://www.spinics.net/lists/linux-wireless/msg98881.html) (adapted to the current requirements) .
 
 
 ##Local PS mode management <a name="management"></a>
