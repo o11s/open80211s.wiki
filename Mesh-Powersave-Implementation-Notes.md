@@ -17,6 +17,7 @@ add images from slides
 0. [[Doze/wakeup scheduling|Mesh-Powersave-Implementation-Notes#wiki-scheduling]]
 0. [[Driver extensions|Mesh-Powersave-Implementation-Notes#wiki-driver]]
 0. [[Userspace access|Mesh-Powersave-Implementation-Notes#wiki-userspace]]
+0. [[Test cases|Mesh-Powersave-Implementation-Notes#wiki-test]]
 0. [[Current limitations and bugs|Mesh-Powersave-Implementation-Notes#wiki-bugs]]
 
 
@@ -137,6 +138,8 @@ The design goal of the current implementation was to concentrate most functions 
 1. the driver needs to register its mps_ops on mesh interface_add.
 2. the driver has to implement the required calls mps_doze and mps_wakeup. These should override the driver's PS status variables that are already implemented in mac80211 (beacon and CAB). In case the driver sets any hardware wakeup scheduling for the AP, also this should be overridden.
 3. if the driver has a sleep/wakeup loop, it has to add ieee80211_mps_doze_allow as an additional check before going to sleep.
+
+In case of behavioural differences to the current hardware (e.g. no wakeup on SWBA) it may be required to add some HW capability parameters to the mps_init callback.
 
 
 ##Userspace access <a name="userspace"></a>
@@ -267,6 +270,13 @@ Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
 	MFP:		no
 	TDLS peer:		no
 ```
+
+
+##Test cases <a name="test"></a>
+For testing the mesh powersave code, three tests are recommended:
+1. peering with nodes default-configured for PS mode
+2. connectivity is not broken (use relaxed beacon interval and DTIM period of 400:1 to avoid problems due to HWMP timeouts)
+3. observe power consumption. Power drain should be considerably reduced in connected but idle state. Increasing the number of peers or the length of the awake window increases power consumption.
 
 
 ##Current limitations and bugs <a name="bugs"></a>
