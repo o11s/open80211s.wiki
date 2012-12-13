@@ -282,10 +282,10 @@ Following are some consumption characteristics of different USB devices:
 
 |device                      | idle (down) | active (PS) | active (no PS) |
 |----------------------------+-------------+-------------+----------------|
-| TL-WN821 (ath9k)           |     37mA    |  150mA      |     232mA      |
-| TL-WN721 (ath9k)           |     37mA    |  56mA       |     118mA      |
-| SMCWUSB-N2 (carl9170)      |     43mA    |  62mA       |     197mA      |
-| Fritz!WLAN USB (ath9k_htc) |     29mA    |  36mA       |     75mA       |
+| TL-WN821 (ath9k)           | 37mA        | 150mA       | 232mA          |
+| TL-WN721 (ath9k)           | 37mA        | 56mA        | 118mA          |
+| SMCWUSB-N2 (carl9170)      | 43mA        | 62mA        | 197mA          |
+| Fritz!WLAN USB (ath9k_htc) | 29mA        | 36mA        | 75mA           |
 
 
 
