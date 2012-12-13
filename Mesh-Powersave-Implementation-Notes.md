@@ -134,9 +134,9 @@ Storing redundant status variables for MPSPs, beacons and CAB in ifmsh has a rea
 ##Driver extensions <a name="driver"></a>
 The design goal of the current implementation was to concentrate most functions in mac80211. Thus, the required changes to the driver are minimal. 
 
-_1 the driver needs to register its mps_ops on mesh interface_add.
-_2 the driver has to implement the required calls mps_doze and mps. wakeup. These should override the driver's PS status variables that are already implemented in mac80211 (beacon and CAB). In case the driver sets any hardware wakeup scheduling for the AP, also this should be overridden.
-_3 if the driver has a sleep/wakeup loop, it has to add ieee80211_mps_doze_allow as an additional check before going to sleep.
+1. the driver needs to register its mps_ops on mesh interface_add.
+2. the driver has to implement the required calls mps_doze and mps_wakeup. These should override the driver's PS status variables that are already implemented in mac80211 (beacon and CAB). In case the driver sets any hardware wakeup scheduling for the AP, also this should be overridden.
+3. if the driver has a sleep/wakeup loop, it has to add ieee80211_mps_doze_allow as an additional check before going to sleep.
 
 
 ##Userspace access <a name="userspace"></a>
