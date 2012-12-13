@@ -46,7 +46,7 @@ http://www.spinics.net/lists/linux-wireless/msg98881.html
 
 Mesh power modes can be controlled with nl80211. Following are examples with iw.
 
-We (ZOTAC10) are in light sleep mode towards ZOTAC12.
+We (ZOTAC10) are in light sleep mode towards ZOTAC12, while ZOTAC12 is in active mode towards us.
 ```bash
 root@zotac--0:~# iw mesh0 station dump
 Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
@@ -73,7 +73,6 @@ Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
 	WMM/WME:	yes
 	MFP:		no
 	TDLS peer:		no
-
 ```
 
 ZOTAC12 sees it this way.
@@ -104,8 +103,68 @@ Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
 	MFP:		no
 	TDLS peer:		no
 
-
 ```
+
+Now we set ZOTAC12 to be in deep sleep mode towards ZOTAC10.
+```bash
+root@zotac--2:~# iw mesh0 station set 00:03:7f:10:4e:09 mesh_power_mode deep
+```
+
+Now both nodes see the scenario differently.
+´´´bash
+root@zotac--0:~# iw mesh0 station dump
+Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
+	inactive time:	1013 ms
+	rx bytes:	875773
+	rx packets:	22535
+	tx bytes:	32581
+	tx packets:	543
+	tx retries:	345
+	tx failed:	15
+	signal:  	-30 dBm
+	signal avg:	-28 dBm
+	Toffset:	-2479495733 us
+	tx bitrate:	54.0 MBit/s
+	mesh llid:	14694
+	mesh plid:	52785
+	mesh plink:	ESTAB
+	mesh local PS mode:	LIGHT SLEEP
+	mesh peer PS mode:	DEEP SLEEP
+	mesh non-peer PS mode:	DEEP SLEEP
+	authorized:	yes
+	authenticated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:		no
+
+root@zotac--2:~# iw mesh0 station dump
+Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
+	inactive time:	1881 ms
+	rx bytes:	780203
+	rx packets:	18816
+	tx bytes:	65306
+	tx packets:	1278
+	tx retries:	184
+	tx failed:	0
+	signal:  	-32 dBm
+	signal avg:	-32 dBm
+	Toffset:	2479494312 us
+	tx bitrate:	54.0 MBit/s
+	mesh llid:	52785
+	mesh plid:	14694
+	mesh plink:	ESTAB
+	mesh local PS mode:	DEEP SLEEP
+	mesh peer PS mode:	LIGHT SLEEP
+	mesh non-peer PS mode:	DEEP SLEEP
+	authorized:	yes
+	authenticated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:		no
+´´´
+
 
 
 ##Local PS mode management <a name="management"></a>
