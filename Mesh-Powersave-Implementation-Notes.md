@@ -199,9 +199,9 @@ Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
 ```
 
 Now we set ZOTAC12 to be in deep sleep mode towards ZOTAC10.
-bash
+```bash
 root@zotac--2:~# iw mesh0 station set 00:03:7f:10:4e:09 mesh_power_mode deep
-
+```
 
 Now both nodes see the scenario differently.
 ```bash
