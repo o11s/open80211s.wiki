@@ -111,7 +111,7 @@ root@zotac--2:~# iw mesh0 station set 00:03:7f:10:4e:09 mesh_power_mode deep
 ```
 
 Now both nodes see the scenario differently.
-´´´bash
+```bash
 root@zotac--0:~# iw mesh0 station dump
 Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
 	inactive time:	1013 ms
@@ -128,9 +128,9 @@ Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
 	mesh llid:	14694
 	mesh plid:	52785
 	mesh plink:	ESTAB
-	mesh local PS mode:	LIGHT SLEEP
-	mesh peer PS mode:	DEEP SLEEP
-	mesh non-peer PS mode:	DEEP SLEEP
+------> mesh local PS mode:	LIGHT SLEEP <------
+------> mesh peer PS mode:	DEEP SLEEP  <------
+------> mesh non-peer PS mode:	DEEP SLEEP  <------
 	authorized:	yes
 	authenticated:	yes
 	preamble:	long
@@ -154,16 +154,16 @@ Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
 	mesh llid:	52785
 	mesh plid:	14694
 	mesh plink:	ESTAB
-	mesh local PS mode:	DEEP SLEEP
-	mesh peer PS mode:	LIGHT SLEEP
-	mesh non-peer PS mode:	DEEP SLEEP
+------> mesh local PS mode:	DEEP SLEEP  <------
+------> mesh peer PS mode:	LIGHT SLEEP <------
+------> mesh non-peer PS mode:	DEEP SLEEP  <------
 	authorized:	yes
 	authenticated:	yes
 	preamble:	long
 	WMM/WME:	yes
 	MFP:		no
 	TDLS peer:		no
-´´´
+```
 
 
 
