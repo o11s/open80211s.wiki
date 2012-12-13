@@ -31,7 +31,7 @@ Powersave in a mesh MBSS is specified in section 13.14 of the IEEE standard 802.
 
 ## Where is it implemented <a name="files"></a>
 
-Changes have be made to ```nl80211```, ```cfg80211``` and ```mac80211```. ```net/mac80211/mesh_ps.c``` is the central hub for all mesh PS code if you intend to review and/or extend it. Hooks are placed in multiple places in transmit and receive paths, routing and peering code.
+Changes have be made to nl80211, cfg80211 and mac80211. net/mac80211/mesh_ps.c is the central hub for all mesh PS code if you intend to review and/or extend it. Hooks are placed in multiple places in transmit and receive paths, routing and peering code.
 
 The last state is reflected in the [**ft-powersave** integration branch in the open80211s repo](https://github.com/cozybit/open80211s/tree/ft-powersave).
 
@@ -48,12 +48,12 @@ http://www.spinics.net/lists/linux-wireless/msg98881.html
 
 ##Local PS mode management <a name="management"></a>
 
-The basic primitive for mesh powersave is the ```enum nl80211_mesh_power_mode```, which holds the possible modes ```unknown, active, light sleep, deep sleep```. ```unknown``` is used only as the initial value when the own power mode is not set because no peering is established or when a peer's power mode is not known.
+The basic primitive for mesh powersave is the enum nl80211_mesh_power_mode, which holds the possible modes unknown, active, light sleep, deep sleep. unknown is used only as the initial value when the own power mode is not set because no peering is established or when a peer's power mode is not known.
 
 Each node maintains a peer-specific power mode for established peer links and a non-peer power mode for all other non-peer neighbors.
-The peer-specific power mode is set up in the _local_pm_ field of the _sta_info_ structure on peer link establishment. It is set to the user-defined default power mode that is stored as part of the ```struct mesh_config```. To avoid frame losses when switching to a lower power state after peering (and for possible use in a per-link dynamic powersave), the corresponding function can be called with a delay parameter that sets a per-STA timer accordingly. The ```local_pm``` is updated when the PS status if the peering status of a neighbor changes.
+The peer-specific power mode is set up in the _local_pm_ field of the _sta_info_ structure on peer link establishment. It is set to the user-defined default power mode that is stored as part of the struct mesh_config. To avoid frame losses when switching to a lower power state after peering (and for possible use in a per-link dynamic powersave), the corresponding function can be called with a delay parameter that sets a per-STA timer accordingly. The local_pm is updated when the PS status if the peering status of a neighbor changes.
 
-The non-peer power mode is set depending on the peer-specific power modes in the function ```ieee80211_mps_local_status_update```: if there is at least one link in light or deep sleep mode, the non-peer power mode will be deep sleep mode. To allow successful peering, 802.11-2012 defines to temporarily set the non-peer power mode to active mode during peering.
+The non-peer power mode is set depending on the peer-specific power modes in the function ieee80211_mps_local_status_update: if there is at least one link in light or deep sleep mode, the non-peer power mode will be deep sleep mode. To allow successful peering, 802.11-2012 defines to temporarily set the non-peer power mode to active mode during peering.
 
 
 ##Indication <a name="indication"></a>
@@ -68,7 +68,7 @@ For performance reasons, calls to the function setting the frame flags are place
 
 ##Tracking <a name="tracking"></a>
 
-For each neighbor the non-peer power mode is stored and updated on each frame receipt. Individually-addressed QoS Data frames from peers contain their peer-specific power mode towards the receiver STA. The recive path handler ```ieee80211_rx_h_sta_process``` is modified to extract information on both power modes on frame receipt of the respective frame type.
+For each neighbor the non-peer power mode is stored and updated on each frame receipt. Individually-addressed QoS Data frames from peers contain their peer-specific power mode towards the receiver STA. The recive path handler ieee80211_rx_h_sta_process is modified to extract information on both power modes on frame receipt of the respective frame type.
 
 
 ##Frame buffering <a name="buffering"></a>
@@ -78,11 +78,11 @@ We have to PS buffer frames towards:
 * non-peers with non-peer deep sleep power mode
 * in case the peers peer-specific power mode is unknown use its non-peer power mode
 
-The trigger for buffering frames are the STA flag ```WLAN_STA_PS``` for individually-addressed frames towards that STA, and the counter ```num_sta_ps``` for all group-addressed frames; if there is at least one PS neighbor around, all group-addressed frames are buffered until the next DTIM beacon.
+The trigger for buffering frames are the STA flag WLAN_STA_PS for individually-addressed frames towards that STA, and the counter num_sta_ps for all group-addressed frames; if there is at least one PS neighbor around, all group-addressed frames are buffered until the next DTIM beacon.
 
-In case a neighbor changes its power mode or peering status, we update the setting of the ```WLAN_STA_PS``` flag. This flag triggers the frame buffering routines for individually-addressed frames in the tx path used for client mode. Each ```sta_info``` structure contains a frame buffer list called ```ps_tx_buf```, which is used to buffer individually-addressed frames towards PS neighbors. Since drivers are not prepared for mesh PS routines, we do not inform the driver about the neighbor STA being in PS mode towards us (as ```sta_ps_start``` would do).
+In case a neighbor changes its power mode or peering status, we update the setting of the WLAN_STA_PS flag. This flag triggers the frame buffering routines for individually-addressed frames in the tx path used for client mode. Each sta_info structure contains a frame buffer list called ps_tx_buf, which is used to buffer individually-addressed frames towards PS neighbors. Since drivers are not prepared for mesh PS routines, we do not inform the driver about the neighbor STA being in PS mode towards us (as sta_ps_start would do).
 
-Some of the structures needed for PS previously belonged to the AP-specific structure ```ieee80211_if_ap```. Thus, the ```ps_data``` structure has been extracted and added to ```ieee80211_if_mesh``` as well. This structure contains the TIM map, a counter how of PS neighbors and the group-addressed frame buffer. Functions using this structure are modified for mesh mode.
+Some of the structures needed for PS previously belonged to the AP-specific structure ieee80211_if_ap. Thus, the ps_data structure has been extracted and added to ieee80211_if_mesh as well. This structure contains the TIM map, a counter how of PS neighbors and the group-addressed frame buffer. Functions using this structure are modified for mesh mode.
 
 
 ##Additional IEs <a name="ies"></a>
@@ -119,15 +119,15 @@ We count the number of currently active MPSPs the local STA is owner and/or reci
 
 At first the driver is expected to register the mps_ops to mac80211 if it is capable of mesh PS. If not the device will be able to coexist in a mesh with PS nodes and may even be configured for PS mode but will not actually conserve power itself.
 
-```ieee80211_mps_local_status_update``` updates the local Ps status of the individual links and calls ```ieee80211_mps_hw_conf```. If the mps_ops are registered and the current PS link state allows to put the radio to doze state, it will configure the driver with the ```IEEE80211_CONF_PS``` flag similar to client mode and set the ```mps_enabled``` flag of the ```struct ieee80211_local```. In difference to client mode PS, followingly mac80211 will control doze/wakeup explicitly by ```mps_ops``` calls to the driver.
+ieee80211_mps_local_status_update updates the local Ps status of the individual links and calls ieee80211_mps_hw_conf. If the mps_ops are registered and the current PS link state allows to put the radio to doze state, it will configure the driver with the IEEE80211_CONF_PS flag similar to client mode and set the mps_enabled flag of the struct ieee80211_local. In difference to client mode PS, followingly mac80211 will control doze/wakeup explicitly by mps_ops calls to the driver.
 
-After ```mps_enabled``` is set, ```ieee80211_mps_schedule_update``` becomes active and stores timing information of received peer beacons in the ```sta_info``` structure. This information is used to set per-STA timers for the next TBTT of the peer. A parameter ```margin``` is used to compensate delays, beacon shifts and beacon losses. The margin is the time to wakeup before the calculated TBTT and to stay up after this time has passed. After that the beacon is considered missed and the next TBTT is projected, timers are set accordingly and the hardware is put to doze state until then. The margin is increased with the beacon miss count.
+After mps_enabled is set, ieee80211_mps_schedule_update becomes active and stores timing information of received peer beacons in the sta_info structure. This information is used to set per-STA timers for the next TBTT of the peer. A parameter margin is used to compensate delays, beacon shifts and beacon losses. The margin is the time to wakeup before the calculated TBTT and to stay up after this time has passed. After that the beacon is considered missed and the next TBTT is projected, timers are set accordingly and the hardware is put to doze state until then. The margin is increased with the beacon miss count.
 
-Also triggered after ```mps_enabled``` is set is the mesh Awake Window. The beginning is marked by the ```ieee80211_beacon_get_tim``` call from the driver after the SWBA interrupt. ```ieee80211_mps_awake_window_start``` sets a timer, which on expiry will call ```ieee80211_mps_awake_window_end``` which issues a ```hw_doze``` call. There is no ```hw_wakeup``` call during the awake window start, as all tested hardware wakes up automatically on SWBA.
+Also triggered after mps_enabled is set is the mesh Awake Window. The beginning is marked by the ieee80211_beacon_get_tim call from the driver after the SWBA interrupt. ieee80211_mps_awake_window_start sets a timer, which on expiry will call ieee80211_mps_awake_window_end which issues a hw_doze call. There is no hw_wakeup call during the awake window start, as all tested hardware wakes up automatically on SWBA.
 
-```mps_ops``` currently contains two ops: ```hw_doze``` and ```hw_wakeup```. While ```hw_wakeup``` contains no additional logic, ```hw_doze``` performs a check on the local list of ```sta_info``` if any PS status flag permits doze state. That may be a scheduled beacon receipt or broadcast after DTIM (CAB). If no obstacles are found the status variables in ifmsh are updated and the doze call is issued.
+mps_ops currently contains two ops: hw_doze and hw_wakeup. While hw_wakeup contains no additional logic, hw_doze performs a check on the local list of sta_info if any PS status flag permits doze state. That may be a scheduled beacon receipt or broadcast after DTIM (CAB). If no obstacles are found the status variables in ifmsh are updated and the doze call is issued.
 
-Storing redundant status variables for MPSPs, beacons and CAB in ifmsh has a reason; ```ieee80211_mps_hw_doze_allow``` is an exported function that may be called from the driver very frequently. We try to avoid iterating the sta_info list here. ```ieee80211_mps_hw_doze_allow``` is used for drivers like ath9k that have a tight wakeup/sleep loop that frequently tries to resume sleep state (e.g. within the awake window, during TX, after each frame receipt). Here ```ieee80211_mps_hw_doze_allow``` blocks the driver resuming doze prematurely.
+Storing redundant status variables for MPSPs, beacons and CAB in ifmsh has a reason; ieee80211_mps_hw_doze_allow is an exported function that may be called from the driver very frequently. We try to avoid iterating the sta_info list here. ieee80211_mps_hw_doze_allow is used for drivers like ath9k that have a tight wakeup/sleep loop that frequently tries to resume sleep state (e.g. within the awake window, during TX, after each frame receipt). Here ieee80211_mps_hw_doze_allow blocks the driver resuming doze prematurely.
 
 
 ##Userspace access <a name="userspace"></a>
@@ -196,13 +196,12 @@ Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
 	WMM/WME:	yes
 	MFP:		no
 	TDLS peer:		no
-
 ```
 
 Now we set ZOTAC12 to be in deep sleep mode towards ZOTAC10.
-```bash
+bash
 root@zotac--2:~# iw mesh0 station set 00:03:7f:10:4e:09 mesh_power_mode deep
-```
+
 
 Now both nodes see the scenario differently.
 ```bash
