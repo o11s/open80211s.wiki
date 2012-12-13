@@ -288,28 +288,6 @@ Following are some consumption characteristics of different USB devices:
 | Fritz!WLAN USB (ath9k_htc) | 29mA        | 36mA        | 75mA           |
 
 
-
-TL-WN821 (300MBps):
-idle (down): 37mA
-active (PS): 150mA
-active (no PS): 232mA
-
-TL-WN721 (150MBps):
-idle (down): 37mA
-active (PS): 56mA
-active (no PS): 118mA
-
-SMCWUSB-N2 (carl9170):
-idle (down): 43mA
-active (PS): 62mA
-active (no PS): 197mA
-
-Fritz!WLAN USB (ath9k_htc):
-idle (down): 29mA
-active (PS): 36mA
-active (no PS): 75mA 
-
-
 ##Current limitations and bugs <a name="bugs"></a>
 
 * Sometimes frames with RSPI flag are sent out, although they have not been intentionally created that way. Does not cause critical issues but causes overhead when peer has to neglect the MPSP start. Seen with ath9k and ath9k_htc.
