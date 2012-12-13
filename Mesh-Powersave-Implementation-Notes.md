@@ -38,7 +38,7 @@ The last state is reflected in the [**ft-powersave** integration branch in the o
 
 ##General info <a name="general"></a>
 
-The mesh powersave implementation consists of two separable parts. One part are the general powersave basics like management, indication, frame buffering and release, which allow coexistence in a network with powersaving nodes. They are also used as a basis for the second part of the implementation; the powersave doze and wakeup scheduling.
+The mesh powersave implementation consists of two separable parts. One part are the general powersave basics like [[management|Mesh-Powersave-Implementation-Notes#wiki-management]], indication, frame buffering and release, which allow coexistence in a network with powersaving nodes. They are also used as a basis for the second part of the implementation; the powersave doze and wakeup scheduling.
 
 The design goal was to have all the functionality in mac80211 for the sake of maintainability and easy adaption of drivers. This comes of the cost of imperfect scheduling timing due to stack delay (beacon RX in HW until it arrives in mac80211) and use of jiffies as time reference instead of TSF timestamps. This is compensated with increased safety margin.s
 
