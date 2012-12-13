@@ -294,7 +294,7 @@ Following are some consumption characteristics of different USB devices:
 
 * In HT channels MPSPs behave imperfectly and show large delay spikes and frame losses. This seems to be a problem with the driver/firmware/HW trying to perform frame aggregation.
 
-* Authenticated mesh peering is currently not working when either node is configured to be in power save mode before the peering starts.
+* Authenticated mesh peering is currently not working when either node is configured to be in power save mode before the peering starts. The power mode can be changed after peer link establishment, though.
 
 * ath9k_htc shows bad behavior when transmitting when being in powersave. Many frames get lost and delay is irregular. Also the device gets stuck in a high power state and needs to be shut down completely to resolve this (see [bug #16](https://github.com/cozybit/open80211s/issues/16)).
 
