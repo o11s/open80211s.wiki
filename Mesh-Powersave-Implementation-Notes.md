@@ -279,22 +279,32 @@ For testing the mesh powersave code, three tests are recommended:
 3. observe power consumption. Power drain should be considerably reduced in connected but idle state. Increasing the number of peers or the length of the awake window increases power consumption.
 
 Following are some consumption characteristics of different USB devices:
-* TL-WN821 (300MBps):
+
+device                      | idle (down) | active (PS) | active (no PS)
+-------------------------------------------------------------------------
+TL-WN821 (ath9k)            |     37mA    |  150mA      |     232mA
+TL-WN721 (ath9k)            |     37mA    |  56mA       |     118mA
+SMCWUSB-N2 (carl9170)       |     43mA    |  62mA       |     197mA
+Fritz!WLAN USB (ath9k_htc)  |     29mA    |  36mA       |     75mA 
+
+
+
+TL-WN821 (300MBps):
 idle (down): 37mA
 active (PS): 150mA
 active (no PS): 232mA
 
-* TL-WN721 (150MBps):
+TL-WN721 (150MBps):
 idle (down): 37mA
 active (PS): 56mA
 active (no PS): 118mA
 
-* SMCWUSB-N2 (carl9170):
+SMCWUSB-N2 (carl9170):
 idle (down): 43mA
 active (PS): 62mA
 active (no PS): 197mA
 
-* Fritz!WLAN USB (ath9k_htc):
+Fritz!WLAN USB (ath9k_htc):
 idle (down): 29mA
 active (PS): 36mA
 active (no PS): 75mA 
