@@ -8,7 +8,6 @@ add images from slides
 0. [[Where is it specified|Mesh-Powersave-Implementation-Notes#wiki-spec]]
 0. [[Files|Mesh-Powersave-Implementation-Notes#wiki-files]]
 0. [[General info|Mesh-Powersave-Implementation-Notes#wiki-general]]
-0. [[Userspace access|Mesh-Powersave-Implementation-Notes#wiki-userspace]]
 0. [[Local PS mode management|Mesh-Powersave-Implementation-Notes#wiki-management]]
 0. [[Indication|Mesh-Powersave-Implementation-Notes#wiki-indication]]
 0. [[Tracking|Mesh-Powersave-Implementation-Notes#wiki-tracking]]
@@ -16,6 +15,7 @@ add images from slides
 0. [[Additional IEs|Mesh-Powersave-Implementation-Notes#wiki-ies]]
 0. [[Frame release|Mesh-Powersave-Implementation-Notes#wiki-release]]
 0. [[Doze/wakeup scheduling|Mesh-Powersave-Implementation-Notes#wiki-scheduling]]
+0. [[Userspace access|Mesh-Powersave-Implementation-Notes#wiki-userspace]]
 0. [[Current limitations and bugs|Mesh-Powersave-Implementation-Notes#wiki-bugs]]
 
 
@@ -44,136 +44,6 @@ The design goal was to have all the functionality in mac80211 for the sake of ma
 
 The interface mac80211<->driver is a minimal version (according to the current requirements) of what Johannes proposed here:
 http://www.spinics.net/lists/linux-wireless/msg98881.html
-
-
-##Userspace access <a name="userspace"></a>
-Mesh power modes can be controlled with nl80211. Following are examples with iw.
-
-We bring up a mesh point ZOTAC10 with default power mode set to light sleep.
-```bash
-root@zotac--0:~# iw mesh0 mesh join mymesh mesh_power_mode light
-```
-
-It peers up successfully with ZOTAC12, which has active as default mesh power mode.
-After peering ZOTAC10 is in light sleep mode towards ZOTAC12, while ZOTAC12 is in active mode towards ZOTAC10.
-```bash
-root@zotac--0:~# iw mesh0 station dump
-Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
-	inactive time:	4 ms
-	rx bytes:	836333
-	rx packets:	21553
-	tx bytes:	32581
-	tx packets:	543
-	tx retries:	345
-	tx failed:	15
-	signal:  	-23 dBm
-	signal avg:	-19 dBm
-	Toffset:	-2479495726 us
-	tx bitrate:	54.0 MBit/s
-	mesh llid:	14694
-	mesh plid:	52785
-	mesh plink:	ESTAB
-------> mesh local PS mode:	LIGHT SLEEP <------
-------> mesh peer PS mode:	ACTIVE	    <------
-------> mesh non-peer PS mode:	ACTIVE	    <------
-	authorized:	yes
-	authenticated:	yes
-	preamble:	long
-	WMM/WME:	yes
-	MFP:		no
-	TDLS peer:		no
-```
-
-ZOTAC12 sees it this way.
-```bash
-root@zotac--2:~# iw mesh0 station dump
-Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
-	inactive time:	179 ms
-	rx bytes:	764243
-	rx packets:	18436
-	tx bytes:	65242
-	tx packets:	1276
-	tx retries:	183
-	tx failed:	0
-	signal:  	-32 dBm
-	signal avg:	-31 dBm
-	Toffset:	2479494343 us
-	tx bitrate:	54.0 MBit/s
-	mesh llid:	52785
-	mesh plid:	14694
-	mesh plink:	ESTAB
-------> mesh local PS mode:	ACTIVE	    <------
-------> mesh peer PS mode:	LIGHT SLEEP <------
-------> mesh non-peer PS mode:	DEEP SLEEP  <------
-	authorized:	yes
-	authenticated:	yes
-	preamble:	long
-	WMM/WME:	yes
-	MFP:		no
-	TDLS peer:		no
-
-```
-
-Now we set ZOTAC12 to be in deep sleep mode towards ZOTAC10.
-```bash
-root@zotac--2:~# iw mesh0 station set 00:03:7f:10:4e:09 mesh_power_mode deep
-```
-
-Now both nodes see the scenario differently.
-```bash
-root@zotac--0:~# iw mesh0 station dump
-Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
-	inactive time:	1013 ms
-	rx bytes:	875773
-	rx packets:	22535
-	tx bytes:	32581
-	tx packets:	543
-	tx retries:	345
-	tx failed:	15
-	signal:  	-30 dBm
-	signal avg:	-28 dBm
-	Toffset:	-2479495733 us
-	tx bitrate:	54.0 MBit/s
-	mesh llid:	14694
-	mesh plid:	52785
-	mesh plink:	ESTAB
-------> mesh local PS mode:	LIGHT SLEEP <------
-------> mesh peer PS mode:	DEEP SLEEP  <------
-------> mesh non-peer PS mode:	DEEP SLEEP  <------
-	authorized:	yes
-	authenticated:	yes
-	preamble:	long
-	WMM/WME:	yes
-	MFP:		no
-	TDLS peer:		no
-
-root@zotac--2:~# iw mesh0 station dump
-Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
-	inactive time:	1881 ms
-	rx bytes:	780203
-	rx packets:	18816
-	tx bytes:	65306
-	tx packets:	1278
-	tx retries:	184
-	tx failed:	0
-	signal:  	-32 dBm
-	signal avg:	-32 dBm
-	Toffset:	2479494312 us
-	tx bitrate:	54.0 MBit/s
-	mesh llid:	52785
-	mesh plid:	14694
-	mesh plink:	ESTAB
-------> mesh local PS mode:	DEEP SLEEP  <------
-------> mesh peer PS mode:	LIGHT SLEEP <------
-------> mesh non-peer PS mode:	DEEP SLEEP  <------
-	authorized:	yes
-	authenticated:	yes
-	preamble:	long
-	WMM/WME:	yes
-	MFP:		no
-	TDLS peer:		no
-```
-
 
 
 ##Local PS mode management <a name="management"></a>
@@ -258,6 +128,135 @@ Also triggered after ```mps_enabled``` is set is the mesh Awake Window. The begi
 ```mps_ops``` currently contains two ops: ```hw_doze``` and ```hw_wakeup```. While ```hw_wakeup``` contains no additional logic, ```hw_doze``` performs a check on the local list of ```sta_info``` if any PS status flag permits doze state. That may be a scheduled beacon receipt or broadcast after DTIM (CAB). If no obstacles are found the status variables in ifmsh are updated and the doze call is issued.
 
 Storing redundant status variables for MPSPs, beacons and CAB in ifmsh has a reason; ```ieee80211_mps_hw_doze_allow``` is an exported function that may be called from the driver very frequently. We try to avoid iterating the sta_info list here. ```ieee80211_mps_hw_doze_allow``` is used for drivers like ath9k that have a tight wakeup/sleep loop that frequently tries to resume sleep state (e.g. within the awake window, during TX, after each frame receipt). Here ```ieee80211_mps_hw_doze_allow``` blocks the driver resuming doze prematurely.
+
+
+##Userspace access <a name="userspace"></a>
+Mesh power modes can be controlled with nl80211. Following are examples with iw.
+
+We bring up a mesh point ZOTAC10 with default power mode set to _light sleep_.
+```bash
+root@zotac--0:~# iw mesh0 mesh join mymesh mesh_power_mode light
+```
+
+It peers up successfully with ZOTAC12, which has _active_ as default mesh power mode.
+After peering ZOTAC10 is in _light sleep_ mode towards ZOTAC12, while ZOTAC12 is in _active_ mode towards ZOTAC10.
+```bash
+root@zotac--0:~# iw mesh0 station dump
+Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
+	inactive time:	4 ms
+	rx bytes:	836333
+	rx packets:	21553
+	tx bytes:	32581
+	tx packets:	543
+	tx retries:	345
+	tx failed:	15
+	signal:  	-23 dBm
+	signal avg:	-19 dBm
+	Toffset:	-2479495726 us
+	tx bitrate:	54.0 MBit/s
+	mesh llid:	14694
+	mesh plid:	52785
+	mesh plink:	ESTAB
+------> mesh local PS mode:	LIGHT SLEEP <------
+------> mesh peer PS mode:	ACTIVE	    <------
+------> mesh non-peer PS mode:	ACTIVE	    <------
+	authorized:	yes
+	authenticated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:		no
+```
+
+ZOTAC12 sees it this way.
+```bash
+root@zotac--2:~# iw mesh0 station dump
+Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
+	inactive time:	179 ms
+	rx bytes:	764243
+	rx packets:	18436
+	tx bytes:	65242
+	tx packets:	1276
+	tx retries:	183
+	tx failed:	0
+	signal:  	-32 dBm
+	signal avg:	-31 dBm
+	Toffset:	2479494343 us
+	tx bitrate:	54.0 MBit/s
+	mesh llid:	52785
+	mesh plid:	14694
+	mesh plink:	ESTAB
+------> mesh local PS mode:	ACTIVE	    <------
+------> mesh peer PS mode:	LIGHT SLEEP <------
+------> mesh non-peer PS mode:	DEEP SLEEP  <------
+	authorized:	yes
+	authenticated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:		no
+
+```
+
+Now we set ZOTAC12 to be in _deep sleep_ mode towards ZOTAC10.
+```bash
+root@zotac--2:~# iw mesh0 station set 00:03:7f:10:4e:09 mesh_power_mode deep
+```
+
+Now both nodes see the scenario differently.
+```bash
+root@zotac--0:~# iw mesh0 station dump
+Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
+	inactive time:	1013 ms
+	rx bytes:	875773
+	rx packets:	22535
+	tx bytes:	32581
+	tx packets:	543
+	tx retries:	345
+	tx failed:	15
+	signal:  	-30 dBm
+	signal avg:	-28 dBm
+	Toffset:	-2479495733 us
+	tx bitrate:	54.0 MBit/s
+	mesh llid:	14694
+	mesh plid:	52785
+	mesh plink:	ESTAB
+------> mesh local PS mode:	LIGHT SLEEP <------
+------> mesh peer PS mode:	DEEP SLEEP  <------
+------> mesh non-peer PS mode:	DEEP SLEEP  <------
+	authorized:	yes
+	authenticated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:		no
+
+root@zotac--2:~# iw mesh0 station dump
+Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
+	inactive time:	1881 ms
+	rx bytes:	780203
+	rx packets:	18816
+	tx bytes:	65306
+	tx packets:	1278
+	tx retries:	184
+	tx failed:	0
+	signal:  	-32 dBm
+	signal avg:	-32 dBm
+	Toffset:	2479494312 us
+	tx bitrate:	54.0 MBit/s
+	mesh llid:	52785
+	mesh plid:	14694
+	mesh plink:	ESTAB
+------> mesh local PS mode:	DEEP SLEEP  <------
+------> mesh peer PS mode:	LIGHT SLEEP <------
+------> mesh non-peer PS mode:	DEEP SLEEP  <------
+	authorized:	yes
+	authenticated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:		no
+```
 
 
 ##Current limitations and bugs <a name="bugs"></a>
