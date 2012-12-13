@@ -44,9 +44,16 @@ The design goal was to have all the functionality in mac80211 for the sake of ma
 The interface mac80211<->driver is a minimal version (according to the current requirements) of what Johannes proposed here:
 http://www.spinics.net/lists/linux-wireless/msg98881.html
 
+
 Mesh power modes can be controlled with nl80211. Following are examples with iw.
 
-We (ZOTAC10) are in light sleep mode towards ZOTAC12, while ZOTAC12 is in active mode towards us.
+We bring up a mesh point ZOTAC10 with default power mode set to light sleep.
+```bash
+root@zotac--0:~# iw mesh0 mesh join mymesh mesh_power_mode light
+```
+
+It peers up successfully with ZOTAC12, which has active as default mesh power mode.
+After peering ZOTAC10 is in light sleep mode towards ZOTAC12, while ZOTAC12 is in active mode towards ZOTAC10.
 ```bash
 root@zotac--0:~# iw mesh0 station dump
 Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
