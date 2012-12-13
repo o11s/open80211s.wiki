@@ -88,12 +88,12 @@ Some of the structures needed for PS previously belonged to the AP-specific stru
 ##Additional IEs <a name="ies"></a>
 
 For frame release in mesh PS mode two additional IEs are used:
-* _Awake Window IE_
-* _TIM IE_
+* Awake Window IE
+* TIM IE
 
-The _Awake Window IE_ announces the awake window value that determines how long the STA stays awake after sending its beacon. 
+The Awake Window IE announces the awake window value that determines how long the STA stays awake after sending its beacon. 
 
-The _TIM IE_, similarly as in AP mode, announces buffered individually-addressed frames for a peer STA in a bitmap field. In mesh mode the _LLID/PLID_ are used (mod by 2007, which is the max capacity of the TIM bitmap).
+The TIM IE, similarly as in AP mode, announces buffered individually-addressed frames for a peer STA in a bitmap field. In mesh mode the LLID/PLID are used (mod by 2007, which is the max capacity of the TIM bitmap).
 
 
 ##Frame release <a name="release"></a>
@@ -121,44 +121,44 @@ We count the number of currently active MPSPs the local STA is owner and/or reci
 
 At first the driver is expected to register the mps_ops to mac80211 if it is capable of mesh PS. If not the device will be able to coexist in a mesh with PS nodes and may even be configured for PS mode but will not actually conserve power itself.
 
-```ieee80211_mps_local_status_update``` updates the local Ps status of the individual links and calls ```ieee80211_mps_hw_conf```. If the ```mps_ops``` are registered and the current PS link state allows to put the radio to doze state, it will configure the driver with the ```IEEE80211_CONF_PS``` flag similar to client mode and set the ```mps_enabled``` flag of the ```struct ieee80211_local```. In difference to client mode PS, followingly mac80211 will control doze/wakeup explicitly by mps_ops calls to the driver.
+ieee80211_mps_local_status_update updates the local Ps status of the individual links and calls ieee80211_mps_hw_conf. If the mps_ops are registered and the current PS link state allows to put the radio to doze state, it will configure the driver with the IEEE80211_CONF_PS flag similar to client mode and set the mps_enabled flag of the struct ieee80211_local. In difference to client mode PS, followingly mac80211 will control doze/wakeup explicitly by mps_ops calls to the driver.
 
-After ```mps_enabled``` is set, ```ieee80211_mps_schedule_update``` becomes active and stores timing information of received peer beacons in the ```sta_info``` structure. This information is used to set per-STA timers for the next TBTT of the peer. A parameter ```margin``` is used to compensate delays, beacon shifts and beacon losses. The ```margin``` is the time to wakeup before the calculated TBTT and to stay up after this time has passed. After that the beacon is considered missed and the next TBTT is projected, timers are set accordingly and the hardware is put to doze state until then. The margin is increased with the beacon miss count.
+After mps_enabled is set, ieee80211_mps_schedule_update becomes active and stores timing information of received peer beacons in the sta_info structure. This information is used to set per-STA timers for the next TBTT of the peer. A parameter margin is used to compensate delays, beacon shifts and beacon losses. The margin is the time to wakeup before the calculated TBTT and to stay up after this time has passed. After that the beacon is considered missed and the next TBTT is projected, timers are set accordingly and the hardware is put to doze state until then. The margin is increased with the beacon miss count.
 
 [[/images_mps/beacon_miss.png|frame|alt=These plot depict interval lengths between consecutive beacons. The upper image shows that regularly beacons are missed and the resulting interval between consecutive beacons is two or three times the regular beacon interval. The lower image shows the beacon jitter in more detail to estimate the usual spread of beacon RX times.|width=630px]]
 
 [[/images_mps/margin.png|frame|alt=This image shows how we deal with missing beacons and jitter. The margin parameter is chosen to compensate the usual jitter. Since beacons are missed regularly we just go to sleep after missing one. The margin is increased with each miss to compensate possible drift and reset upon successful receipt.|width=630px]]
 
-After ```mps_enabled``` is set also the mesh _Awake Window_ routines are triggered. The beginning is marked by the ```ieee80211_beacon_get_tim``` call from the driver after the SWBA interrupt. ```ieee80211_mps_awake_window_start``` sets a timer, which on expiry will call ```ieee80211_mps_awake_window_end``` which issues a hw_doze call. There is no hw_wakeup call during the awake window start, as all tested hardware wakes up automatically on SWBA.
+After mps_enabled is set also the mesh Awake Window routines are triggered. The beginning is marked by the ieee80211_beacon_get_tim call from the driver after the SWBA interrupt. ieee80211_mps_awake_window_start sets a timer, which on expiry will call ieee80211_mps_awake_window_end which issues a hw_doze call. There is no hw_wakeup call during the awake window start, as all tested hardware wakes up automatically on SWBA.
 
 [[/images_mps/scheduling_overall.png|frame|alt=This image shows the resulting behaviour of a mesh STA with a single peer which it is in light sleep towards. The STA stays awake for the Awake Window duration after sending its beacon and wakes up for its peer's beacon.|width=630px]]
 
-```mps_ops``` currently contains two ops: ```hw_wakeup``` and ```hw_doze```. While the first contains no additional logic, ```hw_doze``` performs a check on the local list of ```sta_info``` if any PS status flag permits doze state. That may be a scheduled beacon receipt or broadcast after DTIM (CAB). If no obstacles are found the status variables in ifmsh are updated and the doze call is issued.
+mps_ops currently contains two ops: hw_doze and hw_wakeup. While hw_wakeup contains no additional logic, hw_doze performs a check on the local list of sta_info if any PS status flag permits doze state. That may be a scheduled beacon receipt or broadcast after DTIM (CAB). If no obstacles are found the status variables in ifmsh are updated and the doze call is issued.
 
-Storing redundant status variables for MPSPs, beacons and CAB in ifmsh has a reason; ```ieee80211_mps_hw_doze_allow``` is an exported function that may be called from the driver very frequently. We try to avoid iterating the sta_info list here. ```ieee80211_mps_hw_doze_allow``` is used for drivers like ath9k that have a tight wakeup/sleep loop that frequently tries to resume sleep state (e.g. within the awake window, during TX, after each frame receipt). Here ```ieee80211_mps_hw_doze_allow``` blocks the driver resuming doze prematurely.
+Storing redundant status variables for MPSPs, beacons and CAB in ifmsh has a reason; ieee80211_mps_hw_doze_allow is an exported function that may be called from the driver very frequently. We try to avoid iterating the sta_info list here. ieee80211_mps_hw_doze_allow is used for drivers like ath9k that have a tight wakeup/sleep loop that frequently tries to resume sleep state (e.g. within the awake window, during TX, after each frame receipt). Here ieee80211_mps_hw_doze_allow blocks the driver resuming doze prematurely.
 
 
 ##Driver extensions <a name="driver"></a>
 The design goal of the current implementation was to concentrate most functions in mac80211. Thus, the required changes to the driver are minimal. 
 
-1. the driver needs to register its ```mps_ops``` on mesh ```.interface_add``` using the ```mps_init``` callback.
-2. the driver has to implement the required calls ```mps_doze``` and ```mps_wakeup```. These should override the driver's PS status variables that are already implemented in _mac80211_ (beacon and CAB). In case the driver sets any hardware wakeup scheduling for the AP, also this should be overridden.
-3. if the driver has a sleep/wakeup loop, it has to add ```ieee80211_mps_doze_allow``` as an additional check before going to sleep.
+1. the driver needs to register its mps_ops on mesh interface_add.
+2. the driver has to implement the required calls mps_doze and mps_wakeup. These should override the driver's PS status variables that are already implemented in mac80211 (beacon and CAB). In case the driver sets any hardware wakeup scheduling for the AP, also this should be overridden.
+3. if the driver has a sleep/wakeup loop, it has to add ieee80211_mps_doze_allow as an additional check before going to sleep.
 
-In case of behavioural differences to the current hardware (e.g. no wakeup on SWBA) it may be required to add some HW capability parameters to the ```mps_init``` callback.
+In case of behavioural differences to the current hardware (e.g. no wakeup on SWBA) it may be required to add some HW capability parameters to the mps_init callback.
 
 
 ##Userspace access <a name="userspace"></a>
 
-Mesh power modes can be controlled with _nl80211_. Following are some examples using _iw_.
+Mesh power modes can be controlled with nl80211. Following are some examples using iw.
 
-We bring up a mesh point ZOTAC10 with default power mode set to _light sleep_.
+We bring up a mesh point ZOTAC10 with default power mode set to light sleep.
 ```
 root@zotac--0:~# iw mesh0 mesh join mymesh mesh_power_mode light
 ```
 
-It peers up successfully with ZOTAC12, which has _active_ as default mesh power mode.
-After peering ZOTAC10 is in light sleep mode towards ZOTAC12, while ZOTAC12 is in _active_ mode towards ZOTAC10.
+It peers up successfully with ZOTAC12, which has active as default mesh power mode.
+After peering ZOTAC10 is in light sleep mode towards ZOTAC12, while ZOTAC12 is in active mode towards ZOTAC10.
 ```
 root@zotac--0:~# iw mesh0 station dump
 Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
@@ -216,7 +216,7 @@ Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
 	TDLS peer:		no
 ```
 
-Now we set ZOTAC12 to be in _deep sleep_ mode towards ZOTAC10.
+Now we set ZOTAC12 to be in deep sleep mode towards ZOTAC10.
 ```
 root@zotac--2:~# iw mesh0 station set 00:03:7f:10:4e:09 mesh_power_mode deep
 ```
@@ -297,12 +297,12 @@ Following are some consumption characteristics of different USB devices:
 
 ##Current limitations and bugs <a name="bugs"></a>
 
-* Sometimes frames with _RSPI_ flag are sent out, although they have not been intentionally created that way. Does not cause critical issues but causes overhead when peer has to neglect the MPSP start. Seen with _ath9k_ and _ath9k_htc_.
+* Sometimes frames with RSPI flag are sent out, although they have not been intentionally created that way. Does not cause critical issues but causes overhead when peer has to neglect the MPSP start. Seen with ath9k and ath9k_htc.
 
 * In HT channels MPSPs behave imperfectly and show large delay spikes and frame losses. This seems to be a problem with the driver/firmware/HW trying to perform frame aggregation.
 
 * Authenticated mesh peering is currently not working when either node is configured to be in power save mode before the peering starts. The power mode can be changed after peer link establishment, though.
 
-* _ath9k_htc_ shows bad behavior when transmitting when being in powersave. Many frames get lost and delay is irregular. Also the device gets stuck in a high power state and needs to be shut down completely to resolve this (see [bug #16](https://github.com/cozybit/open80211s/issues/16)).
+* ath9k_htc shows bad behavior when transmitting when being in powersave. Many frames get lost and delay is irregular. Also the device gets stuck in a high power state and needs to be shut down completely to resolve this (see [bug #16](https://github.com/cozybit/open80211s/issues/16)).
 
-* For _carl9170_ the device crashes after some time ("lost command responses/traps" -> device restart). Also it shows bad behavior when transmitting when being in powersave.
+* For carl9170 the device crashes after some time ("lost command responses/traps" -> device restart). Also it shows bad behavior when transmitting when being in powersave.
