@@ -278,6 +278,27 @@ For testing the mesh powersave code, three tests are recommended:
 2. connectivity is not broken (use relaxed beacon interval and DTIM period of 400:1 to avoid problems due to HWMP timeouts)
 3. observe power consumption. Power drain should be considerably reduced in connected but idle state. Increasing the number of peers or the length of the awake window increases power consumption.
 
+Following are some consumption characteristics of different USB devices:
+* TL-WN821 (300MBps):
+idle (down): 37mA
+active (PS): 150mA
+active (no PS): 232mA
+
+* TL-WN721 (150MBps):
+idle (down): 37mA
+active (PS): 56mA
+active (no PS): 118mA
+
+* SMCWUSB-N2 (carl9170):
+idle (down): 43mA
+active (PS): 62mA
+active (no PS): 197mA
+
+* Fritz!WLAN USB (ath9k_htc):
+idle (down): 29mA
+active (PS): 36mA
+active (no PS): 75mA 
+
 
 ##Current limitations and bugs <a name="bugs"></a>
 
