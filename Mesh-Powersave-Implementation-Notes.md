@@ -53,7 +53,7 @@ The basic primitive for mesh powersave is the ```enum nl80211_mesh_power_mode```
 Each node maintains a peer-specific power mode for established peer links and a non-peer power mode for all other non-peer neighbors.
 The peer-specific power mode is set up in the ```local_pm``` field of the ```struct sta_info``` on peer link establishment. It is set to the user-defined default power mode that is stored as part of the ```struct mesh_config```. To avoid frame losses when switching to a lower power state after peering (and for possible use in a per-link dynamic powersave), the corresponding function can be called with a delay parameter that sets a per-STA timer accordingly. The ```local_pm``` is updated when the PS status if the peering status of a neighbor changes.
 
-The non-peer power mode is set depending on the peer-specific power modes in the function ```ieee80211_mps_local_status_update```: if there is at least one link in _light_ or _deep sleep_ mode, the non-peer power mode will be _deep sleep_ mode. To allow successful peering, 802.11-2012 defines to temporarily set the non-peer power mode to _active_ mode during peering.
+The non-peer power mode is set depending on the peer-specific power modes in the function ```ieee80211_mps_local_status_update```: if there is at least one link in light or deep sleep mode, the non-peer power mode will be _deep sleep_ mode. To allow successful peering, 802.11-2012 defines to temporarily set the non-peer power mode to active mode during peering.
 
 
 ##Indication <a name="indication"></a>
@@ -119,9 +119,9 @@ We count the number of currently active MPSPs the local STA is owner and/or reci
 
 ##Doze/wakeup scheduling <a name="scheduling"></a>
 
-At first the driver is expected to register the ```mps_ops``` to mac80211 if it is capable of mesh PS. If not the device will be able to coexist in a mesh with PS nodes and may even be configured for PS mode but will not actually conserve power itself.
+At first the driver is expected to register the mps_ops to mac80211 if it is capable of mesh PS. If not the device will be able to coexist in a mesh with PS nodes and may even be configured for PS mode but will not actually conserve power itself.
 
-```ieee80211_mps_local_status_update``` updates the local Ps status of the individual links and calls ```ieee80211_mps_hw_conf``` If the mps_ops are registered and the current PS link state allows to put the radio to doze state, it will configure the driver with the IEEE80211_CONF_PS flag similar to client mode and set the mps_enabled flag of the struct ieee80211_local In difference to client mode PS, followingly mac80211 will control doze/wakeup explicitly by mps_ops calls to the driver.
+ieee80211_mps_local_status_update updates the local Ps status of the individual links and calls ieee80211_mps_hw_conf If the mps_ops are registered and the current PS link state allows to put the radio to doze state, it will configure the driver with the IEEE80211_CONF_PS flag similar to client mode and set the mps_enabled flag of the struct ieee80211_local In difference to client mode PS, followingly mac80211 will control doze/wakeup explicitly by mps_ops calls to the driver.
 
 After mps_enabled is set, ieee80211_mps_schedule_update becomes active and stores timing information of received peer beacons in the sta_info structure. This information is used to set per-STA timers for the next TBTT of the peer. A parameter margin is used to compensate delays, beacon shifts and beacon losses. The margin is the time to wakeup before the calculated TBTT and to stay up after this time has passed. After that the beacon is considered missed and the next TBTT is projected, timers are set accordingly and the hardware is put to doze state until then. The margin is increased with the beacon miss count.
 
