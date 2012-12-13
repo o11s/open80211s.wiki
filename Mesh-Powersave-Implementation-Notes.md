@@ -33,7 +33,7 @@ Powersave in a mesh BSS is specified in section 13.14 of the IEEE standard 802.1
 
 ## Where is it implemented <a name="files"></a>
 
-Changes have be made to _nl80211_, _cfg80211_ and _mac80211_. ```net/mac80211/mesh_ps.c``` is the central hub for all mesh PS code if you intend to review and/or extend it. Hooks are placed in multiple places in transmit and receive paths, routing and peering code.
+Changes have be made to _nl80211_, _cfg80211_ and _mac80211_. [net/mac80211/mesh_ps.c](https://github.com/cozybit/open80211s/blob/ft-powersave/net/mac80211/mesh_ps.c) is the central hub for all mesh PS code if you intend to review and/or extend it. Hooks are placed in multiple places in transmit and receive paths, routing and peering code.
 
 The last state is reflected in the [**ft-powersave** integration branch in the open80211s repo](https://github.com/cozybit/open80211s/tree/ft-powersave).
 
