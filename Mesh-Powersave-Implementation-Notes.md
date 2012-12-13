@@ -230,7 +230,8 @@ Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
 	WMM/WME:	yes
 	MFP:		no
 	TDLS peer:		no
-
+```
+```bash
 root@zotac--2:~# iw mesh0 station dump
 Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
 	inactive time:	1881 ms
