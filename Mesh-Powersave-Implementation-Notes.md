@@ -267,6 +267,6 @@ Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
 
 * Authenticated mesh peering is currently not working when either node is configured to be in power save mode before the peering starts.
 
-* ath9k_htc shows bad behavior when transmitting when being in powersave. Many frames get lost and delay is irregular. Also the device gets stuck in a high power state and needs to be shut down completely to resolve this (see bug #16 https://github.com/cozybit/open80211s/issues/16).
+* ath9k_htc shows bad behavior when transmitting when being in powersave. Many frames get lost and delay is irregular. Also the device gets stuck in a high power state and needs to be shut down completely to resolve this (see [bug #16](https://github.com/cozybit/open80211s/issues/16)).
 
 * For carl9170 the device crashes after some time ("lost command responses/traps" -> device restart). Also it shows bad behavior when transmitting when being in powersave.
