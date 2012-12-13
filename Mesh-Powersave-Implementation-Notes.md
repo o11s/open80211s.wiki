@@ -135,13 +135,13 @@ Storing redundant status variables for MPSPs, beacons and CAB in ifmsh has a rea
 Mesh power modes can be controlled with nl80211. Following are examples with iw.
 
 We bring up a mesh point ZOTAC10 with default power mode set to light sleep.
-```bash
+```
 root@zotac--0:~# iw mesh0 mesh join mymesh mesh_power_mode light
 ```
 
 It peers up successfully with ZOTAC12, which has active as default mesh power mode.
 After peering ZOTAC10 is in light sleep mode towards ZOTAC12, while ZOTAC12 is in active mode towards ZOTAC10.
-```bash
+```
 root@zotac--0:~# iw mesh0 station dump
 Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
 	inactive time:	4 ms
@@ -170,7 +170,7 @@ Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
 ```
 
 ZOTAC12 sees it this way.
-```bash
+```
 root@zotac--2:~# iw mesh0 station dump
 Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
 	inactive time:	179 ms
@@ -199,12 +199,12 @@ Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
 ```
 
 Now we set ZOTAC12 to be in deep sleep mode towards ZOTAC10.
-```bash
+```
 root@zotac--2:~# iw mesh0 station set 00:03:7f:10:4e:09 mesh_power_mode deep
 ```
 
 Now both nodes see the scenario differently.
-```bash
+```
 root@zotac--0:~# iw mesh0 station dump
 Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
 	inactive time:	1013 ms
@@ -231,7 +231,7 @@ Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
 	MFP:		no
 	TDLS peer:		no
 ```
-```bash
+```
 root@zotac--2:~# iw mesh0 station dump
 Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
 	inactive time:	1881 ms
