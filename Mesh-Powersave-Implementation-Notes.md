@@ -131,6 +131,7 @@ Storing redundant status variables for MPSPs, beacons and CAB in ifmsh has a rea
 
 
 ##Userspace access <a name="userspace"></a>
+
 Mesh power modes can be controlled with nl80211. Following are examples with iw.
 
 We bring up a mesh point ZOTAC10 with default power mode set to _light sleep_.
