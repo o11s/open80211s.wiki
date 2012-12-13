@@ -274,6 +274,7 @@ Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
 
 ##Test cases <a name="test"></a>
 For testing the mesh powersave code, three tests are recommended:
+
 1. peering with nodes default-configured for PS mode
 2. connectivity is not broken (use relaxed beacon interval and DTIM period of 400:1 to avoid problems due to HWMP timeouts)
 3. observe power consumption. Power drain should be considerably reduced in connected but idle state. Increasing the number of peers or the length of the awake window increases power consumption.
