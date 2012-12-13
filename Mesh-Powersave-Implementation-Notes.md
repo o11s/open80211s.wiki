@@ -16,7 +16,6 @@ add images from slides
 0. [[Frame release|Mesh-Powersave-Implementation-Notes#wiki-release]]
 0. [[Doze/wakeup scheduling|Mesh-Powersave-Implementation-Notes#wiki-scheduling]]
 0. [[Current limitations and bugs|Mesh-Powersave-Implementation-Notes#wiki-bugs]]
-0. [[Userspace access|Mesh-Powersave-Implementation-Notes#wiki-userspace]]
 
 
 ##Abstract <a name="abstract"></a>
@@ -46,12 +45,141 @@ The interface mac80211<->driver is a minimal version (according to the current r
 http://www.spinics.net/lists/linux-wireless/msg98881.html
 
 
+Mesh power modes can be controlled with nl80211. Following are examples with iw.
+
+We bring up a mesh point ZOTAC10 with default power mode set to light sleep.
+```bash
+root@zotac--0:~# iw mesh0 mesh join mymesh mesh_power_mode light
+```
+
+It peers up successfully with ZOTAC12, which has active as default mesh power mode.
+After peering ZOTAC10 is in light sleep mode towards ZOTAC12, while ZOTAC12 is in active mode towards ZOTAC10.
+```bash
+root@zotac--0:~# iw mesh0 station dump
+Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
+	inactive time:	4 ms
+	rx bytes:	836333
+	rx packets:	21553
+	tx bytes:	32581
+	tx packets:	543
+	tx retries:	345
+	tx failed:	15
+	signal:  	-23 dBm
+	signal avg:	-19 dBm
+	Toffset:	-2479495726 us
+	tx bitrate:	54.0 MBit/s
+	mesh llid:	14694
+	mesh plid:	52785
+	mesh plink:	ESTAB
+------> mesh local PS mode:	LIGHT SLEEP <------
+------> mesh peer PS mode:	ACTIVE	    <------
+------> mesh non-peer PS mode:	ACTIVE	    <------
+	authorized:	yes
+	authenticated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:		no
+```
+
+ZOTAC12 sees it this way.
+```bash
+root@zotac--2:~# iw mesh0 station dump
+Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
+	inactive time:	179 ms
+	rx bytes:	764243
+	rx packets:	18436
+	tx bytes:	65242
+	tx packets:	1276
+	tx retries:	183
+	tx failed:	0
+	signal:  	-32 dBm
+	signal avg:	-31 dBm
+	Toffset:	2479494343 us
+	tx bitrate:	54.0 MBit/s
+	mesh llid:	52785
+	mesh plid:	14694
+	mesh plink:	ESTAB
+------> mesh local PS mode:	ACTIVE	    <------
+------> mesh peer PS mode:	LIGHT SLEEP <------
+------> mesh non-peer PS mode:	DEEP SLEEP  <------
+	authorized:	yes
+	authenticated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:		no
+
+```
+
+Now we set ZOTAC12 to be in deep sleep mode towards ZOTAC10.
+```bash
+root@zotac--2:~# iw mesh0 station set 00:03:7f:10:4e:09 mesh_power_mode deep
+```
+
+Now both nodes see the scenario differently.
+```bash
+root@zotac--0:~# iw mesh0 station dump
+Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
+	inactive time:	1013 ms
+	rx bytes:	875773
+	rx packets:	22535
+	tx bytes:	32581
+	tx packets:	543
+	tx retries:	345
+	tx failed:	15
+	signal:  	-30 dBm
+	signal avg:	-28 dBm
+	Toffset:	-2479495733 us
+	tx bitrate:	54.0 MBit/s
+	mesh llid:	14694
+	mesh plid:	52785
+	mesh plink:	ESTAB
+------> mesh local PS mode:	LIGHT SLEEP <------
+------> mesh peer PS mode:	DEEP SLEEP  <------
+------> mesh non-peer PS mode:	DEEP SLEEP  <------
+	authorized:	yes
+	authenticated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:		no
+
+root@zotac--2:~# iw mesh0 station dump
+Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
+	inactive time:	1881 ms
+	rx bytes:	780203
+	rx packets:	18816
+	tx bytes:	65306
+	tx packets:	1278
+	tx retries:	184
+	tx failed:	0
+	signal:  	-32 dBm
+	signal avg:	-32 dBm
+	Toffset:	2479494312 us
+	tx bitrate:	54.0 MBit/s
+	mesh llid:	52785
+	mesh plid:	14694
+	mesh plink:	ESTAB
+------> mesh local PS mode:	DEEP SLEEP  <------
+------> mesh peer PS mode:	LIGHT SLEEP <------
+------> mesh non-peer PS mode:	DEEP SLEEP  <------
+	authorized:	yes
+	authenticated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:		no
+```
+
+
+
 ##Local PS mode management <a name="management"></a>
 
 The basic primitive for mesh powersave is the ```enum nl80211_mesh_power_mode```, which holds the possible modes ```unknown, active, light sleep, deep sleep```. ```unknown``` is used only as the initial value when the own power mode is not set because no peering is established or when a peer's power mode is not known.
 
 Each node maintains a peer-specific power mode for established peer links and a non-peer power mode for all other non-peer neighbors.
-The peer-specific power mode is set up in the ```local_pm``` field of the ```sta_info``` structure on peer link establishment. It is set to the user-defined default power mode that is stored as part of the ```struct mesh_config```. To avoid frame losses when switching to a lower power state after peering (and for possible use in a per-link dynamic powersave), the corresponding function can be called with a delay parameter that sets a per-STA timer accordingly. The ```local_pm``` is updated when the PS status if the peering status of a neighbor changes.
+The peer-specific power mode is set up in the _local_pm_ field of the _sta_info_ structure on peer link establishment. It is set to the user-defined default power mode that is stored as part of the ```struct mesh_config```. To avoid frame losses when switching to a lower power state after peering (and for possible use in a per-link dynamic powersave), the corresponding function can be called with a delay parameter that sets a per-STA timer accordingly. The ```local_pm``` is updated when the PS status if the peering status of a neighbor changes.
 
 The non-peer power mode is set depending on the peer-specific power modes in the function ```ieee80211_mps_local_status_update```: if there is at least one link in light or deep sleep mode, the non-peer power mode will be deep sleep mode. To allow successful peering, 802.11-2012 defines to temporarily set the non-peer power mode to active mode during peering.
 
@@ -138,136 +266,6 @@ Storing redundant status variables for MPSPs, beacons and CAB in ifmsh has a rea
 
 * Authenticated mesh peering is currently not working when either node is configured to be in power save mode before the peering starts.
 
-* ath9k_htc shows bad behavior when transmitting when being in powersave. Many frames get lost and delay is irregular. Also the device gets stuck in a high power state and needs to be shut down completely to resolve this (see [bug #16](https://github.com/cozybit/open80211s/issues/16).
+* ath9k_htc shows bad behavior when transmitting when being in powersave. Many frames get lost and delay is irregular. Also the device gets stuck in a high power state and needs to be shut down completely to resolve this (see bug #16 https://github.com/cozybit/open80211s/issues/16).
 
 * For carl9170 the device crashes after some time ("lost command responses/traps" -> device restart). Also it shows bad behavior when transmitting when being in powersave.
-
-
-##Userspace access <a name="userspace"></a>
-
-Mesh power modes can be controlled with nl80211. Following are examples with iw.
-
-We bring up a mesh point ZOTAC10 with default power mode set to *light sleep*.
-```
-root@zotac--0:~# iw mesh0 mesh join mymesh mesh_power_mode light
-```
-
-It peers up successfully with ZOTAC12, which has *active* as default mesh power mode.
-After peering ZOTAC10 is in *light sleep* mode towards ZOTAC12, while ZOTAC12 is in *active* mode towards ZOTAC10.
-```
-root@zotac--0:~# iw mesh0 station dump
-Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
-	inactive time:	4 ms
-	rx bytes:	836333
-	rx packets:	21553
-	tx bytes:	32581
-	tx packets:	543
-	tx retries:	345
-	tx failed:	15
-	signal:  	-23 dBm
-	signal avg:	-19 dBm
-	Toffset:	-2479495726 us
-	tx bitrate:	54.0 MBit/s
-	mesh llid:	14694
-	mesh plid:	52785
-	mesh plink:	ESTAB
-------> mesh local PS mode:	LIGHT SLEEP <------
-------> mesh peer PS mode:	ACTIVE	    <------
-------> mesh non-peer PS mode:	ACTIVE	    <------
-	authorized:	yes
-	authenticated:	yes
-	preamble:	long
-	WMM/WME:	yes
-	MFP:		no
-	TDLS peer:		no
-```
-
-ZOTAC12 sees it this way.
-```
-root@zotac--2:~# iw mesh0 station dump
-Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
-	inactive time:	179 ms
-	rx bytes:	764243
-	rx packets:	18436
-	tx bytes:	65242
-	tx packets:	1276
-	tx retries:	183
-	tx failed:	0
-	signal:  	-32 dBm
-	signal avg:	-31 dBm
-	Toffset:	2479494343 us
-	tx bitrate:	54.0 MBit/s
-	mesh llid:	52785
-	mesh plid:	14694
-	mesh plink:	ESTAB
-------> mesh local PS mode:	ACTIVE	    <------
-------> mesh peer PS mode:	LIGHT SLEEP <------
-------> mesh non-peer PS mode:	DEEP SLEEP  <------
-	authorized:	yes
-	authenticated:	yes
-	preamble:	long
-	WMM/WME:	yes
-	MFP:		no
-	TDLS peer:		no
-
-```
-
-Now we set ZOTAC12 to be in *deep sleep* mode towards ZOTAC10.
-```
-root@zotac--2:~# iw mesh0 station set 00:03:7f:10:4e:09 mesh_power_mode deep
-```
-
-Now both nodes see the scenario differently.
-```
-root@zotac--0:~# iw mesh0 station dump
-Station 00:03:7f:10:4e:0c (ZOTAC12) (on mesh0)
-	inactive time:	1013 ms
-	rx bytes:	875773
-	rx packets:	22535
-	tx bytes:	32581
-	tx packets:	543
-	tx retries:	345
-	tx failed:	15
-	signal:  	-30 dBm
-	signal avg:	-28 dBm
-	Toffset:	-2479495733 us
-	tx bitrate:	54.0 MBit/s
-	mesh llid:	14694
-	mesh plid:	52785
-	mesh plink:	ESTAB
-------> mesh local PS mode:	LIGHT SLEEP <------
-------> mesh peer PS mode:	DEEP SLEEP  <------
-------> mesh non-peer PS mode:	DEEP SLEEP  <------
-	authorized:	yes
-	authenticated:	yes
-	preamble:	long
-	WMM/WME:	yes
-	MFP:		no
-	TDLS peer:		no
-
-root@zotac--2:~# iw mesh0 station dump
-Station 00:03:7f:10:4e:09 (ZOTAC10) (on mesh0)
-	inactive time:	1881 ms
-	rx bytes:	780203
-	rx packets:	18816
-	tx bytes:	65306
-	tx packets:	1278
-	tx retries:	184
-	tx failed:	0
-	signal:  	-32 dBm
-	signal avg:	-32 dBm
-	Toffset:	2479494312 us
-	tx bitrate:	54.0 MBit/s
-	mesh llid:	52785
-	mesh plid:	14694
-	mesh plink:	ESTAB
-------> mesh local PS mode:	DEEP SLEEP  <------
-------> mesh peer PS mode:	LIGHT SLEEP <------
-------> mesh non-peer PS mode:	DEEP SLEEP  <------
-	authorized:	yes
-	authenticated:	yes
-	preamble:	long
-	WMM/WME:	yes
-	MFP:		no
-	TDLS peer:		no
-```
