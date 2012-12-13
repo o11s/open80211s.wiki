@@ -19,7 +19,7 @@
 
 ##Abstract <a name="abstract"></a>
 
-Mesh powersave is designed to allow a longer uptime for battery-powered mesh devices. Therefore, in times of no activity the radio receiver is switched off to conserve power. When data passing a mesh link in powersave, the data is transmitted in bursts which allows to power down the receiver in the times of no activity. 
+Mesh powersave is designed to allow a longer uptime for battery-powered mesh devices. Therefore, in times of no activity the radio receiver is switched off to conserve power. When data passes a mesh link in powersave, the data is transmitted in bursts which allows to power down the receiver in the times of no activity. 
 
 [[/images_mps/link_active.png|frame|alt=1Mbps UDP data passing a link in active mode|width=630px]]
 [[/images_mps/link_light.png|frame|alt=1Mbps UDP data passing a link in light sleep mode|width=630px]]
