@@ -286,18 +286,17 @@ For testing the mesh powersave code, three tests are recommended:
 
 Following are some consumption characteristics of different USB devices:
 
-| device                     | idle (down) | active (PS) | active (no PS) |
-|----------------------------|-------------|-------------|----------------|
-| TL-WN821 (ath9k_htc)       | 37mA        | 150mA       | 232mA          |
-| TL-WN721 (ath9k_htc)       | 37mA        | 56mA        | 118mA          |
-| SMCWUSB-N2 (carl9170)      | 43mA        | 62mA        | 197mA          |
-| Fritz!WLAN USB (ath9k_htc) | 29mA        | 36mA        | 75mA           |
-| TL-MR3020 (ath9k)          | 106mA       | 109mA       | 138mA          |
+| device                        | idle (down) | active (PS) | active (no PS) |
+|-------------------------------|-------------|-------------|--------------|
+| TL-WN821 (ath9k_htc)          | 37mA        | 150mA       | 232mA          |
+| TL-WN721 (ath9k_htc)          | 37mA        | 56mA        | 118mA          |
+| SMCWUSB-N2 (carl9170)         | 43mA        | 62mA        | 197mA          |
+| Fritz!WLAN USB (ath9k_htc)    | 29mA        | 36mA        | 75mA           |
+| TL-MR3020 (ath9k)             | 106mA       | 109mA       | 138mA          |
+| WNDR3800 (ath9k, only 2.4Ghz) | 334mA       | 336mA       | 388mA          |
 
 
 ##Current limitations and bugs <a name="bugs"></a>
-
-* Sometimes frames with RSPI flag are sent out, although they have not been intentionally created that way. Does not cause critical issues but causes overhead when peer has to neglect the MPSP start. Seen with ath9k and ath9k_htc.
 
 * In HT channels MPSPs behave imperfectly and show large delay spikes and frame losses. This seems to be a problem with the driver/firmware/HW trying to perform frame aggregation.
 
