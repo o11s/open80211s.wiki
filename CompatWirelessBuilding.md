@@ -131,7 +131,7 @@ You can then build against one of the supported kernel versions by defining the 
 ````
 compat-drivers$ make KLIB=/home/pstoaks/sandbox/wl/compat-ksrc/lib/modules/3.5.7-030507-generic -j3
 ````
-### Android compat-drivers proposed workflow
+## Android compat-drivers proposed workflow ##
 
 Luis backports regularly compat-drivers master on top of linux-next (Aprox 1 month period). This seems a good option to have the closest to wireless-testing without having to invest a lot effort on backporting our android-linux patches.
 
