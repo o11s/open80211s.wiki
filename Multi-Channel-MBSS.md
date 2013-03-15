@@ -73,7 +73,7 @@ $ ip addr add 10.10.10.2/24 dev wlan0
 
 Now you can ping node_3 from node_1 through node_2!
 
-### Throughput Comparison
+## Throughput Comparison
 <pre><code>
 TEST             THROUGHPUT(Mb/s)        LOSS(%)       
 test_0_single_hop_ab      50.297904         2.312000      
