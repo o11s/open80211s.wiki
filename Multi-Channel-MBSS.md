@@ -1,6 +1,36 @@
 # Implementation
 
+The changes add a new global list, mesh_bss_list, to net/mac80211/mesh.c.  The list keeps track of all locally registered mac80211-based mesh configurations.  The configuration information is stored in the struct mesh_local_bss:
+
+    struct mesh_local_bss {
+       u8 mesh_id[IEEE80211_MAX_SSID_LEN];
+       u8 mesh_id_len;
+       u8 sync_method;
+       u8 path_sel_proto;
+       u8 path_metric;
+       bool is_secure;
+
+       bool can_share;
+
+       struct list_head list;
+       struct list_head if_list;
+    };
+
+Each struct mesh_local_bss contains a list of interfaces in if_list which are struct ieee80211_sub_if_data (sdata) instances.  These interfaces have elected to forward frames among the other interfaces with the same mesh parameters.  Each such interface also maintains a pointer back to the mesh_local_bss.
+
+Outbound path:
+For unicast frames, mpath_lookup(), called from mesh_nexthop_resolve(), has been modified to look for the next hop on all interfaces.  Multicast packets originating at a given interface are retransmitted on all other interfaces in ieee80211_xmit() via mesh_local_bss_forward().
+
+Forwarding path:
+Any ingress frames received on an interface are forwarded in the usual manner, through mesh_nexthop_lookup() and mesh_path_lookup().  Since the latter checks all interfaces for the next hop, the proper interface will be selected.  Multicast frames are 
+
+Path selection:
+Path action frames are forwarded through mesh_path_frame_sel_tx(), which now also uses mesh_local_bss_forward().
+
+
+
 # HOWTO
+If a mesh is joined on the local host, and the 
 ## Code
 
 **linux**
@@ -12,7 +42,7 @@ branch: `ft-multi-if`
 
 **iw (optional)**
 
-A new iw is not required since the kernel will enable forwarding between matching meshiID by default, but in case disabling this feature is necessary, check out:
+A new iw is not required since the kernel will enable forwarding between matching meshIDs by default, but in case disabling this feature is necessary, check out:
 
 repo: `git@github.com:cozybit/iw.git`
 branch: `ft-mbss-sharing`
