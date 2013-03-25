@@ -74,11 +74,15 @@ The manipulations to the MBSS list can be found in `net/mac80211/mesh.c`, in the
 Whether sharing the MBSS or not, every interface belongs to an MBSS group: if not sharing, the group has only one member.  The `mesh_bss_add()` function is called from `ieee80211_start_mesh()` to setup the pointer on mesh join.  Similarly, on mesh leave, `ieee80211_stop_mesh()` calls `mesh_bss_remove()`.
 
 ### Path Table
+When looking for a path to a mesh node, we now consider all interfaces that are in the MBSS group shared with an interface, rather than a single interface.  This was done by renaming `mpath_lookup()` to `__mpath_lookup()`, and creating a wrapper that iterates over all interfaces and returns a matching path.
 
-Several APIs that previously took a `struct ieee80211_subif_data` (interface) now take an `struct mesh_local_bss`.
+When updating the next hop in a path, we may potentially use a different interface; in this case we update the `mpath->sdata` pointer, and update all queued frames on the path frame queue to include the new interface.
+
+Several APIs that previously took a `struct ieee80211_subif_data *` (interface) now take a `struct mesh_local_bss *` to reflect the change in search criteria.
 
 ### Recent Multicast Cache
 
+The recent multicast cache (RMC) is used to suppress excess retransmissions of multicast frames.  The RMC was previously per-interface.  With these changes, it has been made global so that multicast frames received on any interface are considered for duplicate detection on all other interfaces.  The interface parameter is no longer necessary; only the source address and frame header is passed in for cache lookups.
 
 ### Path Selection
 
