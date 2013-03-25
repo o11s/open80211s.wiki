@@ -1,31 +1,123 @@
-# Implementation
+# Introduction
 
-The changes add a new global list, mesh_bss_list, to net/mac80211/mesh.c.  The list keeps track of all locally registered mac80211-based mesh configurations.  The configuration information is stored in the struct mesh_local_bss:
+The 802.11 standard provides a set of rules for membership among stations participating in a mesh basic service set (MBSS).  The standard requires that stations operating on the same channel use compatible settings, but it does not preclude incorporating multiple devices on multiple channels into the same MBSS.  Adding additional channels to the mesh brings improvements in achievable throughput by reducing overall contention on forwarding nodes.  This document describes modifications to open80211s to achieve multiple channels in an MBSS with multiple devices.  Each device joins a mesh on a given channel, and the kernel forwards frames between the interfaces to present a single unified mesh among the devices and across the channels.  In contrast to a software bridge approach, the system described here uses the standard mesh HWMP method for loop avoidance instead of a non-wireless protocol such as STP.
 
-    struct mesh_local_bss {
-       u8 mesh_id[IEEE80211_MAX_SSID_LEN];
-       u8 mesh_id_len;
-       u8 sync_method;
-       u8 path_sel_proto;
-       u8 path_metric;
-       bool is_secure;
+# Implementation Notes
 
-       bool can_share;
+The primary modifications for this feature are made to the Linux kernel.  An abstraction representing a mesh configuration is added, which network interfaces can elect to share.  Frames that originate from, or are destined for, any shared interface are forwarded to the others.  By default, interfaces with matching mesh parameters are shared.  Using the iw tool, sharing may be disabled on a given interface.
 
-       struct list_head list;
-       struct list_head if_list;
-    };
+## Kernel Modifications
 
-Each struct mesh_local_bss contains a list of interfaces in if_list which are struct ieee80211_sub_if_data (sdata) instances.  These interfaces have elected to forward frames among the other interfaces with the same mesh parameters.  Each such interface also maintains a pointer back to the mesh_local_bss.
+### Mesh BSS List
 
-Outbound path:
-For unicast frames, mpath_lookup(), called from mesh_nexthop_resolve(), has been modified to look for the next hop on all interfaces.  Multicast packets originating at a given interface are retransmitted on all other interfaces in ieee80211_xmit() via mesh_local_bss_forward().
+In order to group devices based on the mesh configuration, we have introduced a new global tracking list called `mesh_bss_list`, which contains a list of local mesh configurations.  The list is declared at the top of `net/mac80211/mesh.c`:
 
-Forwarding path:
-Any ingress frames received on an interface are forwarded in the usual manner, through mesh_nexthop_lookup() and mesh_path_lookup().  Since the latter checks all interfaces for the next hop, the proper interface will be selected.  Multicast frames are 
+```c
+static DEFINE_MUTEX(mesh_bss_mtx);
+static LIST_HEAD(mesh_bss_list);
+```
 
-Path selection:
-Path action frames are forwarded through mesh_path_frame_sel_tx(), which now also uses mesh_local_bss_forward().
+Each entry is a `struct mesh_local_bss`, defined as follows in `net/mac80211/ieee80211_i.h`:
+
+```c
+/** mesh_local_bss - a mesh BSS running on this host
+ *
+ * @mesh_id: the mesh id
+ * @mesh_id_len: size of mesh id in bytes
+ * @sync_method: which synchronization method to use
+ * @path_sel_proto: which path selection protocol to use
+ * @path_metric: which metric to use
+ * @is_secure: true if the mesh is secure
+ * @can_share: true if this bss can be shared (user-configurable per-if)
+ * @list: listptr for siblings in mesh_bss_list
+ * @if_list: interfaces sharing this bss
+ */
+struct mesh_local_bss {
+	u8 mesh_id[IEEE80211_MAX_SSID_LEN];
+	u8 mesh_id_len;
+	u8 sync_method;
+	u8 path_sel_proto;
+	u8 path_metric;
+	bool is_secure;
+
+	bool can_share;
+
+	struct list_head list;
+	struct list_head if_list;
+};
+```
+
+A `struct mesh_local_bss` will be shared for any network interface which joins a mesh with a matching mesh ID, sync method, path selection protocol, path selection metric, security setting, and has elected to participate in MBSS sharing.  Each `struct mesh_local_bss` contains a list in `.if_list` of the interfaces in the MBSS.  Additionally, each interface contains a few fields related to the active MBSS:
+
+```c
+struct ieee80211_if_mesh {
+	[...]
+	/* mbss sharing */
+	bool share_mbss;
+	struct mesh_local_bss *mesh_bss;
+	struct list_head if_list;
+};
+```
+
+The `mesh_bss` pointer contains the active MBSS, so an interface may reach the other interfaces in the same MBSS by iterating over `mesh_bss->if_list`.
+
+Changes to the `mesh_bss_list` must be protected by the `mesh_bss_mtx` mutex.  This may happen whenever an interface joins or leaves a mesh.  However, because a mutex may not be taken on the fastpath when reading the list of interfaces, the `if_list` is protected by read-copy-update (RCU).  Under this synchronization method, readers are able to traverse the list without a heavyweight lock, relying on memory barriers when dereferencing the list pointers.  The writers only mutate the list under a lock, and they use a barrier synchronization (`synchronize_rcu()`) after an element is removed to wait for readers to complete their critical sections.
+
+The manipulations to the MBSS list can be found in `net/mac80211/mesh.c`, in the following functions:
+
+ * `mesh_bss_matches()` - returns true if a candidate mesh configuration matches a `mesh_local_bss`.
+ * `mesh_bss_find()` - given a mesh configuration, finds a matching `mesh_local_bss`, if any.
+ * `mesh_bss_create()` - creates a new `mesh_local_bss` for a specific mesh configuration
+ * `mesh_bss_add()` - given an interface and mesh configuration, searches the MBSS list with `mesh_bss_find`, and adds itself to the MBSS.  If no matching MBSS is found, calls `mesh_bss_create`.
+ * `mesh_bss_remove()` - removes an interface from its MBSS.  If this is the last such interface, the `mesh_local_bss` is removed.
+
+Whether sharing the MBSS or not, every interface belongs to an MBSS group: if not sharing, the group has only one member.  The `mesh_bss_add()` function is called from `ieee80211_start_mesh()` to setup the pointer on mesh join.  Similarly, on mesh leave, `ieee80211_stop_mesh()` calls `mesh_bss_remove()`.
+
+### Path Table
+
+Several APIs that previously took a `struct ieee80211_subif_data` (interface) now take an `struct mesh_local_bss`.
+
+### Recent Multicast Cache
+
+
+### Path Selection
+
+For path selection in multi-interface scenarios, we would like to automatically forward path action frames (PREQ, PREP, PERR) when received on one interface to the other interfaces for retransmission on another channel.  The main function that handles sending path selection action frames is `mesh_path_sel_frame_tx()`.  For this project we have renamed the function `__mesh_path_sel_frame_tx()`, and then created a new wrapper that iterates over all of the interfaces in the MBSS group, calling the renamed function accordingly.  Broadcast frames, such as the initial PREQ, are sent on all interfaces.  Individually directed frames, such as a PREP, are sent only on the matching interface (this may be a different interface from the receiving one, for example, if the PREP is directed to a target address that lies on a different channel).
+
+When we receive a path selection frame, instead of checking that the target address matches the receive address, we now check for matches on any shared interface address using the new function `mesh_bss_matches_addr()`.  This enables proper PREP generation when a PREQ is received on a different channel from the target.
+
+### Forwarding Path
+
+Data frames that do not terminate at any interface on the local mesh node must be forwarded towards the destination.  Prior to the multi-channel changes, the outgoing interface would always be the same as the receiver.  Forwarding happens in the function `ieee80211_rx_h_fwding()` in `net/mac80211/rx.c`.
+
+For unicast frames, the next hop is resolved using `mesh_nexthop_lookup()`.  This function has been changed to find the outgoing interface (stored in the path table) which is associated with the necessary path.  The interface is stored in the outgoing frame's `struct sk_buff` control block, and then the packet is added to the interface's pending queue via `ieee80211_add_pending_skb()` for deferred transmission.
+
+Multicast data frames instead go out on every interface, except the receiving one (prior to these changes, they were not forwarded).  The logic to implement this is encapsulated in the function `mesh_local_bss_forward()`, which copies the frame to each shared interface's pending queue.
+
+### Egress Frames
+
+Unicast data frames which originate from one interface must be directed to the appropriate interface based on the destination.  The next hop is determined in `mesh_nexthop_resolve()`, called from `ieee80211_xmit()`.  This function has been modified to queue the packet on the pending queue of the correct outgoing interface, in the case that the outbound path does not match the originating interface.
+
+Multicast data frames are again copied to other interfaces using `mesh_local_bss_forward()`, called from `ieee80211_xmit()`.
+
+### Ingress Frames
+
+When passing frames up to higher levels, it is necessary to return them on the correct net device.  For example, an ICMP echo packet should be received at the device with the matching IP in order for a ping reply to be generated.  If the ultimate destination of a data frame is on the local host, the proper interface is determined just before the frame is passed up.  This happens in `ieee80211_rx_h_data()`.
+
+For unicast frames, the interface matching the destination address is found using `mesh_bss_find_if()`.  This information is stored in the `struct ieee80211_rx_data` structure before passing the frame to `ieee80211_deliver_skb()`.
+
+Multicast frames are delivered to every interface.  The interface list is iterated, and a copy of the frame is passed to `ieee80211_deliver_skb()` for each interface other than the receiver.  The receiver receives a copy via the original code path.
+
+### NL80211 Modifications
+
+To the existing `NL80211_CMD_JOIN_MESH` API, a new attribute was added to select sharing mode:
+
+ * NL80211_MESH_SETUP_CAN_SHARE - (u8) if nonzero, the interface shares the mesh with other matching interfaces.
+
+To display the state of all mesh paths associated with a single MBSS, a new flag was added to `NL80211_CMD_GET_MPATH`:
+
+ * NL80211_ATTR_MPATH_DUMP_MBSS - (flag) if set, all paths matching an MBSS are returned.
+
 
 
 
