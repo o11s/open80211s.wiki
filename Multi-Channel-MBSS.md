@@ -122,8 +122,6 @@ To display the state of all mesh paths associated with a single MBSS, a new flag
 
 
 # HOWTO
-If a mesh is joined on the local host, and the 
-## Code
 
 **linux**
 
