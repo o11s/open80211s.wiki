@@ -124,7 +124,6 @@ To display the state of all mesh paths associated with a single MBSS, a new flag
 
 
 
-
 # HOWTO
 
 **linux**
@@ -146,6 +145,8 @@ Here we assume the reader is familiar with the build and installation process fo
 
 ## Operation
 
+***MBSS sharing***
+
 MBSS sharing across mesh interfaces is enabled by default. To disable this sharing, add the new mesh setup parameter `share {on, off}` while joining a mesh ID:
 
 <pre><code>$ iw wlan0 mesh join meshtest share off
@@ -154,6 +155,16 @@ MBSS sharing across mesh interfaces is enabled by default. To disable this shari
 Now wlan0 will be in an isolated mesh from other interfaces on the same system, even if they share the same meshID.
 
 Otherwise path selection information sharing and frame forwarding will take place between interfaces sharing the meshID `meshtest`.
+
+***mpath dump***
+
+Usually, dumping the mpaths from iw will return a list of mpaths associated with the requested interface. To see all mpaths associated with the local mbss, just add the `mbss` parameter to a dump request.
+
+<pre><code>$ iw wlan1 mpath dump mbss
+DEST ADDR         NEXT HOP          IFACE	SN	METRIC	QLEN	EXPTIME		DTIM	DRET	FLAGS
+00:03:7f:10:4e:11 00:03:7f:10:4e:11 wlan1	4	127	0	0	00	0x14
+00:03:7f:10:4e:1b 00:03:7f:10:4e:1b wlan0	4	71	0	0	00	0x14
+</code></pre>
 
 ## Example
 You will need 3 mesh nodes, where at least one of them has 2 physical radios. We'll call these node_1, node_2, and node_3.
@@ -197,16 +208,6 @@ $ ip addr add 10.10.10.2/24 dev wlan0
 
 Now you can ping node_3 from node_1 through node_2!
 
-## Throughput Comparison
-<pre><code>
-TEST             THROUGHPUT(Mb/s)        LOSS(%)       
-test_0_single_hop_ab      50.297904         2.312000      
-test_0_single_hop_cd      90.572187         5.503000      
-test_1_sim_single_hop_ab      50.438602         2.114000      
-test_1_sim_single_hop_cd      84.963941         11.084000      
-test_2_bridge      50.387604         0.787000      
-test_3_mmbss      47.781674         4.927000      
-test_4_same_ch_mhop      23.414351         5.893000      
-</pre></code>
-
 # Known Issues
+
+None at this time.
