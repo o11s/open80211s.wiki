@@ -201,8 +201,7 @@ The distro11s qemu config already has the correct kernel config settings. You wi
 
 This could be useful for launching multiple qemu instances using the same rootfs, and there is no need to rebuild the rootfs image after every change. However, in a benchmark involving boot and running 10 hwsim tests, the current ext3fs img approach was over 2x faster in both cases, so this is still the default.
 
-<pre><code>
-# virtfs rootfs
+<pre><code># virtfs rootfs
        -append "root=root rw rootflags=rw,trans=virtio,version=9p2000.L rootfstype=9p combined_mode=ide console=ttyS0" \
        -fsdev local,id=root,path=${STAGING},security_model=none \
        -device virtio-9p-pci,fsdev=root,mount_tag=/dev/root \
@@ -210,8 +209,7 @@ This could be useful for launching multiple qemu instances using the same rootfs
 
 Bob Copeland suggested a compromise, where the rootfs would still be contained in a filesystem image, but the module and hwsim test paths would be virtfs mounts. We can then do away with the SSHFS_AUTOMOUNT complexity currently needed for accessing the hwsim tests.
 
-<pre><code>
-# selective virtfs mounts
+<pre><code># selective virtfs mounts
         -fsdev local,id=modules,path=${STAGING}/lib/modules,security_model=mapped-xattr \
         -fsdev local,id=home,path=/home,security_model=mapped-xattr \
         -device virtio-9p-pci,fsdev=modules,mount_tag=modules \
