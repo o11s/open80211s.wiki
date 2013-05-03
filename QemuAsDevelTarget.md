@@ -190,7 +190,7 @@ It is also possible to mount external directories from within qemu using virtio.
 
 The distro11s qemu config already has the correct kernel config settings. You will probably have to build qemu with virtio support which is automatically enabled if you run configure with libattr1-dev installed. USB pass-through is a nice feature to have, and you might as well enable it now. The newest libusb can be found at http://libusbx.org/.
 
-** NOTE: ** you can also try installing your distribution's qemu source package. The rebuild then shouldn't require a new libusb-1.0-dev.
+**NOTE:** you can also try installing your distribution's qemu source package. The rebuild then shouldn't require a new libusb-1.0-dev.
 
 ### rebuilding qemu
 
