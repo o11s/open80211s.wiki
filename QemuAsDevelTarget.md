@@ -184,6 +184,34 @@ sshfs -o allow_other -o idmap=user javier@192.168.55.1:/path/to/remote/dir \
   /local/mount/point
 </code></pre>
 
+## virtfs as root
+
+It is also possible to mount external directories from within qemu using virtio. The full instructions can be found [here](http://wiki.qemu.org/Documentation/9psetup), but here is a brief overview.
+
+The distro11s qemu config already has the correct kernel config settings. You will probably have to build qemu with virtio support which is automatically enabled if you run configure with libattr1-dev installed. USB pass-through is a nice feature to have, and you might as well enable it now. The newest libusb can be found at http://libusbx.org/.
+
+### rebuilding qemu
+
+1. uninstall any existing qemu package
+2. `git clone http://git.qemu.org/git/qemu.git`
+3. `cd qemu && /configure '--enable-libusb' '--target-list=x86_64-softmmu' '--enable-debug' '--enable-kvm'`
+4. make && sudo make install
+
+### mounting virtfs target as root
+
+This could be useful for launching multiple qemu instances using the same rootfs, and there is no need to rebuild the rootfs image after every change. However, in a benchmark involving boot and running 10 hwsim tests, the current ext3fs img approach was over 2x faster in both cases, so this is still the default.
+
+<pre><code>
+# virtfs rootfs
+       -append "root=root rw rootflags=rw,trans=virtio,version=9p2000.L rootfstype=9p combined_mode=ide console=ttyS0" \
+       -fsdev local,id=root,path=${STAGING},security_model=none \
+       -device virtio-9p-pci,fsdev=root,mount_tag=/dev/root \
+</code></pre>
+
+Bob Copeland suggested a compromise, where the rootfs would still be contained in a filesystem image, but the module and hwsim test paths would be virtfs mounts. We can then do away with the SSHFS_AUTOMOUNT complexity currently needed for accessing the hwsim tests. This is now the default
+
+We could take this further and have a separate external /cozy_usr as the installation target for any custom packages such as iw, authsae, etc. and then mount this to /usr inside qemu.
+
 ## Differences with MacOS/FreeBSD
 
 1. losetup does not exist.  just create the filesystem and double-click to mount it
