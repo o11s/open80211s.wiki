@@ -208,7 +208,24 @@ This could be useful for launching multiple qemu instances using the same rootfs
        -device virtio-9p-pci,fsdev=root,mount_tag=/dev/root \
 </code></pre>
 
-Bob Copeland suggested a compromise, where the rootfs would still be contained in a filesystem image, but the module and hwsim test paths would be virtfs mounts. We can then do away with the SSHFS_AUTOMOUNT complexity currently needed for accessing the hwsim tests. This is now the default
+Bob Copeland suggested a compromise, where the rootfs would still be contained in a filesystem image, but the module and hwsim test paths would be virtfs mounts. We can then do away with the SSHFS_AUTOMOUNT complexity currently needed for accessing the hwsim tests.
+
+<pre><code>
+# selective virtfs mounts
+        -fsdev local,id=modules,path=${STAGING}/lib/modules,security_model=mapped-xattr \
+        -fsdev local,id=home,path=/home,security_model=mapped-xattr \
+        -device virtio-9p-pci,fsdev=modules,mount_tag=modules \
+        -device virtio-9p-pci,fsdev=home,mount_tag=home \
+</code></pre>
+
+Then in the rootfs image, you have to enter the right fstab parameters:
+
+<pre><code>
+home	/home	9p	trans=virtio,version=9p2000.L 0	0
+modules /lib/modules 9p trans=virtio,version=9p2000.L 0 0
+</code></pre>
+
+This is now the default.
 
 We could take this further and have a separate external /cozy_usr as the installation target for any custom packages such as iw, authsae, etc. and then mount this to /usr inside qemu.
 
