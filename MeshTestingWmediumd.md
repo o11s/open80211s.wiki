@@ -200,11 +200,12 @@ prob :
 
 To understand this configuration, it helps to reformat the file a bit.  Each row corresponds to a different rate, from 1 Mbps to 54 Mbps, and corresponds to the following probability matrix:
 
-
+<pre><code>
 || TX \ RX  || mesh0      || mesh1       || mesh2         ||
 ||mesh0     ||   N/A (-1) ||  0.0        || 1.0           ||
 ||mesh1     ||   0.0      ||  N/A (-1)   || 0.8           ||
 ||mesh2     ||   1.0      ||   0.8       || N/A (-1)      ||
+</code></pre>
 
 So, traffic from mesh0 to mesh1 will be applied a ploss probability of 0.0, from mesh1 to mesh2 0.8 and so on.
 
