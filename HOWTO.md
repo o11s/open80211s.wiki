@@ -99,6 +99,17 @@ All mesh interfaces start by default in channel 1. The channel can be changed wi
 # iw dev $MESH_IFACE set channel <channel>
 </code></pre>
 
+If you like, you can alter the interface's mac address by
+<pre><code>
+#  ifconfig $MESH_IFACE hw ether $MAC_ADDRESS
+</code></pre>
+
+or 
+
+<pre><code>
+#ip link set dev $MESH_IFACE address $MAC_ADDRESS
+</code></pre>
+
 Bring up your $MESH_IFACE interface and assign an IP
 
 <pre><code>
