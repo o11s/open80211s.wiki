@@ -303,10 +303,22 @@ If you are having problem setting up the bridge, here is a great howto: "Etherne
 
 3. Enable gate announcements
 
-You can configure gates to advertise their presence on the mesh.  We do this by including those advertisements in root announcements.  To enable this functionality you must make your gate a root node and enable gate announcements:
+You can configure gates to advertise their presence on the mesh.  We do this by including those advertisements in root announcements.  To enable this functionality you must make your gate a root node using Proactive RANN and enable gate announcements:
 
 <pre><code>
-iw mesh set mesh_param mesh_hwmp_rootmode=1
+iw mesh set mesh_param mesh_hwmp_rootmode=4
+iw mesh set mesh_param mesh_gate_announcements=1
+</code></pre>
+
+Alternatively, you can also enable the Proactive PREQ with no PREP using the following command:
+<pre><code>
+iw mesh set mesh_param mesh_hwmp_rootmode=2
+iw mesh set mesh_param mesh_gate_announcements=1
+</code></pre>
+
+Or else you can also enable the Proactive PREQ with PREP using the following command:
+<pre><code>
+iw mesh set mesh_param mesh_hwmp_rootmode=3
 iw mesh set mesh_param mesh_gate_announcements=1
 </code></pre>
  
