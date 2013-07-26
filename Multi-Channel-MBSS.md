@@ -208,6 +208,23 @@ $ ip addr add 10.10.10.2/24 dev wlan0
 
 Now you can ping node_3 from node_1 through node_2!
 
+If you would like to enable multi-channel MBSS for a gateway node with dual radios for wired Internet access, in example eth0, you can bridge either wlan0 or wlan1 to the eth0 as follow:
+
+***node_2 as gateway node***
+<pre><code>
+$ iw wlan0 set type mp
+$ wi wlan1 set type mp
+$ iw wlan0 set channel 1
+$ iw wlan1 set channel 149
+$ ip link set wlan0 up
+$ ip link set wlan1 up
+$ iw wlan0 mesh join meshtest
+$ iw wlan1 mesh join meshtest
+$ brctl addbr br-wan
+$ brctl addif br-wan eth0
+$ brctl addif br-wan wlan0 <or wlan1> 
+</code></pre>
+
 # Known Issues
 
 None at this time.
