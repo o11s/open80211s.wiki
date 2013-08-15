@@ -1,0 +1,3 @@
+# MBSS Channel Switching
+
+Mesh STAs usually has to operate in the same frequency or the same channel after initiating or joining the mesh network. MBSS channel switching is protocol defined by IEEE 802.11s to mitigate interference to a detected radar signal, or to reassign mesh STA channels to ensure the MBSS connectivity. Any mesh STAs is allowed to trigger the mesh channel switching attempt by informing all the mesh STAs in the network to switch to a new operating channel.
