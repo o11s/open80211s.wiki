@@ -22,6 +22,7 @@ We have extended the support to ath9k_htc besides the support of ath9k announced
 The limitations of our MBSS channel implementation are as follow:
 * Switching between different bands, such as 2.4GHz to 5GHz, are not allowed.
 * Switching from different channel widths are not allowed. This means that HT20 channel can only switch to another HT20 channel, or HT40+ to another HT40+ channel.
+* DFS or radar detection is not supported.
 
 ## Testing
 CSA is triggered using the NL80211_CMD_CHANNEL_SWITCH from userspace and can be triggered by any mesh STAs.
