@@ -8,6 +8,6 @@ Our MBSS channel switch implementation are based the patches of IBSS CSA support
 
 The limitations of our MBSS channel implementation are as follow:
 1. Switching between different bands, such as 2.4GHz to 5GHz, are not allowed.
-2. Switching from different channel widths are not allowed. This means that HT20 channel can only switch to another HT20 channel, or HT40+ to another HT40+ channel.
+1. Switching from different channel widths are not allowed. This means that HT20 channel can only switch to another HT20 channel, or HT40+ to another HT40+ channel.
 
 CSA is triggered using the NL80211_CMD_CHANNEL_SWITCH from userspace by any mesh STAs.
