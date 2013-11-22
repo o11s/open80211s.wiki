@@ -305,3 +305,5 @@ Following are some consumption characteristics of different USB devices:
 * ath9k_htc shows bad behavior when transmitting when being in powersave. Many frames get lost and delay is irregular. Also the device gets stuck in a high power state and needs to be shut down completely to resolve this (see [bug #16](https://github.com/cozybit/open80211s/issues/16)).
 
 * For carl9170 the device crashes after some time ("lost command responses/traps" -> device restart). Also it shows bad behavior when transmitting when being in powersave.
+
+* mesh_path_refresh_time should be equal to the DTIM interval, since PREQs won't be released until DTIM.
