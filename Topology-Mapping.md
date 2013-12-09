@@ -12,8 +12,9 @@ iw <meshif> plink_get <peer>
 
 2. The mac80211 implementation of the get_mesh_node_peers() cfg80211_ops lives in `net/mac80211/mesh.c`. The mac80211 mpath table is checked for mpath to node, if it exists we're ok. Just generate an action frame for direct neighbor for now. mac80211 generates a PLREQ frame and sends it over the mpath table.
 
-### PLREQ frame format
 (find example of how to generate an action frame in mac80211 in 'net/mac80211/mesh_plink.c` (`mesh_plink_frame_tx()` or so). This will be a vendor-specific (cozybit) action frame. See IEEE802.11-2012 s. 8.5.6
+
+#### PLREQ frame format
 ~~~
 <action frame header>
 <category: vendor specific>
@@ -23,7 +24,7 @@ iw <meshif> plink_get <peer>
 
 3. mac80211 receives a PLREQ frame and handles it in `ieee80211_rx_h_action()` in `net/mac80211/rx.c` follow the mesh code there and eventually process it in `net/mac80211/mesh_plink.c`. The handling code will generate a list of mesh peers, put it in a PLRES IE, and send it over an mpath toward the originating node (specified in the received PLREQ IE).
 
-### PLRES frame format
+#### PLRES frame format
 ~~~
 <cozybit vendor specific action frame>
 <PLRES IE w/ own + list of peer MACs>
