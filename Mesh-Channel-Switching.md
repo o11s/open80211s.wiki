@@ -27,6 +27,11 @@ The limitations of our MBSS channel implementation are as follow:
 ## Testing
 CSA is triggered using the NL80211_CMD_CHANNEL_SWITCH from userspace and can be triggered by any mesh STAs.
 
+The triggering of mesh channel switch can be found at:
+https://github.com/cozybit/iw/commits/ft-mbss-channel-switch
+
+iw mesh0 chswitch <new channel> <count in TBTT> [HT20|HT40+|HT40-]
+
 You can check with "iw mesh0 info" and observing the channel info before and after performing the channel switch.
 
 ## Wireshark Decoding
