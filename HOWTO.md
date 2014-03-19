@@ -93,13 +93,15 @@ cc mon.o ../service.o ../common.o -o mon
 
 ## Open Mesh Setup 
 
+In this example we will configure a mesh node to use an OPEN mesh network, this node will automatically peer with any other peer that is using same configuration (mesh ID and channel).
+
 Each mesh node needs to be configured as follows:
 
 * Boot several nodes with the compiled kernel and with <code>iw</code> properly installed.
 
-* Choose a mesh ID.  The mesh ID is a string that will be used in the mesh node beacons.  Only mesh points with the same mesh id will be able to communicate with each other. The mesh id is a maximum of 32 bytes long.  In this document, we refer to the mesh id as $MESH_ID.
+* Choose a mesh ID.  The mesh ID is a string that will be used in the mesh node beacons.  Only mesh points with the same mesh id will be able to communicate with each other. The mesh id is a maximum of 32 bytes long.  In this document, we refer to the mesh id as <code>$MESH_ID</code>.
 
-* Add a new mesh interface for the _wlanN_ device on each node.  You can choose the name of the mesh interface.  "mesh" is a popular choice.  In this document, we refer to the mesh interface as $MESH_IFACE.
+* Add a new mesh interface for the _wlanN_ device on each node.  You can choose the name of the mesh interface.  "mesh" is a popular choice.  In this document, we refer to the mesh interface as <code>$MESH_IFACE</code>.
 
 <pre><code>
 # iw dev wlan0 interface add $MESH_IFACE type mp
