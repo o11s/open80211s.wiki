@@ -56,7 +56,7 @@ iw is a NL80211 command line interface utility to manage and configure wireless 
 
 Follow the instructions at [iw](http://linuxwireless.org/en/users/Documentation/iw/) documentation page to build the latest version of <code>iw</code> from source or use a recent released version of <code>iw</code>, for your target device.
 
-If security is not required, please skip next section.
+If security is not required, please skip [next](https://github.com/cozybit/open80211s/wiki/HOWTO#setup-an-open-mesh-network) section.
 
 ### Extra software required for Secured Mesh 
 
