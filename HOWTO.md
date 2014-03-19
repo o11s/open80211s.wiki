@@ -2,8 +2,21 @@ This page explains how to set up a mesh network using open80211s on a supported 
 
 *Note:* at this time, this HOWTO assumes that you are not running a <code>WiFi</code> manager such as <code>NetworkManager</code>.  Please kill or otherwise stop <code>NetworkManager</code> or similar software before setting up your mesh interfaces or tell it to ignore the device that you plan to use for mesh.
 
-## Software Requirements 
+## Hardware requirements
 
+open80211s relies on Linux mac80211 module, this module allows kernel to perform all necessary 802.11 frame management by software instead of doing on hardware, SoftMAC devices allow for a finer control of the hardware allowing developers to upgrade the wireless stack without modifying the wireless card firmware. Most 802.11 devices today tend to be of this type, FullMAC devices have become scarce.
+
+We can generalize that any SoftMAC based hardware could be open80211s capable.
+
+Besides the hardware requirements, there are also driver that are inherent to the hardware being used.
+
+## Driver requirements
+
+Any mac80211 based driver should be open80211s capable, however non mesh-enablad mac80211 drivers may require minimal code changes in order to support open80211s.
+
+Linux wireless wiki contains a database that contains information about all 802.11 Linux drivers and its capabilities (http://wireless.kernel.org/en/users/Drivers).  
+
+## Software Requirements 
 In order to set up a mesh you'll need a kernel and a few packages.  Internally we use a master project ["distro11s"](https://www.github.com/cozybit/distro11s) that can build a full mesh node from the different repositories listed below.  You are welcome to try that.
 
 Or you can fetch the different components individually:
