@@ -12,7 +12,7 @@ Besides the hardware requirements, there are also driver requirements that are i
 
 ## Driver requirements
 
-Any mac80211 based driver should be open80211s capable, however non mesh-enablad mac80211 drivers may require minimal code changes in order to support open80211s.
+Any mac80211 based driver should be open80211s capable, however non mesh-enabled mac80211 drivers may require minimal code changes in order to support open80211s.
 
 Linux wireless wiki contains a database that contains information about all 802.11 Linux drivers and the advertised capabilities of each driver (http://wireless.kernel.org/en/users/Drivers).
 
