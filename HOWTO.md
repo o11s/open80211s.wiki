@@ -8,7 +8,7 @@ open80211s relies on Linux mac80211 module, this module allows kernel to perform
 
 We can generalize that a hardware that supports [SoftMAC](http://wireless.kernel.org/en/developers/Documentation/Glossary#SoftMAC) mode may be open80211s capable.
 
-Besides the hardware requirements, there are also driver requirements that are inherent to the hardware used.
+Besides the hardware requirements, there are also driver requirements that are inherent to the hardware being used.
 
 ## Driver requirements
 
