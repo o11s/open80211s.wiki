@@ -31,7 +31,7 @@ This is the simplest approach, it doesn't provide authentication or frame encryp
 
 open80211s is part of the Linux kernel, any kernel published after September 2011 contains the open  implementation of IEEE 802.11s standard.
 
-Wireless-testing is the development repository for all Wireless communications on the Linux kernel, this repository contains the latest upstream changes for wireless subsystem, thereof including the latest upstream patches on open80211s.
+Wireless-testing is the development repository that contains the latest Wireless communications source code of Linux kernel. This repository usually contains the latest accepted upstream patches for wireless, thereof it also includes the latest open80211s accepted patches.
 
 To get the wireless-testing kernel:
 <pre><code>
@@ -44,9 +44,11 @@ If you are trying this release within a few days of release date all our patches
 https://github.com/cozybit/open80211s
 </code></pre>
 
+**Build open80211s**
+
 Configure the kernel including the <code>mac80211</code> stack with mesh capabilities (<code>CONFIG_MAC80211</code>, <code>CONFIG_MAC80211_MESH</code>) and enable the driver(s) that you need, for example the <code>zd1211-rw</code> driver (<code>CONFIG_ZD1211RW</code>). Compile and install on your target.   
 
-You also have the option of using "compat-wireless":http://linuxwireless.org/en/users/Download instead of building the kernel or you may also use any kernel after 2.6.26.  Using wireless-testing is strongly recommended as it represents the latest development and driver support.
+You also have the option of using "backports":https://backports.wiki.kernel.org/index.php/Main_Page instead of building the kernel or you may also use any kernel after 2.6.26.  Using wireless-testing is strongly recommended as it represents the latest development and driver support.
 
 #### iw
 
