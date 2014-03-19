@@ -4,7 +4,7 @@ This page explains how to set up a mesh network using open80211s on a supported 
 
 ## Hardware requirements
 
-open80211s relies on Linux [mac80211] (http://wireless.kernel.org/en/developers/Documentation/Glossary#mac80211) module, this module allows kernel to perform all necessary 802.11 frame management by software instead of doing on hardware, [SoftMAC](http://wireless.kernel.org/en/developers/Documentation/Glossary#SoftMAC) devices allow for a finer control of the hardware allowing developers to upgrade the wireless stack without modifying the wireless card firmware. Most 802.11 devices today tend to be of this type, [FullMAC](http://wireless.kernel.org/en/developers/Documentation/Glossary#FullMAC)  devices have become scarce.
+open80211s relies on Linux [mac80211] (http://wireless.kernel.org/en/developers/Documentation/Glossary#mac80211) module support, this module allows kernel to perform all necessary 802.11 frame management by software instead of doing on hardware, [SoftMAC](http://wireless.kernel.org/en/developers/Documentation/Glossary#SoftMAC) devices allow for a finer control of the hardware allowing developers to upgrade the wireless stack without modifying the wireless card firmware. Most 802.11 devices today tend to be of this type, [FullMAC](http://wireless.kernel.org/en/developers/Documentation/Glossary#FullMAC)  devices have become scarce.
 
 We can generalize that a hardware that supports [SoftMAC](http://wireless.kernel.org/en/developers/Documentation/Glossary#SoftMAC) mode may be open80211s capable.
 
