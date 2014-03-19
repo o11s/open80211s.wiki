@@ -44,13 +44,13 @@ If you are trying this release within a few days of release date all our patches
 https://github.com/cozybit/open80211s
 </code></pre>
 
-**Build open80211s**
+#### Build open80211s
 
 Configure the kernel including the <code>mac80211</code> stack with mesh capabilities (<code>CONFIG_MAC80211</code>, <code>CONFIG_MAC80211_MESH</code>) and enable the driver(s) that you need, for example the <code>zd1211-rw</code> driver (<code>CONFIG_ZD1211RW</code>). Compile and install on your target.   
 
 You also have the option of using [backports](https://backports.wiki.kernel.org/index.php/Main_Page), instead of building the kernel or you may also use any kernel after 2.6.26.  Using wireless-testing is strongly recommended as it represents the latest development and driver support.
 
-#### iw
+#### Build iw
 
 iw is a NL80211 command line interface utility to manage and configure wireless devices. It replaces the older iwconfig tools, these tools use a deprecated interface.
 
@@ -64,7 +64,7 @@ In a secured mesh, all peers must share a secret password.  Authentication is es
 
 In addition to the base requirements above you will need the following extra software: 
 
-#### authsae
+#### Build authsae
 
 Get our fork of authsae from here
 
