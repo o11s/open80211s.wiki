@@ -91,7 +91,7 @@ cc -g -DLINUX -Wall -Werror -I..   -c -o mon.o mon.c
 cc mon.o ../service.o ../common.o -o mon
 </code></pre>
 
-## Open Mesh Setup 
+## Setup an Open Mesh network 
 
 In this example we will configure a mesh node to use an OPEN mesh network, this node will automatically peer with any other peer that is using same configuration (mesh ID and channel).
 
