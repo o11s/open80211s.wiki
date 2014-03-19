@@ -58,7 +58,7 @@ Follow the instructions at "iw documentation page":http://linuxwireless.org/en/u
 
 If security is not required, please skip next section.
 
-### For Secured Mesh 
+### Extra software required for Secured Mesh 
 
 In a secured mesh, all peers must share a secret password.  Authentication is established via the Simultaneous Authentication of Equals protocol.  Key derivation and cipher suite negotiation is done via the Authenticated Mesh Peering Exchange.  Both protocols are specified in the 802.11s amendment.  
 
