@@ -8,7 +8,7 @@ open80211s relies on Linux mac80211 module, this module allows kernel to perform
 
 We can generalize that any SoftMAC based hardware could be open80211s capable.
 
-Besides the hardware requirements, there are also driver that are inherent to the hardware being used.
+Besides the hardware requirements, there are also driver requirements that are inherent to the hardware used.
 
 ## Driver requirements
 
