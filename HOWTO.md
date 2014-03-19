@@ -46,7 +46,7 @@ https://github.com/cozybit/open80211s
 
 #### Build open80211s
 
-Configure the kernel including the <code>mac80211</code> stack with mesh capabilities <code>CONFIG_MAC80211</code>, <code>CONFIG_MAC80211_MESH</code> and enable the driver(s) that you need, for example the zd1211-rw driver <code>CONFIG_ZD1211RW</code>. Compile the kernel image and modules and install on your target.   
+Configure the kernel including the <code>mac80211</code> stack with mesh capabilities <code>CONFIG_MAC80211</code>, <code>CONFIG_MAC80211_MESH</code> and enable the driver(s) that you need, for example the atheros-9k driver <code>CONFIG_ATH9K</code>. Compile the kernel image and modules and install on your target.   
 
 You also have the option of using [backports](https://backports.wiki.kernel.org/index.php/Main_Page), instead of building the kernel or you may also use any kernel after 2.6.26.  Using wireless-testing is strongly recommended as it represents the latest development and driver support.
 
@@ -54,7 +54,7 @@ You also have the option of using [backports](https://backports.wiki.kernel.org/
 
 iw is a NL80211 command line interface utility to manage and configure wireless devices. It replaces the older iwconfig tools, these tools use a deprecated interface.
 
-Follow the instructions at "iw documentation page":http://linuxwireless.org/en/users/Documentation/iw/ to build the latest version of <code>iw</code> from source or use a recent released version of <code>iw</code>, for your target device.
+Follow the instructions at [iw](http://linuxwireless.org/en/users/Documentation/iw/) documentation page to build the latest version of <code>iw</code> from source or use a recent released version of <code>iw</code>, for your target device.
 
 If security is not required, please skip next section.
 
