@@ -19,15 +19,21 @@ Linux wireless wiki contains a database that contains information about all 802.
 ## Software Requirements 
 In order to set up a mesh you'll need a kernel and a few packages.  Internally we use a master project ["distro11s"](https://www.github.com/cozybit/distro11s) to test and develop open80211s. distro11s can build a full mesh node using all the different repositories listed below and then runs all open80211s software in virtualized QEMU instance. This is a very handy tool for open80211s/kernel developers. You are welcome to try that.
 
-Or if you need to build open80211s for an specific target you can fetch the different components individually:
+Or if you want to build open80211s for an specific target you can fetch the different components individually and then build them accordingly for each platform:
 
 ### Software required for Open Mesh 
 
 An open mesh is one where all peers with compatible configuration are allowed to join the mesh.  Essentially this means that just the Mesh ID and the channel must match.
 
+This is the simplest approach, it doesn't provide authentication or frame encryption, traffic is visible to any peer, similar to OPEN network for 802.11 AP/STA mode. 
+
 #### The kernel 
 
-Get the wireless-testing kernel:
+open80211s is part of the Linux kernel, any kernel published after September 2011 contains the open  implementation of IEEE 802.11s standard.
+
+Wireless-testing is the development repository for all Wireless communications on the Linux kernel, this repository contains the latest upstream changes for wireless subsystem, thereof including the latest upstream patches on open80211s.
+
+To get the wireless-testing kernel:
 <pre><code>
 git://git.kernel.org/pub/scm/linux/kernel/git/linville/wireless-testing.git
 </code></pre>
