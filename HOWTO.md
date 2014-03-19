@@ -52,6 +52,8 @@ You also have the option of using "backports" [backports-wiki](https://backports
 
 #### iw
 
+iw is CLI configuration utility to manage wireless devices.
+
 Follow the instructions at "iw documentation page":http://linuxwireless.org/en/users/Documentation/iw/ to build the latest version of <code>iw</code> from source or use a recent released version of <code>iw</code>.
 
 ### For Secured Mesh 
