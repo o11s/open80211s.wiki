@@ -46,7 +46,7 @@ https://github.com/cozybit/open80211s
 
 #### Build open80211s
 
-Configure the kernel including the <code>mac80211</code> stack with mesh capabilities <code>CONFIG_MAC80211</code>, <code>CONFIG_MAC80211_MESH</code> and enable the driver(s) that you need, for example the zd1211-rw driver <code>CONFIG_ZD1211RW</code>. Compile and install on your target.   
+Configure the kernel including the <code>mac80211</code> stack with mesh capabilities <code>CONFIG_MAC80211</code>, <code>CONFIG_MAC80211_MESH</code> and enable the driver(s) that you need, for example the zd1211-rw driver <code>CONFIG_ZD1211RW</code>. Compile the kernel image and modules and install on your target.   
 
 You also have the option of using [backports](https://backports.wiki.kernel.org/index.php/Main_Page), instead of building the kernel or you may also use any kernel after 2.6.26.  Using wireless-testing is strongly recommended as it represents the latest development and driver support.
 
