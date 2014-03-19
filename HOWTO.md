@@ -14,14 +14,14 @@ Besides the hardware requirements, there are also driver requirements that are i
 
 Any mac80211 based driver should be open80211s capable, however non mesh-enablad mac80211 drivers may require minimal code changes in order to support open80211s.
 
-Linux wireless wiki contains a database that contains information about all 802.11 Linux drivers and its capabilities (http://wireless.kernel.org/en/users/Drivers).  
+Linux wireless wiki contains a database that contains information about all 802.11 Linux drivers and the capabilities of each driver (http://wireless.kernel.org/en/users/Drivers).  
 
 ## Software Requirements 
-In order to set up a mesh you'll need a kernel and a few packages.  Internally we use a master project ["distro11s"](https://www.github.com/cozybit/distro11s) that can build a full mesh node from the different repositories listed below.  You are welcome to try that.
+In order to set up a mesh you'll need a kernel and a few packages.  Internally we use a master project ["distro11s"](https://www.github.com/cozybit/distro11s) to test and develop open80211s. distro11s can build a full mesh node using all the different repositories listed below and then runs all open80211s software in virtualized QEMU instance. This is a very handy tool for open80211s/kernel developers. You are welcome to try that.
 
-Or you can fetch the different components individually:
+Or if you need to build open80211s for an specific target you can fetch the different components individually:
 
-### For Open Mesh 
+### Software required for Open Mesh 
 
 An open mesh is one where all peers with compatible configuration are allowed to join the mesh.  Essentially this means that just the Mesh ID and the channel must match.
 
