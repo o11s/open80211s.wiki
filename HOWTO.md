@@ -17,7 +17,7 @@ Any mac80211 based driver should be open80211s capable, however non mesh-enabled
 Linux wireless wiki contains a database that contains information about all 802.11 Linux drivers and the advertised capabilities of each driver ([Existing WiFi drivers Linux](http://wireless.kernel.org/en/users/Drivers)).
 
 ## Software Requirements 
-In order to set up a mesh you'll need a kernel and a few packages.  Internally we use a master project ["distro11s"](https://www.github.com/cozybit/distro11s) to test and develop open80211s. distro11s can build a full mesh node using all the different repositories listed below and then runs all open80211s software in virtualized QEMU instance. This is a very handy tool for open80211s/kernel developers. You are welcome to try that.
+In order to set up a mesh you'll need a kernel and a few packages.  Internally we use a master project [distro11s](https://www.github.com/cozybit/distro11s) to test and develop open80211s. distro11s can build a full mesh node using all the different repositories listed below and then runs all open80211s software in virtualized QEMU instance. This is a very handy tool for open80211s/kernel developers. You are welcome to try that.
 
 Or if you want to build open80211s for an specific target you can fetch the different components individually and then build them accordingly for each platform:
 
