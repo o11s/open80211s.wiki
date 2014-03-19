@@ -52,9 +52,11 @@ You also have the option of using "backports" [backports-wiki](https://backports
 
 #### iw
 
-iw is CLI configuration utility to manage wireless devices.
+iw is a NL80211 command line interface utility to manage and configure wireless devices. It replaces the older iwconfig tools, these tools use a deprecated interface.
 
-Follow the instructions at "iw documentation page":http://linuxwireless.org/en/users/Documentation/iw/ to build the latest version of <code>iw</code> from source or use a recent released version of <code>iw</code>.
+Follow the instructions at "iw documentation page":http://linuxwireless.org/en/users/Documentation/iw/ to build the latest version of <code>iw</code> from source or use a recent released version of <code>iw</code>, for your target device.
+
+If security is not required, please skip next section.
 
 ### For Secured Mesh 
 
