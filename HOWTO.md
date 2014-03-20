@@ -143,9 +143,7 @@ Each mesh node needs to be configured as follows:
 mesh      Link encap:Ethernet  HWaddr 00:18:39:14:48:B5  
 </code></pre>
 
-*Note:* depending on your Linux distribution, you may see "a slightly different name":http://linuxwireless.org/en/users/Download#Knownissues for the mesh interface.
-
-All mesh interfaces start by default in channel 1. The channel can be changed with 
+*Note:* All mesh interfaces start by default in channel 1. The channel can be changed with 
 
 <pre><code>
 # iw dev $MESH_IFACE set channel <channel>
@@ -208,9 +206,9 @@ Station 00:15:6d:84:14:09 (on mesh)
 	mesh plink:	ESTAB
 </code></pre>
 
-Each _Station'' stanza in the station dump output represents a mesh node with whom we have a peer link.  The first line shows the MAC address of the mesh node.  The ''mesh plink_ field reports the state of the peer link with this mesh node.  When this value is ESTAB, direct communication with this mesh node is possible.
+Each _Station_ in the station dump output represents a mesh node with whom we have a peer link.  The first line shows the MAC address of the mesh node.  The _mesh plink_ field reports the state of the peer link with this mesh node.  When this value is _ESTAB_, direct communication with this mesh node is possible.
 
-* You should now be able to ping any node in the mesh.  After doing that you can use _arp'' and ''iw_ to inspect the arp table and path table.  This will reveal where the packet was actually sent in order to get to its destination.
+* You should now be able to ping any node in the mesh.  After doing that you can use _arp_ and _iw_ to inspect the arp table and path table.  This will reveal where the packet was actually sent in order to get to its destination.
 
 <pre><code>
 192-168-3-80:~# ping -c 2 192.168.3.83
