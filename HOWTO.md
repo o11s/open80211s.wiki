@@ -54,7 +54,7 @@ You also have the option of using [backports](https://backports.wiki.kernel.org/
 
 [iw](http://linuxwireless.org/en/users/Documentation/iw/) is a [nl80211](http://wireless.kernel.org/en/developers/Documentation/Glossary#nl80211) command line interface utility to manage and configure wireless devices. It replaces the older iwconfig tools, these tools use a deprecated interface.
 
-Follow the instructions at [iw documentation page](http://linuxwireless.org/en/users/Documentation/iw/) to build the latest version of <code>iw</code> from source or use a recent released version of <code>iw</code>, for your target device.
+Follow the instructions at [iw documentation](http://linuxwireless.org/en/users/Documentation/iw/) page to build the latest version of <code>iw</code> from source or use a recent released version of <code>iw</code>, for your target device.
 
 If security is not required, please skip [next](https://github.com/cozybit/open80211s/wiki/HOWTO#setup-an-open-mesh-network) section.
 
