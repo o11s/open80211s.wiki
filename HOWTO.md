@@ -60,7 +60,7 @@ If security is not required, please skip [next](https://github.com/cozybit/open8
 
 ### Extra software required for Secured Mesh 
 
-In a secured mesh, all peers must share a secret password.  Authentication is established via the Simultaneous Authentication of Equals protocol.  Key derivation and cipher suite negotiation is done via the Authenticated Mesh Peering Exchange.  Both protocols are specified in the 802.11s amendment.  
+In a secured mesh, all peers must share a secret password.  Authentication is established via the Simultaneous Authentication of Equals protocol.  Key derivation and cipher suite negotiation is done via the Authenticated Mesh Peering Exchange.  Both protocols are specified in the 802.11s standard.  
 
 In addition to the base requirements above you will need the following extra software: 
 
