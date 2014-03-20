@@ -233,6 +233,13 @@ Et voilà!
 
 ## Open Mesh Setup using wpa_supplicant (experimental)
 
+Similar results can be obtained using the mesh_enabled wpa_supplicant. This guide assumes that wpa_supplicant daemon is not running and a wireless interface is already detected.
+
+Check if wlan interface is detected.
+
+
+ 
+
 ## Secured Mesh Setup using authsae
 
 Everything you need to create an authenticated mesh is listed in the Requirements section above.  <code>authsae</code> will handle all authentication and peering for us. 
