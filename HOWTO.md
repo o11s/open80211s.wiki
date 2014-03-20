@@ -62,7 +62,7 @@ If security is not required, please skip [next](https://github.com/cozybit/open8
 
 In a secured mesh, all peers must share a secret password.  Authentication is established via the Simultaneous Authentication of Equals protocol.  Key derivation and cipher suite negotiation is done via the Authenticated Mesh Peering Exchange.  Both protocols are specified in the 802.11s standard.  
 
-In addition to the base requirements above you will need the following extra software: 
+In addition to the software requirements above you will need the following extra software: 
 
 #### Build authsae
 
@@ -72,7 +72,7 @@ Get our fork of authsae from here
 git://github.com/cozybit/authsae.git
 </code></pre>
 
-<code>authsae</code> depends on openssl.  You'll have to edit <code>linux/Makefile</code> to tell it where to find it.
+<code>authsae</code> depends on [openssl](https://www.openssl.org/).  You'll have to edit <code>linux/Makefile</code> to tell it where to find it.
 
 Then build:
 
