@@ -110,7 +110,7 @@ Each mesh node needs to be configured as follows:
  A new interface will be created:
 
 <pre><code>
-# ifconfig -a | grep mesh
+# ifconfig -a | grep $MESH_IFACE
 mesh      Link encap:Ethernet  HWaddr 00:18:39:14:48:B5  
 </code></pre>
 
