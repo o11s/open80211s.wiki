@@ -4,6 +4,14 @@ This page gives a quick introduction to open80211s and gives step by step guide 
 
 ## IEEE 802.11s std and open80211s
 
+Original 802.11 standard provided WDS frame format to enable multihop wireless networking but it did not the define the procedures necessary for a standarized WDS implementation. Because of this lack, many 802.11 multihop proprietary solutions appeared, segmenting the market and making users captive of the propietary solution they select. 
+
+In order to address this issue, 802.11s standard was created, the amendment solves BSSs interoperability issues and there by fills the WDS gap; and also creates a new type of BSS, the so-called mesh BSS (MBSS). 
+
+The ammendment covers majors sections such as interworking, MAC, security, and path selection to make the MBSS a self-contained network that enables applications beyond what a traditional single-hop WLAN supports.
+
+
+
 ## Hardware requirements
 
 open80211s relies on Linux [mac80211] (http://wireless.kernel.org/en/developers/Documentation/Glossary#mac80211) module support, this module allows kernel to perform all necessary 802.11 frame management by software instead of doing on hardware, [SoftMAC](http://wireless.kernel.org/en/developers/Documentation/Glossary#SoftMAC) devices allow for a finer control of the hardware allowing developers to upgrade the wireless stack without modifying the wireless card firmware. Most 802.11 devices today tend to be of this type, [FullMAC](http://wireless.kernel.org/en/developers/Documentation/Glossary#FullMAC)  devices have become scarce.
