@@ -233,9 +233,9 @@ Et voilà!
 
 ## Open Mesh Setup using wpa_supplicant (experimental)
 
-Similar results can be obtained using the mesh_enabled wpa_supplicant. This guide assumes that wpa_supplicant daemon is not running and a wireless interface ($MESH_IFACE) is already available on the system.
+Similar results can be obtained using the mesh_enabled wpa_supplicant. This guide assumes that wpa_supplicant daemon is not running and a wireless interface <code>$MESH_IFACE</code> is already available on the system.
 
-Check if $MESH_IFACE interface is available.
+Check if <code>$MESH_IFACE</code> interface is available.
 
 <pre><code>
 # ifconfig -a | grep $MESH_IFACE
@@ -267,13 +267,13 @@ network={
 
 </code></pre>
 
-Then we just need to launch wpa_supplicant from the command line
+Then we just need to launch wpa_supplicant on background mode from the command line
 
 <pre><code>
 # wpa_supplicant -d -Dnl80211 -i$MESH_IFACE -c $WPA_S_CONF_FILE -B
 </code></pre>
 
-wpa_supplicant applicant will use the given configuration options to join the mesh network automatically, once joined _peer_links_ will be created with remote peers automatically. You can check the current _peer_links_ from each interface using
+wpa_supplicant applicant will use the given configuration options to join the mesh network automatically, once joined _peer_links_ will be created with remote peers automatically. 
 
 <pre><code>
 # iw dev $MESH_IFACE station dump
@@ -290,6 +290,9 @@ Station 00:15:6d:84:14:10 (on mesh)
 	mesh plink:	ESTAB
 </code></pre>
 
+When _mesh plink_ value is _ESTAB_, direct communication with this mesh node is possible. At this point you should be able to ping any node in the mesh network.
+
+Once _mesh_plink_ is ESTAB
 ## Secured Mesh Setup using authsae
 
 Everything you need to create an authenticated mesh is listed in the Requirements section above.  <code>authsae</code> will handle all authentication and peering for us. 
