@@ -10,7 +10,7 @@ In order to address this issue, 802.11s standard was created, the amendment solv
 
 The ammendment covers majors sections such as interworking, MAC, security, and path selection to make the MBSS a self-contained network that enables applications beyond what a traditional single-hop WLAN supports.
 
-
+In September 2011 IEEE 802.11s standard was ratified and amendment was integrated within the 802.11 standard. If required, IEEE 802.11-2012 copies can be downloaded from [IEEE website](http://standards.ieee.org/getieee802/download/802.11-2012.pdf).
 
 ## Hardware requirements
 
