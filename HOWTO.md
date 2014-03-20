@@ -288,7 +288,7 @@ Station 00:15:6d:84:14:10 (on mesh)
 	mesh llid:	32577
 	mesh plid:	15969
 	mesh plink:	ESTAB
-<pre></code>
+</code></pre>
 
 ## Secured Mesh Setup using authsae
 
