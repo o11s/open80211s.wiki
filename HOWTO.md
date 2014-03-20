@@ -233,7 +233,7 @@ Et voilà!
 
 ## Open Mesh Setup using wpa_supplicant (experimental)
 
-Similar results can be obtained using the mesh_enabled wpa_supplicant. This guide assumes that wpa_supplicant daemon is not running and a wireless interface <code>$MESH_IFACE</code> is already available on the system.
+Similar results can be obtained using the mesh enabled wpa_supplicant. This guide assumes that wpa_supplicant daemon is not running on the system and a wireless interface <code>$MESH_IFACE</code> is already available.
 
 Check if <code>$MESH_IFACE</code> interface is available.
 
@@ -248,7 +248,7 @@ Again, let's assume that our mesh nodes are assigned addresses in the <code>192.
 # ifconfig $MESH_IFACE 192.168.3.80
 </code></pre>
 
-Edit wpa_supplicant.conf to enter the mesh configuration information.
+Create a wpa_supplicant.conf file se we can set the mesh configuration information.
 
 <pre><code>
 ctrl_interface=/var/run/wpa_supplicant
@@ -264,7 +264,6 @@ network={
         frequency=2432      /* Use the same frequency for all peers */
         key_mgmt=NONE       /* Open mesh doesn't use key mgmt */
 }
-
 </code></pre>
 
 Then we just need to launch wpa_supplicant on background mode from the command line
@@ -273,7 +272,7 @@ Then we just need to launch wpa_supplicant on background mode from the command l
 # wpa_supplicant -d -Dnl80211 -i$MESH_IFACE -c $WPA_S_CONF_FILE -B
 </code></pre>
 
-wpa_supplicant applicant will use the given configuration options to join the mesh network automatically, once joined to the network _peer_links_ will be created with on-range remote peers. 
+wpa_supplicant applicant will use the given configuration to join the mesh network automatically, once joined to the network _peer_links_ will be created with on-range remote peers. 
 
 <pre><code>
 # iw dev $MESH_IFACE station dump
@@ -357,6 +356,25 @@ Station 00:02:03:04:00:00 (on mesh0)
 </code></pre>
 
 ## Secured Mesh Setup using wpa_supplicant (experimental)
+
+The steps to configure a secure mesh network with wpa_supplicant are exactly the same as for an [open network](https://github.com/cozybit/open80211s/wiki/_preview#open-mesh-setup-using-wpa_supplicant-experimental), the only difference is found on  wpa_supplicant configuration file.
+
+<pre><code>
+ctrl_interface=/var/run/wpa_supplicant
+ctrl_interface_group=adm
+
+# mpm on userspace
+user_mpm=1
+
+# open mesh network
+network={
+        ssid="$MESH_ID"          /* Replace $MESH_ID for your mesh ID, use same for all peers */
+        mode=5                   /* Mode 5, is MESH (open80211s) for wpa_supplicant */
+        frequency=2432           /* Use the same frequency for all peers */
+        key_mgmt=SAE             /* Secure mesh use SAE as key mgmt */
+        psk="thisisreallysecret" /* ASCII based pass phrase */
+}
+</code></pre>
 
 ## High Throughput 
 
