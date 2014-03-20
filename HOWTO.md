@@ -366,7 +366,7 @@ ctrl_interface_group=adm
 # mpm on userspace
 user_mpm=1
 
-# open mesh network
+# secure mesh network
 network={
         ssid="$MESH_ID"          /* Replace $MESH_ID for your mesh ID, use same for all peers */
         mode=5                   /* Mode 5, is MESH (open80211s) for wpa_supplicant */
