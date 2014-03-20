@@ -233,12 +233,62 @@ Et voilà!
 
 ## Open Mesh Setup using wpa_supplicant (experimental)
 
-Similar results can be obtained using the mesh_enabled wpa_supplicant. This guide assumes that wpa_supplicant daemon is not running and a wireless interface is already detected.
+Similar results can be obtained using the mesh_enabled wpa_supplicant. This guide assumes that wpa_supplicant daemon is not running and a wireless interface ($MESH_IFACE) is already available on the system.
 
-Check if wlan interface is detected.
+Check if $MESH_IFACE interface is available.
 
+<pre><code>
+# ifconfig -a | grep $MESH_IFACE
+$MESH_IFACE      Link encap:Ethernet  HWaddr 00:18:39:14:48:B5  
+</code></pre>
 
- 
+Again, let's assume that our mesh nodes are assigned addresses in the <code>192.168.3.80/28</code> subnet.
+
+<pre><code>
+# ifconfig $MESH_IFACE 192.168.3.80
+</code></pre>
+
+Edit wpa_supplicant.conf to enter the mesh configuration information.
+
+<pre><code>
+ctrl_interface=/var/run/wpa_supplicant
+ctrl_interface_group=adm
+
+# mpm on userspace
+user_mpm=1
+
+# open mesh network
+network={
+        ssid="$MESH_ID"     /* Replace $MESH_ID for your mesh ID, use same for all peers */
+        mode=5              /* Mode 5, is MESH (open80211s) for wpa_supplicant */
+        frequency=2432      /* Use the same frequency for all peers */
+        key_mgmt=NONE       /* Open mesh doesn't use key mgmt */
+}
+
+</code></pre>
+
+Then we just need to launch wpa_supplicant from the command line
+
+<pre><code>
+# wpa_supplicant -d -Dnl80211 -i$MESH_IFACE -c $WPA_S_CONF_FILE -B
+</code></pre>
+
+wpa_supplicant applicant will use the given configuration options to join the mesh network automatically, once joined _peer_links_ will be created with remote peers automatically. You can check the current _peer_links_ from each interface using
+
+<pre><code>
+# iw dev $MESH_IFACE station dump
+Station 00:15:6d:84:14:10 (on mesh)
+	inactive time:	1320 ms
+	rx bytes:	352
+	rx packets:	4
+	tx bytes:	174
+	tx packets:	2
+	signal:  	-61 dBm
+	tx bitrate:	1.0 MBit/s
+	mesh llid:	32577
+	mesh plid:	15969
+	mesh plink:	ESTAB
+<pre></code>
 
 ## Secured Mesh Setup using authsae
 
