@@ -225,13 +225,15 @@ PING 192.168.3.83 (192.168.3.83) 56(84) bytes of data.
 00:15:6d:84:14:09 00:15:6d:84:14:09 mesh	1	8193	0	2196731904	0	0	0x10
 </code></pre>
 
-The arp table shows the hardware address of the destination node.  This is useful for interpreting the output of the _mpath dump'' command.  The ''mpath dump_ shows the table that the mesh stack uses to route packets.  This table is constructed as the mesh stack successfully establishes paths to destinations in the mesh.  Each output line shows the destination address in the first column and the next hop address in the second column.  Look up the destination address of our ping packet (00:15:6d:84:14:0e) in this table.  You can see that the next hop is 00:15:6d:84:14:10, revealing that the packet will not be sent directly to the destination.  Instead, it will be sent to 00:15:6d:84:14:10 who will presumably forward it on appropriately.  In contrast, if the destination of the packet were 00:15:6d:84:14:09, the packet would be sent directly to that node.  This is because the path table reports the same address for the destination and next hop.
+The arp table shows the hardware address of the destination node.  This is useful for interpreting the output of the _mpath dump_ command.  The _mpath dump_ shows the table that the mesh stack uses to route packets.  This table is constructed as the mesh stack successfully establishes paths to destinations in the mesh.  Each output line shows the destination address in the first column and the next hop address in the second column.  Look up the destination address of our ping packet (00:15:6d:84:14:0e) in this table.  You can see that the next hop is 00:15:6d:84:14:10, revealing that the packet will not be sent directly to the destination.  Instead, it will be sent to 00:15:6d:84:14:10 who will presumably forward it on appropriately.  In contrast, if the destination of the packet were 00:15:6d:84:14:09, the packet would be sent directly to that node.  This is because the path table reports the same address for the destination and next hop.
 
 Each entry in the _mpath dump_ has several trailing fields after the destination and next hop addresses.  For more information on the meaning of these fields, see the [mpath](mpath) page.
 
 Et voilà!
 
-## Secured Mesh Setup 
+## Open Mesh Setup using wpa_supplicant (experimental)
+
+## Secured Mesh Setup using authsae
 
 Everything you need to create an authenticated mesh is listed in the Requirements section above.  <code>authsae</code> will handle all authentication and peering for us. 
 
@@ -295,6 +297,8 @@ Station 00:02:03:04:00:00 (on mesh0)
 	mesh plink:	ESTAB
 </code></pre>
 
+## Secured Mesh Setup using wpa_supplicant (experimental)
+
 ## High Throughput 
 
 If you have an 11n capable card, simply set the channel type to HT20 or HT40+/HT40-, as allowed by ```/sys/kernel/debug/ieee80211/phy0/ht40allow_map```, to enable high throughput:
@@ -302,6 +306,9 @@ If you have an 11n capable card, simply set the channel type to HT20 or HT40+/HT
 <pre><code>
 iw mesh0 set channel 149 HT40+
 </code></pre>
+
+
+
 
 ## Advanced Tinkering 
 
