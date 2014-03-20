@@ -14,7 +14,7 @@ In September 2011 IEEE 802.11s standard was ratified and amendment was integrate
 
 open80211s is an open-source implementation of the ratified IEEE 802.11s wireless mesh standard. The goal is that the software runs any commodity hardware supported by the Linux kernel.
 
-open80211s goals
+###  open80211s goals
 
 * To create the first open implementation of 802.11s.
 * To let the world use it, understand it and contribute to it.
