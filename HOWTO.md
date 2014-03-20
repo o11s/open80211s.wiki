@@ -66,7 +66,9 @@ In addition to the software requirements above you will need the following extra
 
 #### Build authsae
 
-Get our fork of authsae from here
+Key derivation and cipher negotation is handle by userspace authsae application.   
+
+You can get our fork of authsae from here:
 
 <pre><code>
 git://github.com/cozybit/authsae.git
@@ -90,6 +92,18 @@ cc -o meshd-nl80211 meshd-nl80211.o nlutils.o libsae.a -L. -lsae -lnl -lnl-genl 
 cc -g -DLINUX -Wall -Werror -I..   -c -o mon.o mon.c
 cc mon.o ../service.o ../common.o -o mon
 </code></pre>
+
+#### Build wpa_supplicant (Under development)
+
+Currently we are working on adding mesh support (including open, authenticated and encrypted mesh networks) within the widely adopted wireless controller wpa_supplicant tool. 
+
+We are currently preparing patches for open-source submission, until the patches are accepted and integrated you can fork the latest development code from our repository.
+
+<pre><code>
+git://github.com/cozybit/wpa_s_mesh_android.git
+</code></pre>
+
+Once forked be sure to checkout the <code>latest_mesh_enabled</code> development branch.
 
 ## Setup an Open Mesh network 
 
