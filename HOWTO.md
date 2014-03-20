@@ -105,6 +105,21 @@ git://github.com/cozybit/wpa_s_mesh_android.git
 
 Once forked be sure to checkout the <code>latest_mesh_enabled</code> development branch.
 
+wpa_supplicant requires a valid build configuration file <code>.config</code> on your wpa_supplicant directory. You can write your own or reuse the sample one, to enable mesh support on compilation, double check that your config has <code>CONFIG_MESH=y</code> option set.
+
+To copy the sample build configuration file, just:
+
+<pre><code>
+$cp /tests/hwsim/example-wpa_supplicant.config /wpa_supplicant/.config
+</code></pre>
+
+To build wpa_supplicant
+
+<pre><code>
+$cd /wpa_supplicant
+$make
+</code></pre>
+
 ## Setup an Open Mesh network 
 
 In this example we will configure a mesh node to use an OPEN mesh network, this node will automatically peer with any other peer that is using same configuration (mesh ID and channel).
