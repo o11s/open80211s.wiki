@@ -1,7 +1,5 @@
 This page gives a quick introduction to open80211s and gives step by step guide to set up a mesh network using open80211s on a supported driver.
 
-*Note:* at this time, this HOWTO assumes that your target device is not running any <code>WiFi</code> manager such as <code>NetworkManager</code> for debian based Linux distributions. Please kill or otherwise stop <code>NetworkManager</code> or similar software before setting up your mesh interfaces, or prevent network-manager to do not use the device that you plan to use for mesh.
-
 ## IEEE 802.11s std and open80211s
 
 802.11 standard provided WDS frame format to enable multihop wireless networking but it did not the define the procedures necessary for a standarized WDS implementation. Because of this lack, many 802.11 multi-hop proprietary solutions appeared, segmenting the market and making users captive of the proprietary solution they've selected. 
@@ -17,6 +15,10 @@ open80211s is an open-source implementation of the ratified IEEE 802.11s wireles
 * To create the first open implementation of 802.11s.
 * To let the world use it, understand it and contribute to it.
 * To consolidate the numerous non-interoperable mesh protocols into one that is based on a standard specification.
+
+## Pre-requisites
+
+This HOWTO assumes that your target device is not running any <code>WiFi</code> manager such as <code>NetworkManager</code> for debian based Linux distributions. Please kill or otherwise stop <code>NetworkManager</code> or similar software before setting up your mesh interfaces, or prevent network-manager to do not use the device that you plan to use for mesh.
 
 ## Hardware requirements
 
