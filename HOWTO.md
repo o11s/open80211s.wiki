@@ -1,6 +1,8 @@
-This page explains how to set up a mesh network using open80211s on a supported driver.
+This page gives a little introduction to open80211s and explains how to set up a mesh network using open80211s on a supported driver.
 
-*Note:* at this time, this HOWTO assumes that you are not running a <code>WiFi</code> manager such as <code>NetworkManager</code>.  Please kill or otherwise stop <code>NetworkManager</code> or similar software before setting up your mesh interfaces or tell it to ignore the device that you plan to use for mesh.
+*Note:* at this time, this HOWTO assumes that your target device is not running any <code>WiFi</code> manager such as <code>NetworkManager</code> for debian based Linux distributions. Please kill or otherwise stop <code>NetworkManager</code> or similar software before setting up your mesh interfaces, or prevent network-manager to do not use the device that you plan to use for mesh.
+
+## open80211s and IEEE80211s
 
 ## Hardware requirements
 
