@@ -10,7 +10,7 @@ The ammendment covers majors sections such as interworking, MAC, security, and p
 
 In September 2011 IEEE 802.11s standard was ratified and amendment was integrated within the 802.11 standard. If required, IEEE 802.11-2012 copies can be downloaded from [IEEE website](http://standards.ieee.org/getieee802/download/802.11-2012.pdf).
 
-open80211s is an open-source implementation of the ratified IEEE 802.11s wireless mesh standard. The goal is that the software runs any commodity hardware supported by the Linux kernel. opem80211s was born to fulfill next goals:
+[open80211s](http://open80211s.org/) is an open-source implementation of the ratified IEEE 802.11s wireless mesh standard. The goal is that the software runs any commodity hardware supported by the Linux kernel. opem80211s was born to fulfill next goals:
 
 * To create the first open implementation of 802.11s.
 * To let the world use it, understand it and contribute to it.
