@@ -1,3 +1,3 @@
 - [Home](wiki/Home)
   - [HOWTO](wiki/HOWTO)
-  - [ISSUES](issues)
+  - [ISSUES](https://github.com/cozybit/open80211s/issues)
