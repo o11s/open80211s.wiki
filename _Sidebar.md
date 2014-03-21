@@ -1,3 +1,3 @@
 - [Home](//github.com/cozybit/open80211s/wiki/Home)
   - [HOWTO](//github.com/cozybit/open80211s/wiki/HOWTO)
-  - [ISSUES]//github.com/cozybit/open80211s/issues)
+  - [ISSUES](//github.com/cozybit/open80211s/issues)
