@@ -1,4 +1,4 @@
 Welcome to the open80211s wiki!
 
-- [HOWTO](HOWTO)
+- [HOWTO](wiki/HOWTO)
 - [ISSUES](../issues)
