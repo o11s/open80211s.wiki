@@ -1,3 +1,3 @@
-[Home](/)
-- [HOWTO](HOWTO)
-- [ISSUES](issues)
+- [Home]()
+  - [HOWTO](HOWTO)
+  - [ISSUES](issues)
