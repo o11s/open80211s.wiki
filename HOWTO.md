@@ -400,7 +400,7 @@ network={
 }
 </code></pre>
 
-## High Throughput 
+## High Throughput (802.11n rates)
 
 If you have an 11n capable card, simply set the channel type to HT20 or HT40+/HT40-, as allowed by ```/sys/kernel/debug/ieee80211/phy0/ht40allow_map```, to enable high throughput:
 
