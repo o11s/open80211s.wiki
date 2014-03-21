@@ -1,20 +1,20 @@
-This page gives a quick introduction to open80211s and gives step by step guide to set up a mesh network using open80211s on a supported driver.
+This page provides a quick introduction to open80211s and gives step by step guide on how to set up a mesh network using open80211s and a supported driver.
 
 ## IEEE 802.11s std and open80211s
 
-802.11 standard provided WDS frame format to enable multihop wireless networking but it did not the define the procedures necessary for a standarized WDS implementation. Because of this lack, many 802.11 multi-hop proprietary solutions appeared, segmenting the market and making users captive of the proprietary solution they've selected. 
+802.11 standard provided WDS frame format to enable multihop wireless networking but it did not the define the procedures necessary for a standardized WDS implementation. Because of this, many proprietary 802.11 multi-hop solutions appeared, segmenting the market and making users captive to the proprietary solution they've selected.
 
-In order to address this issue, 802.11s standard was created, the amendment solves BSSs interoperability issues and there by fills the WDS gap; and also creates a new type of BSS, the so-called mesh BSS (MBSS). 
+In order to address this issue, the 802.11s standard was created, which solves BSS interoperability issues and thereby fills the WDS gap; it also creates a new type of BSS, the so-called mesh BSS (MBSS).
 
-The ammendment covers majors sections such as interworking, MAC, security, and path selection to make the MBSS a self-contained network that enables applications beyond what a traditional single-hop WLAN supports.
+The amendment covers majors sections such as interworking, MAC, security, and path selection to make the MBSS a self-contained network that enables applications beyond what a traditional single-hop WLAN supports.
 
-In September 2011 IEEE 802.11s standard was ratified and amendment was integrated within the 802.11 standard. If required, IEEE 802.11-2012 copies can be downloaded from [IEEE website](http://standards.ieee.org/getieee802/download/802.11-2012.pdf).
+In September 2011 IEEE 802.11s standard was ratified and an amendment was integrated within the 802.11 standard. If required, IEEE 802.11-2012 copies can be downloaded from the [IEEE website](http://standards.ieee.org/getieee802/download/802.11-2012.pdf).
 
-[open80211s](http://open80211s.org/) is an open-source implementation of the ratified IEEE 802.11s wireless mesh standard. The goal is that the software runs any commodity hardware supported by the Linux kernel. opem80211s was born to fulfill next goals:
+[open80211s](http://open80211s.org/), is an open-source implementation of the ratified IEEE 802.11s wireless mesh standard. The goal for the open80211s project is to run on any commodity hardware supported by the Linux kernel. More specifically, open80211s was born to fulfill the following goals:
 
-* To create the first open implementation of 802.11s.
-* To let the world use it, understand it and contribute to it.
-* To consolidate the numerous non-interoperable mesh protocols into one that is based on a standard specification.
+* To create the first open implementation of 802.11s
+* To let the world use, understand, and contribute to 802.11s and open80211s
+* To consolidate the numerous non-interoperable mesh protocols into one that is based on a standard specification
 
 Cozybit has used open80211s on multiple devices, ranging from personal laptops, embedded linux hardware to  Android based devices.
 
@@ -24,13 +24,13 @@ This pictures shows open80211s interoperability benefits, the mesh-network is fo
 
 ## Pre-requisites
 
-This HOWTO assumes that your target device is not running any <code>WiFi</code> manager such as <code>NetworkManager</code> for debian based Linux distributions. Please kill or otherwise stop <code>NetworkManager</code> or similar software before setting up your mesh interfaces, or prevent network-manager to do not use the device that you plan to use for mesh.
+This HOWTO assumes that your target device is not running any <code>WiFi</code> manager such as <code>NetworkManager</code> for Debian based Linux distributions. Please kill or otherwise stop <code>NetworkManager</code> or similar software before setting up your mesh interfaces, or prevent network-manager from attempting to configure the device that you plan to use for mesh.
 
 ## Hardware requirements
 
-open80211s relies on Linux [mac80211] (http://wireless.kernel.org/en/developers/Documentation/Glossary#mac80211) module support, this module allows kernel to perform all necessary 802.11 frame management by software instead of doing on hardware, [SoftMAC](http://wireless.kernel.org/en/developers/Documentation/Glossary#SoftMAC) devices allow for a finer control of the hardware allowing developers to upgrade the wireless stack without modifying the wireless card firmware. Most 802.11 devices today tend to be of this type, [FullMAC](http://wireless.kernel.org/en/developers/Documentation/Glossary#FullMAC)  devices have become scarce.
+open80211s relies on Linux's [mac80211] (http://wireless.kernel.org/en/developers/Documentation/Glossary#mac80211) module, this module allows kernel to perform all necessary 802.11 frame management in software instead of in hardware.  This arrangement is typicall called a [SoftMAC](http://wireless.kernel.org/en/developers/Documentation/Glossary#SoftMAC) approach, giving devices finer control of the hardware, allowing developers to upgrade the wireless stack without modifying the wireless card's firmware. Most 802.11 devices today tend to use a [FullMAC](http://wireless.kernel.org/en/developers/Documentation/Glossary#FullMAC) arrangement, where most of the responsibility is relegated to the hardware.
 
-We can generalize that a hardware that supports [SoftMAC](http://wireless.kernel.org/en/developers/Documentation/Glossary#SoftMAC) mode may be open80211s capable.
+We can generalize that hardware that supports [SoftMAC](http://wireless.kernel.org/en/developers/Documentation/Glossary#SoftMAC) mode is usually open80211s capable.
 
 Besides the hardware requirements, there are also driver requirements that are inherent to the hardware being used.
 
@@ -38,16 +38,16 @@ Besides the hardware requirements, there are also driver requirements that are i
 
 Any mac80211 based driver should be open80211s capable, however non mesh-enabled mac80211 drivers may require minimal code changes in order to support open80211s.
 
-Linux wireless wiki contains a database that contains information about all 802.11 Linux drivers and the advertised capabilities of each driver ([Existing WiFi drivers Linux](http://wireless.kernel.org/en/users/Drivers)).
+The Linux wireless wiki contains a database contains information about all 802.11 Linux drivers and the advertised capabilities of each driver ([Existing WiFi drivers Linux](http://wireless.kernel.org/en/users/Drivers)).
 
-## Software Requirements 
-In order to set up a mesh you'll need a kernel and a few packages.  Internally we use a master project [distro11s](https://www.github.com/cozybit/distro11s) to test and develop open80211s. distro11s can build a full mesh node using all the different repositories listed below and then runs all open80211s software in virtualized QEMU instance. This is a very handy tool for open80211s/kernel developers. You are welcome to try it.
+## Software Requirements
+In order to set up a mesh you'll need a kernel and a few packages.  Internally we use a master project [distro11s](https://www.github.com/cozybit/distro11s) to test and develop open80211s.  Using distro11s you can build a full mesh node using all the different repositories listed below and then runs all open80211s software in a virtualized QEMU instance.  This is a very handy tool for open80211s and kernel developers.  We invite you to try it!
 
-Or if you want to build open80211s for an specific target you can fetch the different components individually and then compile each software module for your target platform:
+Alternately, to build open80211s for a specific target you can fetch the different components individually and then compile each software module for your target platform:
 
-### Software required for Open Mesh 
+### Software required for Open Mesh
 
-An open mesh is one where all peers with compatible configuration are allowed to join the mesh.  Essentially this means that just the Mesh ID and the channel must match.
+An open mesh is one where all peers with compatible configuration are allowed to join the mesh.  Essentially, this means that just the Mesh ID and the channel must match.
 
 This is the simplest approach, it doesn't provide authentication or frame encryption, traffic is visible to any peer, similar to OPEN network for 802.11 AP/STA mode. 
 
@@ -55,32 +55,32 @@ This is the simplest approach, it doesn't provide authentication or frame encryp
 
 open80211s is part of the Linux kernel, any kernel published after September 2011 contains the open  implementation of IEEE 802.11s standard.
 
-Wireless-testing is the development repository that contains the latest Wireless communications source code of Linux kernel. This repository usually contains the latest accepted upstream patches for wireless, thereof it also includes the latest open80211s accepted patches.
+Wireless-testing is the development repository that contains the latest Wireless communications source code of the Linux kernel. This repository usually contains the latest accepted upstream patches for wireless, therefore it also includes the latest open80211s patches.
 
 To get the wireless-testing kernel:
-<pre><code>
-git://git.kernel.org/pub/scm/linux/kernel/git/linville/wireless-testing.git
-</code></pre>
+
+    git://git.kernel.org/pub/scm/linux/kernel/git/linville/wireless-testing.git
 
 If you are trying this release within a few days of release date all our patches may not be in wireless-testing yet.  In that case, just clone the kernel from here:
 
-<pre><code>
-git@github.com:cozybit/open80211s.git
-</code></pre>
+    git@github.com:cozybit/open80211s.git
+
 
 #### Build open80211s
 
-Configure the kernel including the <code>mac80211</code> stack with mesh capabilities <code>CONFIG_MAC80211</code>, <code>CONFIG_MAC80211_MESH</code> and enable the driver(s) that you need, for example the atheros-9k driver <code>CONFIG_ATH9K</code>. Compile the kernel image and modules and install on your target.   
+Configure the kernel to include the `mac80211` stack with mesh capabilities using the config options `CONFIG_MAC80211`, `CONFIG_MAC80211_MESH` and enable the driver(s) that you need, for example the Atheros-9k driver `CONFIG_ATH9K`.  Compile the kernel image and modules and install on your target.
 
 You also have the option of using [backports](https://backports.wiki.kernel.org/index.php/Main_Page), instead of building the kernel or you may also use any kernel after 2.6.26.  Using wireless-testing is strongly recommended as it represents the latest development and driver support.
 
+
 #### Build iw
 
-[iw](http://linuxwireless.org/en/users/Documentation/iw/) is a [nl80211](http://wireless.kernel.org/en/developers/Documentation/Glossary#nl80211) command line interface utility to manage and configure wireless devices. It replaces the older iwconfig tools, these tools use a deprecated interface.
+[iw](http://linuxwireless.org/en/users/Documentation/iw/) is a [nl80211](http://wireless.kernel.org/en/developers/Documentation/Glossary#nl80211) command line interface utility to manage and configure wireless devices. It replaces the older `iwconfig` tools as these tools use a deprecated interface.
 
-Follow the instructions at [iw documentation](http://linuxwireless.org/en/users/Documentation/iw/) page to build the latest version of <code>iw</code> from source or use a recent released version of <code>iw</code>, for your target device.
+Follow the instructions at [iw's documentation](http://linuxwireless.org/en/users/Documentation/iw/) page to build the latest version of `iw` from source or use a recently released version of `iw`, for your target device.
 
-If security is not required, please skip [next](https://github.com/cozybit/open80211s/wiki/HOWTO#setup-an-open-mesh-network) section.
+If security is not required, please skip the [next](https://github.com/cozybit/open80211s/wiki/HOWTO#setup-an-open-mesh-network) section.
+
 
 ### Extra software required for Secured Mesh 
 
