@@ -483,5 +483,4 @@ Once you do this, all the nodes in your mesh will proactively create paths to yo
 
 Gates introduce some management and data traffic overhead.  You should keep the number of gates down on your network.
 
-
 [Comments?  Questions?  Praise?  Flames?](http://lists.open80211s.org/cgi-bin/mailman/listinfo/devel)
