@@ -16,7 +16,7 @@ In September 2011 IEEE 802.11s standard was ratified and amendment was integrate
 * To let the world use it, understand it and contribute to it.
 * To consolidate the numerous non-interoperable mesh protocols into one that is based on a standard specification.
 
-Cozybit has test open80211s on multiple devices, ranging from personal laptops, embedded linux hardware or  Android based devices.
+Cozybit has used open80211s on multiple devices, ranging from personal laptops, embedded linux hardware or  Android based devices.
 
 ![Mesh Network using different hardware vendors](https://raw.githubusercontent.com/wiki/cozybit/open80211s/mesh_example.png)
 
