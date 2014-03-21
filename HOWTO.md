@@ -429,9 +429,9 @@ iw mesh0 set channel 149 HT40+
 </code></pre>
 
 See [this page](MeshParameters) for the full list of implemented mesh configuration parameters.
-## Wireshark
+## Wireshark (Traffic sniffer/capture)
 
-Our wireshark mesh patches have been accepted upstream (since r38281), so you just need to get a recent wireshark version to dissect mesh (see here how to get it http://www.wireshark.org/develop.html).  
+Our wireshark mesh patches have been accepted upstream (since r38281), so you just need to get a recent wireshark version to dissect mesh, here you can download the Wireshark binaries or [here](http://www.wireshark.org/develop.html) if you prefer building your own binaries.  
 
 Wireshark can parse all mesh frames in an open mesh and the unencrypted management frames in a secured mesh.
 
