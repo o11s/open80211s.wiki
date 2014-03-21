@@ -423,8 +423,7 @@ iw mesh0 set channel 149 HT40+
 
 * You can get and set mesh parameters using the "mesh_param" command in _iw_.  For example, to change the mesh TTL value (which defaults to 5), one would:
 <pre><code>
-# iw dev $MESH_IFACE get mesh_param mesh_ttl
-5
+# iw dev $MESH_IFACE get mesh_param mesh_ttl 5
 # iw dev $MESH_IFACE set mesh_param mesh_ttl 3
 </code></pre>
 
