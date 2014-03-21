@@ -1,2 +1,2 @@
-- [HOWTO](wiki/HOWTO)
-- [ISSUES](issues)
+[HOWTO](wiki/HOWTO)
+[ISSUES](issues)
