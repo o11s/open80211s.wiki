@@ -456,7 +456,7 @@ mpp$ ifconfig $MESH_IFACE 0.0.0.0 up
 mpp$ ifconfig eth1 0.0.0.0 up
 mpp$ ifconfig br0 ${MESH_IP}
 </code></pre>
-If you are having problem setting up the bridge, here is a great howto: "Ethernet Bridge + netfilter HOWTO":http://www.faqs.org/docs/Linux-HOWTO/Ethernet-Bridge-netfilter-HOWTO.html
+If you are having problem setting up the bridge, [here](http://www.faqs.org/docs/Linux-HOWTO/Ethernet-Bridge-netfilter-HOWTO.html) is a great howto.
 
 3. Enable gate announcements
 
