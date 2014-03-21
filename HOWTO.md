@@ -65,7 +65,7 @@ git://git.kernel.org/pub/scm/linux/kernel/git/linville/wireless-testing.git
 If you are trying this release within a few days of release date all our patches may not be in wireless-testing yet.  In that case, just clone the kernel from here:
 
 <pre><code>
-https://github.com/cozybit/open80211s
+git@github.com:cozybit/open80211s.git
 </code></pre>
 
 #### Build open80211s
