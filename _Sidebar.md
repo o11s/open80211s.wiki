@@ -1,1 +1,2 @@
-[[All pages|_pages]]
+- [HOWTO](wiki/HOWTO)
+- [ISSUES](issues)
