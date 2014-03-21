@@ -20,7 +20,7 @@ Cozybit has test open80211s on multiple devices, ranging from personal laptops, 
 
 ![Mesh Network using different hardware vendors](https://raw.githubusercontent.com/wiki/cozybit/open80211s/mesh_example.png)
 
-This pictures shows the interoperability benefits that open80211s offers, this mesh-network is formed by multiple non-homogeneous nodes. Each node is build by a different manufacturer, including a Lenovo Thinkpad T420 (rtl8192ce), a Samsung Galaxy Tab 3 7 (mvl8787), a Sony Xperia Z (wcn36xx), a LG Nexus 4 (wcn36xx) and Carambola-2 dev board (ath9k).
+This pictures shows open80211s interoperability benefits, the mesh-network is formed by multiple non-homogeneous nodes, where each node is build by a different manufacturer, but both of them have access to the same network. The tested hardware includes, a Lenovo Thinkpad T420 (rtl8192ce), a Samsung Galaxy Tab 3 7 (mvl8787), a Sony Xperia Z (wcn36xx), a LG Nexus 4 (wcn36xx) and Carambola-2 dev board (ath9k).
 
 ## Pre-requisites
 
