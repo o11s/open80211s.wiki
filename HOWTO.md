@@ -16,7 +16,7 @@ open80211s is an open-source implementation of the ratified IEEE 802.11s wireles
 * To let the world use it, understand it and contribute to it.
 * To consolidate the numerous non-interoperable mesh protocols into one that is based on a standard specification.
 
-Cozybit has test open80211s on multiple devices, ranging from personal laptops, embedded linux hardware or multiple Android based devices.
+Cozybit has test open80211s on multiple devices, ranging from personal laptops, embedded linux hardware or  Android based devices.
 
 This pictures shows the interoperability benefits that open80211s offers, this mesh-network is formed by multiple non-homogeneous nodes. Each node is build by a different manufacturer, including a Lenovo Thinkpad T420 (rtl8192ce), a Samsung Galaxy Tab 3 7 (mvl8787), a Sony Xperia Z (wcn36xx), a LG Nexus 4 (wcn36xx) and Carambola-2 dev board (ath9k).
 
