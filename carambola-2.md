@@ -138,7 +138,7 @@ switching to jffs2
 
 Please press Enter to activate this console.
 ```
-### Get access to the console
+### Get access to the serial console
 * Press Enter to activate the console.
 * Change the default password
 
@@ -166,9 +166,11 @@ Retype password:
 Password for root changed by root
 ```
 
-### Enable wlan0 radio, by default it will launch an AP with SSID "Carambola 2" bridged with LAN interface.
+### Enable radio
 
-Using UCI cli tool
+By default Carambola 2 firmware image creates an wireless interface on Access point mode, using "Carambola 2" as SSID without security enabled, this new interface is bridged with LAN network.
+
+Enable radio using UCI cli tool
 ```
 root@OpenWrt:/# uci set wireless.@wifi-device[0].disabled=0; uci commit wireless; wifi
 ```
@@ -179,13 +181,17 @@ or alternatively you can modify /etc/config/wireless, replacing
 option disabled '1' >> option disabled '0'
 ```
 
-and then restarting the network daemon
+and in order to apply the changes it's necessary to restart the network daemon
 
 ```
 root@OpenWrt:/# /etc/init.d/network restart
 ```
 
-### Add Mesh network on OpenWrt, creates a virtual network and sets the IPv4 address.
+### Add Mesh network
+
+OpenWrt can create multiple virtual 'network interfaces', these interface structures contain the information about the layer-3 protocol being used and the addressing mechanism. Physical interfaces needs to be bound to these 'network interfaces' for instance, by default network interface 'lan' is bound to eth0 and wlan0 physical interfaces. 
+
+For our case we will create a new 'network interface', this will only contain information about the ip protocol being used and a static address, later the physical interface will be bound to this network.
 
 ```
 root@OpenWrt:/# uci set network.mesh=interface
@@ -205,7 +211,9 @@ config interface 'mesh'
         option netmask '255.0.0.0'
 ```
 
-### Create a secondary wireless interface 
+### Create a second wireless interface on radio0
+
+Now we need to create a secondary wireless interface and then bound this new physical interface to the previously created 'mesh' network interface.
 
 ```
 root@OpenWrt:/# uci add wireless wifi-iface
