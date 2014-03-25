@@ -1,15 +1,15 @@
 Carambola 2 development board is a comes with all necessary software in order to create an open mesh network.
 
-Hardware description
+# Hardware description
 
 * USB ports
 
 * Ethernet
 
-- Left Ethernet port is identified as eth0 and bridged to lan network.
-- Right Ethernet port is identified as eth1 and bridged to wan network.
+Left Ethernet port is identified as eth0 and bridged to lan network.
+Right Ethernet port is identified as eth1 and bridged to wan network.
 
-Prerequisites 
+# Prerequisites 
 
 This guide assumes that a serial console application is already installed on the host system. Serial console is used to gain access to the 'Carambola 2' development board. Other available methods such as HTTP or SSH connection through Ethernet are also possible, but in order to create a simply and straight-forward guide we decided to use serial console access.
 
