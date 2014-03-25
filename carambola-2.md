@@ -161,3 +161,51 @@ and then restarting the network daemon
 ```
 /etc/init.d/network restart
 ```
+
+7. Add Mesh network on OpenWrt, creates a virtual network and sets the IPv4 address.
+
+```
+uci set network.mesh=interface
+uci set network.mesh.ifname=wlan0-1
+uci set network.mesh.proto=static
+uci set network.mesh.ipaddr=10.10.10.X              #Change this accordingly for each node
+uci set network.mesh.netmask=255.255.255.0
+uci commit
+```
+
+or edit /etc/config/network and add
+
+```
+config interface 'mesh'     
+        option proto 'static'
+        option ipaddr '10.10.10.X'                  #Change this accordingly for each node
+        option netmask '255.255.255.0'
+```
+
+8. Create a secondary wireless interface 
+
+```
+uci add wireless wifi-iface
+uci set wireless.@wifi-iface[-1].device=radio0 
+uci set wireless.@wifi-iface[-1].encryption=none
+uci set wireless.@wifi-iface[-1].network=mesh        
+uci set wireless.@wifi-iface[-1].mode=mesh
+uci set wireless.@wifi-iface[-1].mesh_id=mesh-test
+uci commit
+```
+
+or edit /etc/config/wireless and add
+
+```
+config wifi-iface               
+        option device 'radio0'  
+        option encryption 'none'
+        option mode 'mesh'      
+        option mesh_id 'mesh-test'
+        option network 'mesh'   
+```
+9. Reboot networking and mesh interface will be brought up automatically
+
+```
+/etc/init.d/network restart
+```
