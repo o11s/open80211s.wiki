@@ -153,5 +153,10 @@ or alternatively you can modify /etc/config/wireless, replacing
 
 ```
 option disabled '1' >> option disabled '0'
+```
 
+and then restarting the network daemon
+
+```
+/etc/init.d/network restart
 ```
