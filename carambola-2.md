@@ -1,10 +1,14 @@
 Carambola 2 development board is a comes with all necessary software in order to create an open mesh network.
 
-# Hardware description
+# Quick hardware description and interface mapping
 
 * USB ports
 
+IMAGE MISSING
+
 * Ethernet
+
+IMAGE MISSING
 
 Left Ethernet port is identified as eth0 and bridged to lan network.
 Right Ethernet port is identified as eth1 and bridged to wan network.
@@ -18,13 +22,21 @@ For Linux systems we use the minicom tool, but depending on the host OS applicat
 ##  HOW-TO guide
 
 ### Launch your selected serial port applicatiom and configure the COM port as follows:
+
 * Speed: 115200 bits
 * Data bits: 8
 * Parity: No
 * stop bits: 1
 
 ###  Plug the USB side of the (USB to mini USB) cable on your computer.
-###  Plug the mini USB side to the carambola. Internal LED will blink once. Ethernet link status LED should flash green even if they don't have any ethernet cable plugged.
+
+IMAGE MISSING
+
+###  Plug the mini USB side to the carambola 2 dev board.
+
+IMAGE MISSING
+
+Internal LED will blink once. Ethernet link status LED should flash green even if they don't have any ethernet cable plugged.
 ###  Check serial console application
 
 Once the board is plugged it should print something similar to this.
