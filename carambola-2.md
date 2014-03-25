@@ -25,7 +25,9 @@ For Linux systems we use the minicom tool, but depending on the host OS applicat
 
 ###  Plug the USB side of the (USB to mini USB) cable on your computer.
 ###  Plug the mini USB side to the carambola. Internal LED will blink once. Ethernet link status LED should flash green even if they don't have any ethernet cable plugged.
-###  Serial console application should print something like this
+###  Check serial console application
+
+Once the board is plugged it should print something similar to this.
 
 ```
 ## Booting image at 9f050000 ...
