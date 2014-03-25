@@ -2,9 +2,9 @@ Carambola 2 development board is a comes with a mesh-enabled pre-loaded firmware
 
 Hardware description
 
-USB ports
+* USB ports
 
-Ethernet
+* Ethernet
 
 Prerequisites 
 
