@@ -1,6 +1,6 @@
 Carambola 2 development board is a comes with all necessary software in order to create an open mesh network.
 
-# Quick hardware description and interface mapping
+# Hardware description and mapping
 
 * USB ports
 
