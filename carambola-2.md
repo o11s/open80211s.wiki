@@ -1,0 +1,117 @@
+Carambola 2 development board is a comes with a mesh-enabled pre-loaded firmware image.
+
+Hardware description
+
+USB ports
+
+Ethernet
+
+Prerequisites 
+
+Install a serial console application, for UNIX systems we recommend minicom.
+
+Setup serial console port (TTYUSB0 / 115200 – 8N1 – NOR)
+
+HOW-TO guide
+
+1)Plug the USB side of the (USB to mini USB) cable on your computer.
+2)Plug the mini USB side to the carambola. Internal LED will blink once. Ethernet link status LED should flash green even if they don't have any ethernet cable plugged.
+3)Serial console should print something similar to this
+
+```
+## Booting image at 9f050000 ...
+   Image Name:   MIPS OpenWrt Linux-3.7.9
+   Created:      2013-08-05  13:02:39 UTC                                                            
+   Image Type:   MIPS Linux Kernel Image (lzma compressed)                                           
+   Data Size:    933272 Bytes = 911.4 kB                                                             
+   Load Address: 80060000                                                                            
+   Entry Point:  80060000                                                                            
+   Verifying Checksum at 0x9f050040 ...OK
+   Uncompressing Kernel Image ... OK
+
+Starting kernel ...
+
+[    0.000000] Linux version 3.7.9 (darius@darius-desktop) (gcc version 4.7.3 20121205 (prerelease) (Linaro GCC 4.7-2012.12) ) #8 Mon Aug 5 16:02:30 EEST 2013
+[    0.000000] bootconsole [early0] enabled
+[    0.000000] CPU revision is: 00019374 (MIPS 24Kc)
+[    0.000000] SoC: Atheros AR9330 rev 1
+[    0.000000] Clocks: CPU:400.000MHz, DDR:400.000MHz, AHB:200.000MHz, Ref:40.000MHz
+[    0.000000] Determined physical RAM map:
+[    0.000000]  memory: 04000000 @ 00000000 (usable)
+[    0.000000] Initrd not found or empty - disabling initrd
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x00000000-0x03ffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x00000000-0x03ffffff]
+[    0.000000] Primary instruction cache 64kB, VIPT, 4-way, linesize 32 bytes.
+[    0.000000] Primary data cache 32kB, 4-way, VIPT, cache aliases, linesize 32 bytes
+[    0.000000] Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 16256
+[    0.000000] Kernel command line:  board=CARAMBOLA2 console=ttyATH0,115200 mtdparts=spi0.0:256k(u-boot)ro,64k(u-boot-env)ro,2048k(kernel),13888k(rootfs),64k(nvram),64kd
+[    0.000000] PID hash table entries: 256 (order: -2, 1024 bytes)
+[    0.000000] Dentry cache hash table entries: 8192 (order: 3, 32768 bytes)
+[    0.000000] Inode-cache hash table entries: 4096 (order: 2, 16384 bytes)
+[    0.000000] __ex_table already sorted, skipping sort
+[    0.000000] Writing ErrCtl register=00000000
+[    0.000000] Readback ErrCtl register=00000000
+[    0.000000] Memory: 61536k/65536k available (2159k kernel code, 4000k reserved, 408k data, 244k init, 0k highmem)
+[    0.000000] SLUB: Genslabs=9, HWalign=32, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] NR_IRQS:51
+[    0.000000] Calibrating delay loop... 265.42 BogoMIPS (lpj=1327104)
+[    0.080000] pid_max: default: 32768 minimum: 301
+[    0.080000] Mount-cache hash table entries: 512
+[    0.090000] NET: Registered protocol family 16
+[    0.090000] MIPS: machine is 8devices Carambola2 board
+[    0.550000] bio: create slab <bio-0> at 0
+[    0.550000] Switching to clocksource MIPS
+[    0.560000] NET: Registered protocol family 2
+[    0.560000] TCP established hash table entries: 2048 (order: 2, 16384 bytes)
+[    0.570000] TCP bind hash table entries: 2048 (order: 1, 8192 bytes)
+[    0.570000] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.580000] TCP: reno registered
+[    0.580000] UDP hash table entries: 256 (order: 0, 4096 bytes)
+[    0.590000] UDP-Lite hash table entries: 256 (order: 0, 4096 bytes)
+[    0.600000] NET: Registered protocol family 1
+[    0.620000] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.620000] jffs2: version 2.2 (NAND) (SUMMARY) (LZMA) (RTIME) (CMODE_PRIORITY) (c) 2001-2006 Red Hat, Inc.
+[    0.630000] msgmni has been set to 120
+[    0.640000] io scheduler noop registered
+[    0.640000] io scheduler deadline registered (default)
+[    0.650000] Serial: 8250/16550 driver, 1 ports, IRQ sharing disabled
+[    0.650000] ar933x-uart: ttyATH0 at MMIO 0x18020000 (irq = 11) is a AR933X UART
+[    0.660000] console [ttyATH0] enabled, bootconsole disabled
+[    0.660000] console [ttyATH0] enabled, bootconsole disabled
+[    0.670000] ath79-spi ath79-spi: master is unqueued, this is deprecated
+[    0.680000] m25p80 spi0.0: found w25q128, expected m25p80
+[    0.680000] m25p80 spi0.0: w25q128 (16384 Kbytes)
+[    0.690000] 7 cmdlinepart partitions found on MTD device spi0.0
+[    0.690000] Creating 7 MTD partitions on "spi0.0":
+[    0.700000] 0x000000000000-0x000000040000 : "u-boot"
+[    0.710000] 0x000000040000-0x000000050000 : "u-boot-env"
+[    0.710000] 0x000000050000-0x000000250000 : "kernel"
+[    0.720000] 0x000000250000-0x000000fe0000 : "rootfs"
+[    0.720000] mtd: partition "rootfs" set to be root filesystem
+[    0.730000] mtd: partition "rootfs_data" created automatically, ofs=480000, len=B60000 
+[    0.740000] 0x000000480000-0x000000fe0000 : "rootfs_data"
+[    0.740000] 0x000000fe0000-0x000000ff0000 : "nvram"
+[    0.750000] 0x000000ff0000-0x000001000000 : "art"
+[    0.750000] 0x000000050000-0x000000fe0000 : "firmware"
+[    0.770000] libphy: ag71xx_mdio: probed
+[    0.780000] eth0: Atheros AG71xx at 0xba000000, irq 5, mode:GMII
+[    1.330000] eth0: Found an AR7240/AR9330 built-in switch
+[    2.370000] eth1: Atheros AG71xx at 0xb9000000, irq 4, mode:MII
+[    2.920000] ag71xx ag71xx.0 eth1: connected to PHY at ag71xx-mdio.1:04 [uid=004dd041, driver=Generic PHY]
+[    2.930000] TCP: cubic registered
+[    2.930000] NET: Registered protocol family 17
+[    2.940000] 8021q: 802.1Q VLAN Support v1.8
+R,W,0;#L,W,3,E,1[    2.950000] VFS: Mounted root (squashfs filesystem) readonly on device 31:3.
+[    2.960000] Freeing unused kernel memory: 244k freed
+- preinit -
+Press the [f] key and hit [enter] to enter failsafe mode
+- regular preinit -
+[    9.760000] jffs2: notice: (426) jffs2_build_xattr_subsystem: complete building xattr subsystem, 1 of xdatum (0 unchecked, 0 orphan) and 13 of xref (0 dead, 2 orphan).
+switching to jffs2
+- init -
+
+Please press Enter to activate this console.
+```
