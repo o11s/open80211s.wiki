@@ -1,4 +1,4 @@
-Carambola 2 development board is a comes with a mesh-enabled pre-loaded firmware image.
+Carambola 2 development board is a comes with all necessary software in order to create an open mesh network.
 
 Hardware description
 
@@ -6,18 +6,26 @@ Hardware description
 
 * Ethernet
 
+- Left Ethernet port is identified as eth0 and bridged to lan network.
+- Right Ethernet port is identified as eth1 and bridged to wan network.
+
 Prerequisites 
 
-Install a serial console application, for UNIX systems we recommend minicom.
+This guide assumes that a serial console application is already installed on the host system. Serial console is used to gain access to the 'Carambola 2' development board. Other available methods such as HTTP or SSH connection through Ethernet are also possible, but in order to create a simply and straight-forward guide we decided to use serial console access.
 
-Setup serial console port (TTYUSB0 / 115200 – 8N1 – NOR)
+For Linux systems we use the minicom tool, but depending on the host OS applications may change. 
 
-HOW-TO guide
+##  HOW-TO guide
 
+### Launch your selected serial port applicatiom and configure the COM port as follows:
+* Speed: 115200 bits
+* Data bits: 8
+* Parity: No
+* stop bits: 1
 
-1. Plug the USB side of the (USB to mini USB) cable on your computer.
-2. Plug the mini USB side to the carambola. Internal LED will blink once. Ethernet link status LED should flash green even if they don't have any ethernet cable plugged.
-3. Serial console application should print something like this
+###  Plug the USB side of the (USB to mini USB) cable on your computer.
+###  Plug the mini USB side to the carambola. Internal LED will blink once. Ethernet link status LED should flash green even if they don't have any ethernet cable plugged.
+###  Serial console application should print something like this
 
 ```
 ## Booting image at 9f050000 ...
@@ -116,8 +124,9 @@ switching to jffs2
 
 Please press Enter to activate this console.
 ```
-4. Press Enter to activate the console.
-5. Change the default password
+### Get access to the console
+* Press Enter to activate the console.
+* Change the default password
 
 ```
 BusyBox v1.19.4 (2013-06-06 15:43:37 EEST) built-in shell (ash)
@@ -143,7 +152,7 @@ Retype password:
 Password for root changed by root
 ```
 
-6. Enable wlan0 radio, by default it will launch an AP with SSID "Carambola 2" bridged with LAN interface.
+### Enable wlan0 radio, by default it will launch an AP with SSID "Carambola 2" bridged with LAN interface.
 
 Using UCI cli tool
 ```
@@ -162,7 +171,7 @@ and then restarting the network daemon
 /etc/init.d/network restart
 ```
 
-7. Add Mesh network on OpenWrt, creates a virtual network and sets the IPv4 address.
+### Add Mesh network on OpenWrt, creates a virtual network and sets the IPv4 address.
 
 ```
 uci set network.mesh=interface
@@ -182,7 +191,7 @@ config interface 'mesh'
         option netmask '255.255.255.0'
 ```
 
-8. Create a secondary wireless interface 
+### Create a secondary wireless interface 
 
 ```
 uci add wireless wifi-iface
@@ -204,7 +213,7 @@ config wifi-iface
         option mesh_id 'mesh-test'
         option network 'mesh'   
 ```
-9. Reboot networking and mesh interface will be brought up automatically
+### Reboot networking and mesh interface will be brought up automatically
 
 ```
 /etc/init.d/network restart
