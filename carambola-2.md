@@ -14,9 +14,10 @@ Setup serial console port (TTYUSB0 / 115200 – 8N1 – NOR)
 
 HOW-TO guide
 
-1) Plug the USB side of the (USB to mini USB) cable on your computer.
-2) Plug the mini USB side to the carambola. Internal LED will blink once. Ethernet link status LED should flash green even if they don't have any ethernet cable plugged.
-3) Serial console application should print something like this
+
+1. Plug the USB side of the (USB to mini USB) cable on your computer.
+2. Plug the mini USB side to the carambola. Internal LED will blink once. Ethernet link status LED should flash green even if they don't have any ethernet cable plugged.
+3. Serial console application should print something like this
 
 ```
 ## Booting image at 9f050000 ...
@@ -115,8 +116,8 @@ switching to jffs2
 
 Please press Enter to activate this console.
 ```
-4) Press Enter to activate the console.
-5) Change the default password
+4. Press Enter to activate the console.
+5. Change the default password
 
 ```
 BusyBox v1.19.4 (2013-06-06 15:43:37 EEST) built-in shell (ash)
@@ -142,7 +143,7 @@ Retype password:
 Password for root changed by root
 ```
 
-6) OPTIONAL Enable Wifi AP mode, SSID "Carambola 2", bridged with LAN 
+6. Enable wlan0 radio, by default it will launch an AP with SSID "Carambola 2" bridged with LAN interface.
 
 Using UCI cli tool
 ```
