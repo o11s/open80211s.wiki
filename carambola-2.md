@@ -170,7 +170,7 @@ Password for root changed by root
 
 Using UCI cli tool
 ```
-uci set wireless.@wifi-device[0].disabled=0; uci commit wireless; wifi
+root@OpenWrt:/# uci set wireless.@wifi-device[0].disabled=0; uci commit wireless; wifi
 ```
 
 or alternatively you can modify /etc/config/wireless, replacing
@@ -182,18 +182,18 @@ option disabled '1' >> option disabled '0'
 and then restarting the network daemon
 
 ```
-/etc/init.d/network restart
+root@OpenWrt:/# /etc/init.d/network restart
 ```
 
 ### Add Mesh network on OpenWrt, creates a virtual network and sets the IPv4 address.
 
 ```
-uci set network.mesh=interface
-uci set network.mesh.ifname=wlan0-1
-uci set network.mesh.proto=static
-uci set network.mesh.ipaddr=10.10.10.X              #Change this accordingly for each node
-uci set network.mesh.netmask=255.255.255.0
-uci commit
+root@OpenWrt:/# uci set network.mesh=interface
+root@OpenWrt:/# uci set network.mesh.ifname=wlan0-1
+root@OpenWrt:/# uci set network.mesh.proto=static
+root@OpenWrt:/# uci set network.mesh.ipaddr=10.X.X.X              #Change this accordingly for each node
+root@OpenWrt:/# uci set network.mesh.netmask=255.0.0.0
+root@OpenWrt:/# uci commit
 ```
 
 or edit /etc/config/network and add
@@ -201,20 +201,20 @@ or edit /etc/config/network and add
 ```
 config interface 'mesh'     
         option proto 'static'
-        option ipaddr '10.10.10.X'                  #Change this accordingly for each node
-        option netmask '255.255.255.0'
+        option ipaddr '10.X.X.X'                  #Change this accordingly for each node
+        option netmask '255.0.0.0'
 ```
 
 ### Create a secondary wireless interface 
 
 ```
-uci add wireless wifi-iface
-uci set wireless.@wifi-iface[-1].device=radio0 
-uci set wireless.@wifi-iface[-1].encryption=none
-uci set wireless.@wifi-iface[-1].network=mesh        
-uci set wireless.@wifi-iface[-1].mode=mesh
-uci set wireless.@wifi-iface[-1].mesh_id=mesh-test
-uci commit
+root@OpenWrt:/# uci add wireless wifi-iface
+root@OpenWrt:/# uci set wireless.@wifi-iface[-1].device=radio0 
+root@OpenWrt:/# uci set wireless.@wifi-iface[-1].encryption=none
+root@OpenWrt:/# uci set wireless.@wifi-iface[-1].network=mesh        
+root@OpenWrt:/# uci set wireless.@wifi-iface[-1].mode=mesh
+root@OpenWrt:/# uci set wireless.@wifi-iface[-1].mesh_id=mesh-test
+root@OpenWrt:/# uci commit
 ```
 
 or edit /etc/config/wireless and add
@@ -230,5 +230,52 @@ config wifi-iface
 ### Reboot networking and mesh interface will be brought up automatically
 
 ```
-/etc/init.d/network restart
+root@OpenWrt:/# /etc/init.d/network restart
+```
+
+### Repeat these instructions for each node
+
+Be sure to assign a different IP address to each node.
+
+### Check established peer-links
+
+```
+root@OpenWrt:/# iw wlan0-1 station dump
+Station 00:11:22:a4:40:00 (on wlan0-1)
+        inactive time:  23040 ms
+        rx bytes:       66123
+        rx packets:     959
+        tx bytes:       176
+        tx packets:     3
+        tx retries:     5
+        tx failed:      1
+        signal:         -72 dBm
+        signal avg:     -73 dBm
+        Toffset:        4153434847 us
+        tx bitrate:     39.0 MBit/s MCS 4
+        rx bitrate:     1.0 MBit/s
+        mesh llid:      31196
+        mesh plid:      19159
+        mesh plink:     ESTAB
+        authorized:     yes
+        authenticated:  yes
+        preamble:       long
+        WMM/WME:        yes
+        MFP:            no
+        TDLS peer:      no
+```
+
+if mesh plink is set to ESTAB, we know that data-link layer link has been established between the nodes. At this point we can use ICMP ping tool to check if Layer 3+ protocols are working properly.
+
+```
+root@OpenWrt:/# ping 10.164.64.0                                            
+PING 10.164.64.0 (10.164.64.0): 56 data bytes                               
+64 bytes from 10.164.64.0: seq=0 ttl=64 time=5.250 ms                       
+64 bytes from 10.164.64.0: seq=1 ttl=64 time=2.471 ms                       
+64 bytes from 10.164.64.0: seq=2 ttl=64 time=1.631 ms                       
+64 bytes from 10.164.64.0: seq=3 ttl=64 time=2.723 ms                       
+64 bytes from 10.164.64.0: seq=4 ttl=64 time=1.896 ms                                                                                        
+--- 10.164.64.0 ping statistics ---                                         
+5 packets transmitted, 5 packets received, 0% packet loss                   
+round-trip min/avg/max = 1.631/2.794/5.250 ms   
 ```
