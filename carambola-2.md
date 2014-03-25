@@ -14,9 +14,9 @@ Setup serial console port (TTYUSB0 / 115200 – 8N1 – NOR)
 
 HOW-TO guide
 
-1)Plug the USB side of the (USB to mini USB) cable on your computer.
-2)Plug the mini USB side to the carambola. Internal LED will blink once. Ethernet link status LED should flash green even if they don't have any ethernet cable plugged.
-3)Serial console should print something similar to this
+1) Plug the USB side of the (USB to mini USB) cable on your computer.
+2) Plug the mini USB side to the carambola. Internal LED will blink once. Ethernet link status LED should flash green even if they don't have any ethernet cable plugged.
+3) Serial console application should print something like this
 
 ```
 ## Booting image at 9f050000 ...
@@ -114,4 +114,44 @@ switching to jffs2
 - init -
 
 Please press Enter to activate this console.
+```
+4) Press Enter to activate the console.
+5) Change the default password
+
+```
+BusyBox v1.19.4 (2013-06-06 15:43:37 EEST) built-in shell (ash)
+Enter 'help' for a list of built-in commands.
+
+  _______                     ________        __
+ |       |.-----.-----.-----.|  |  |  |.----.|  |_
+ |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
+ |_______||   __|_____|__|__||________||__|  |____|
+          |__| W I R E L E S S   F R E E D O M
+ -----------------------------------------------------
+ BARRIER BREAKER (Bleeding Edge, r35770)
+ -----------------------------------------------------
+  * 1/2 oz Galliano         Pour all ingredients into
+  * 4 oz cold Coffee        an irish coffee mug filled
+  * 1 1/2 oz Dark Rum       with crushed ice. Stir.
+  * 2 tsp. Creme de Cacao
+ -----------------------------------------------------
+root@OpenWrt:/# passwd
+Changing password for root
+New password: 
+Retype password: 
+Password for root changed by root
+```
+
+6) OPTIONAL Enable Wifi AP mode, SSID "Carambola 2", bridged with LAN 
+
+Using UCI cli tool
+```
+uci set wireless.@wifi-device[0].disabled=0; uci commit wireless; wifi
+```
+
+or alternatively you can modify /etc/config/wireless, replacing
+
+```
+option disabled '1' >> option disabled '0'
+
 ```
