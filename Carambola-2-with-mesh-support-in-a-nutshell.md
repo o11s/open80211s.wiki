@@ -273,7 +273,7 @@ Station 00:11:22:a4:40:00 (on wlan0-1)
         TDLS peer:      no
 ```
 
-if mesh plink is set to ESTAB, we know that data-link layer link has been established correctly between the nodes. At this point we can use ping tool to check if Layer 3+ protocols are working properly.
+if mesh plink is set to ESTAB, we know that data-link layer link has been established correctly between the nodes. At this point we can use the ping tool to check if Layer 3+ protocols are working properly.
 
 ```
 root@OpenWrt:/# ping 10.164.64.0                                            
