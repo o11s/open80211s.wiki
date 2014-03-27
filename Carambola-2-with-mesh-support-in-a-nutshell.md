@@ -1,4 +1,4 @@
-Carambola 2 development board is a comes with all necessary software in order to create an open mesh network.
+Carambola 2 development board is a comes with all necessary hardware/software pieces to create a 802.11s mesh network.
 
 # Hardware description and mapping
 
