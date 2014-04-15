@@ -124,7 +124,7 @@ Currently we are working on adding mesh support (including open, authenticated a
 We are currently preparing patches for open-source submission, until the patches are accepted and integrated you can fork the latest development code from our repository.
 
 <pre><code>
-git://github.com/cozybit/wpa_s_mesh_android.git
+git://github.com/cozybit/wpa_supplicant.git
 </code></pre>
 
 Once forked be sure to checkout the <code>latest_mesh_enabled</code> development branch.
