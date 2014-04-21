@@ -256,6 +256,15 @@ config system
 ```
 Next time you boot your device, you will see the prompt as `root@Carambola-mesh-1:~#`. This comes in handy if you are dealing with large number of these devices.
 
+### Enabling High Throughput (HT)
+You can use the following command to enabled HT in these devices. Note that you can do these changes only when the mesh interface not in operation.
+
+```
+iw mesh0 mesh leave
+iw mesh0 set channel 1 HT40+
+iw mesh0 mesh join mesh-test
+```
+
 ### Check established peer-links
 
 ```
