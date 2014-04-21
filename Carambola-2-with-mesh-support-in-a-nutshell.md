@@ -306,3 +306,31 @@ PING 10.10.10.21 (10.10.10.21): 56 data bytes
 3 packets transmitted, 3 packets received, 0% packet loss
 round-trip min/avg/max = 1.455/2.786/4.616 ms
 ```
+
+### Throughput
+
+Throughput between these mesh enabled carambola-2 devices is measured using the `iperf` tool. You could build iperf as a package in OpenWRT and install it in these devices. 
+
+##### Setup:
+
+A conducted cable setup is made between these mesh enabled carambola-2 devices to eliminate other 802.11 traffic. Though these devices technically should not see traffic from outside, the pigtail used in the experiment is leaking and so these nodes are able to see some 802.11 traffic. 
+
+#####Iperf server report:
+
+(TODO: image of server-8.png)
+
+#####Iperf client report:
+
+(TODO: image of server-8.png)
+
+##### Bitrate used:
+
+The following image shows the bitrate used by these devices during the iperf experiment. It is to be noted that carambola-2 devices have a 1x1 wireless card. The maximum data rate you could achieve on a 40MHz channel with a Short Gaurd interval is 150 MBit/s (MCS 07)
+
+(TODO: image of signal-bitrate.png)
+
+##### RC stats: 
+
+The following statistics shows the different rates the device was trying to send its data after few iperf experiment.
+
+(TODO: image of rc-stats.png)
