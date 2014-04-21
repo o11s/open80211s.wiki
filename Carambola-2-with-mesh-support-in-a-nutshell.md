@@ -4,11 +4,11 @@ Carambola 2 development board comes with all necessary hardware/software pieces 
 
 * USB ports
 
-IMAGE MISSING
+![carambola usb ports](https://github.com/cozybit/open80211s/wiki/caram_hw_desc_1.JPG)
 
 * Ethernet
 
-IMAGE MISSING
+![carambola ethernet](https://github.com/cozybit/open80211s/wiki/caram_hw_desc_2.JPG)
 
 Left Ethernet port is identified as eth0 and bridged to lan network.
 Right Ethernet port is identified as eth1 and bridged to wan network.
@@ -313,24 +313,26 @@ Throughput between these mesh enabled carambola-2 devices is measured using the 
 
 ##### Setup:
 
-A conducted cable setup is made between these mesh enabled carambola-2 devices to eliminate other 802.11 traffic. Though these devices technically should not see traffic from outside, the pigtail used in the experiment is leaking and so these nodes are able to see some 802.11 traffic. 
+A conducted cable setup is made between these mesh enabled carambola-2 devices to eliminate other 802.11 traffic. Though these devices technically should not see traffic from outside, the pigtail used in the experiment is leaking and so these nodes are able to see some 802.11 traffic. Some attenuators are added to not destroy the wireless card on the device.
+
+![iperf experiment setup](https://github.com/cozybit/open80211s/wiki/iperf_exp_setup.JPG)
 
 #####Iperf server report:
 
-(TODO: image of server-8.png)
+![iperf server report](https://github.com/cozybit/open80211s/wiki/server-8.png)
 
 #####Iperf client report:
 
-(TODO: image of server-8.png)
+![iperf client report](https://github.com/cozybit/open80211s/wiki/client-8.png)
 
 ##### Bitrate used:
 
 The following image shows the bitrate used by these devices during the iperf experiment. It is to be noted that carambola-2 devices have a 1x1 wireless card. The maximum data rate you could achieve on a 40MHz channel with a Short Gaurd interval is 150 MBit/s (MCS 07)
 
-(TODO: image of signal-bitrate.png)
+![signal bitrate](https://github.com/cozybit/open80211s/wiki/signal-bitrate.png)
 
 ##### RC stats: 
 
-The following statistics shows the different rates the device was trying to send its data after few iperf experiment.
+The following statistics shows the different rates the device was trying to send its data after few iperf experiments
 
-(TODO: image of rc-stats.png)
+![rc stats](https://github.com/cozybit/open80211s/wiki/rc-stats.png)
