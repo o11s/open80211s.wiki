@@ -1,4 +1,4 @@
-Carambola 2 development board is a comes with all necessary hardware/software pieces to create a 802.11s mesh network.
+Carambola 2 development board comes with all necessary hardware/software pieces to create a 802.11s mesh network.
 
 # Hardware description and mapping
 
@@ -195,7 +195,6 @@ For our case we will create a new 'network interface', this will only contain in
 
 ```
 root@OpenWrt:/# uci set network.mesh=interface
-root@OpenWrt:/# uci set network.mesh.ifname=wlan0-1
 root@OpenWrt:/# uci set network.mesh.proto=static
 root@OpenWrt:/# uci set network.mesh.ipaddr=10.X.X.X              #Change this accordingly for each node
 root@OpenWrt:/# uci set network.mesh.netmask=255.0.0.0
@@ -222,6 +221,7 @@ root@OpenWrt:/# uci set wireless.@wifi-iface[-1].encryption=none
 root@OpenWrt:/# uci set wireless.@wifi-iface[-1].network=mesh        
 root@OpenWrt:/# uci set wireless.@wifi-iface[-1].mode=mesh
 root@OpenWrt:/# uci set wireless.@wifi-iface[-1].mesh_id=mesh-test
+root@OpenWrt:/# uci set wireless.@wifi-iface[-1].ifname=mesh0
 root@OpenWrt:/# uci commit
 ```
 
@@ -233,7 +233,8 @@ config wifi-iface
         option encryption 'none'
         option mode 'mesh'      
         option mesh_id 'mesh-test'
-        option network 'mesh'   
+        option network 'mesh'
+        option ifname 'mesh0'
 ```
 ### Reboot networking and mesh interface will be brought up automatically
 
@@ -245,45 +246,54 @@ root@OpenWrt:/# /etc/init.d/network restart
 
 Be sure to assign a different IP address to each node.
 
+### Change hostname of the device
+
+Edit the hostname of the system by editing the `/etc/config/system` as
+
+```
+config system
+        option hostname 'Carambola-mesh-1'
+```
+Next time you boot your device, you will see the prompt as `root@Carambola-mesh-1:~#`. This comes in handy if you are dealing with large number of these devices.
+
 ### Check established peer-links
 
 ```
-root@OpenWrt:/# iw wlan0-1 station dump
-Station 00:11:22:a4:40:00 (on wlan0-1)
-        inactive time:  23040 ms
-        rx bytes:       66123
-        rx packets:     959
-        tx bytes:       176
-        tx packets:     3
-        tx retries:     5
-        tx failed:      1
-        signal:         -72 dBm
-        signal avg:     -73 dBm
-        Toffset:        4153434847 us
-        tx bitrate:     39.0 MBit/s MCS 4
-        rx bitrate:     1.0 MBit/s
-        mesh llid:      31196
-        mesh plid:      19159
-        mesh plink:     ESTAB
-        authorized:     yes
-        authenticated:  yes
-        preamble:       long
-        WMM/WME:        yes
-        MFP:            no
-        TDLS peer:      no
+root@Carambola-mesh-1:~# iw mesh0 station dump
+Station c4:93:00:00:72:c5 (on mesh0)
+	inactive time:	760 ms
+	rx bytes:	14475
+	rx packets:	149
+	tx bytes:	110236144
+	tx packets:	71410
+	tx retries:	899
+	tx failed:	0
+	signal:  	-35 dBm
+	signal avg:	-35 dBm
+	Toffset:	27625413 us
+	tx bitrate:	150.0 MBit/s MCS 7 40Mhz short GI
+	rx bitrate:	150.0 MBit/s MCS 7 40Mhz short GI
+	mesh llid:	39018
+	mesh plid:	58519
+	mesh plink:	ESTAB
+	authorized:	yes
+	authenticated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:	no
 ```
 
 if mesh plink is set to ESTAB, we know that data-link layer link has been established correctly between the nodes. At this point we can use the ping tool to check if Layer 3+ protocols are working properly.
 
 ```
-root@OpenWrt:/# ping 10.164.64.0                                            
-PING 10.164.64.0 (10.164.64.0): 56 data bytes                               
-64 bytes from 10.164.64.0: seq=0 ttl=64 time=5.250 ms                       
-64 bytes from 10.164.64.0: seq=1 ttl=64 time=2.471 ms                       
-64 bytes from 10.164.64.0: seq=2 ttl=64 time=1.631 ms                       
-64 bytes from 10.164.64.0: seq=3 ttl=64 time=2.723 ms                       
-64 bytes from 10.164.64.0: seq=4 ttl=64 time=1.896 ms                                                                                        
---- 10.164.64.0 ping statistics ---                                         
-5 packets transmitted, 5 packets received, 0% packet loss                   
-round-trip min/avg/max = 1.631/2.794/5.250 ms   
+root@Carambola-mesh-1:~# ping 10.10.10.21 -c 3
+PING 10.10.10.21 (10.10.10.21): 56 data bytes
+64 bytes from 10.10.10.21: seq=0 ttl=64 time=2.287 ms
+64 bytes from 10.10.10.21: seq=1 ttl=64 time=1.455 ms
+64 bytes from 10.10.10.21: seq=2 ttl=64 time=4.616 ms
+
+--- 10.10.10.21 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 1.455/2.786/4.616 ms
 ```
