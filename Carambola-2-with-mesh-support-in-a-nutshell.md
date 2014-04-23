@@ -315,7 +315,7 @@ Throughput between these mesh enabled carambola-2 devices is measured using the 
 
 ##### Setup:
 
-Devices are configured to form a mesh with HT20 as follows:
+Devices are configured to form a mesh network with HT20 as follows:
 ```
 iw mesh0 set channel 1 HT20
 iw mesh0 mesh join mesh-test
@@ -329,7 +329,7 @@ These devices are placed inside an RF chamber, to measure throughput in a contro
 
 ##### Bitrate used:
 
-The following image shows the bitrate used by these devices during the iperf experiment. It is to be noted that carambola-2 devices have a 1x1 wireless card. The maximum data rate you could achieve on a 20MHz channel with a Short Gaurd interval is 72.2 MBit/s (MCS 07 SGI)
+The following image shows the bitrate used by these devices during the iperf experiment. It is to be noted that carambola-2 devices have a 1x1 wireless card. The maximum data rate you could achieve on a 20MHz channel with a Short Gaurd interval is **72.2 MBit/s** (MCS 07 SGI)
 
 ![signal bitrate](https://github.com/cozybit/open80211s/wiki/signal_bitrate.png)
 
@@ -337,7 +337,7 @@ The following image shows the bitrate used by these devices during the iperf exp
 
 ![iperf server report](https://github.com/cozybit/open80211s/wiki/HT20server-1.png)
 
-A throughput of 62.5 MBits/s is a good number you would like to see in a 20MHz channel width. Maximum bitrate that could be observed in a 20Mhz channel is 72.2 MBits/s (MCS 07 HT20 SGI)
+A throughput of **62.5 MBits/s** is a good number you would like to see in a 20MHz channel width. Maximum bitrate that could be observed in a 20Mhz channel is 72.2 MBits/s (MCS 07 HT20 SGI)
 
 #####Iperf client report:
 
@@ -358,7 +358,7 @@ The above experiment is repeated with these mesh nodes operating on a 40MHz chan
 
 ##### Bitrate used:
 
-The following image shows the bitrate used by these devices during the iperf experiment. It is to be noted that carambola-2 devices have a 1x1 wireless card. The maximum data rate you could achieve on a 40MHz channel with a Short Gaurd interval is 150 MBit/s (MCS 07)
+The following image shows the bitrate used by these devices during the iperf experiment. It is to be noted that carambola-2 devices have a 1x1:1 wireless card. The maximum data rate you could achieve on a 40MHz channel with a Short Gaurd interval is **150 MBit/s** (MCS 07)
 
 ![signal bitrate](https://github.com/cozybit/open80211s/wiki/signal-bitrate.png)
 
@@ -376,15 +376,14 @@ The following statistics shows the different rates the device was trying to send
 
 ![rc stats](https://github.com/cozybit/open80211s/wiki/rc-stats.png)
 
-##### Reason behind a comparatively low throughput on HT40
+#### Reason behind a comparatively low throughput on HT40
 
 These are the throughput numbers we have from a HT enabled mesh network on carambola-2 devices. 
 
-On a 20 MHz bandwidth: 62.5 MBits/s (Max bitrate: 72.2 MBits/s)
+On a 20 MHz bandwidth: **62.5 MBits/s** (Max bitrate: 72.2 MBits/s)
 
-On a 40 MHz bandwidth: 72.3 MBits/s (Max bitrate: 150.0 MBits/s)
+On a 40 MHz bandwidth: **72.3 MBits/s** (Max bitrate: 150.0 MBits/s)
 
 Reason behind a comparatively low performance of Carambola-2 mesh enabled devices on a HT40 network, comes from the Hardware limitation. Carambola-2 has a 400 MHz MIPS processor. Running a iperf experiment on a HT40 mesh network, it is observed that CPU is completely used (0% idle) whereas only a two third of the CPU is used when running a iperf on HT20 mesh network. Running a `top` on one of these carambola-2 mesh enabled devices during an iperf experiment running at background shows this
 
 ![HT40 cpu 0 percent idle](https://github.com/cozybit/open80211s/wiki/HT40_cpu_zero_percent_idle.png)
-
