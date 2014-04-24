@@ -307,6 +307,10 @@ PING 10.10.10.21 (10.10.10.21): 56 data bytes
 round-trip min/avg/max = 1.455/2.786/4.616 ms
 ```
 
+### Stability of mesh network
+
+A 24 hour ping experiment is conducted to test the stability of mesh with carambola-2 devices. There has been zero packet loss over the 24 hour period.
+
 ### Throughput
 
 Throughput between these mesh enabled carambola-2 devices is measured using the `iperf` tool. You could build iperf as a package in OpenWRT and install it in these devices. 
