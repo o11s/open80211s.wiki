@@ -391,3 +391,37 @@ On a 40 MHz bandwidth: **72.3 MBits/s** (Max bitrate: 150.0 MBits/s)
 Reason behind a comparatively low performance of Carambola-2 mesh enabled devices on a HT40 network, comes from the Hardware limitation. Carambola-2 has a 400 MHz MIPS processor. Running a iperf experiment on a HT40 mesh network, it is observed that CPU is completely used (0% idle) whereas only a two third of the CPU is used when running a iperf on HT20 mesh network. Running a `top` on one of these carambola-2 mesh enabled devices during an iperf experiment running at background shows this
 
 ![HT40 cpu 0 percent idle](https://github.com/cozybit/open80211s/wiki/HT40_cpu_zero_percent_idle.png)
+
+### Secure Mesh Network
+
+A secure mesh network could be established with these carambola2 devices with some additional packages build to the image. `authsae` will handle all authentication and mesh peering. Details on bringing up a secure mesh network is documented [here](https://github.com/cozybit/open80211s/wiki/HOWTO.wiki#secured-mesh-setup-secmesh).
+
+Following authsae configuration is used to bring up a secure mesh network.
+
+```
+authsae:
+{
+ sae:
+  {
+    debug = 480;
+    password = "thisisreallysecret";
+    group = [19, 26, 21, 25, 20];
+    blacklist = 5;
+    thresh = 5;
+    lifetime = 3600;
+  };
+ meshd:
+  {
+    meshid = "mesh-test";
+    interface = "mesh0";
+    band = "11g";
+    channel = 1;
+    htmode = "HT40+";
+    mcast-rate = 12;
+  };
+};
+```
+
+On analyzing an Over-The-Air (OTA) traffic captured near this mesh network shows Security related (RSN) Information Elements (IEs) as shown below.
+
+![secure_mesh_carambola2](https://github.com/cozybit/open80211s/wiki/secure_mesh_carambola2.png)
