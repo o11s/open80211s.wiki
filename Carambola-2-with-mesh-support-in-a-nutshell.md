@@ -422,6 +422,6 @@ authsae:
 };
 ```
 
-On analyzing an Over-The-Air (OTA) traffic captured near this mesh network shows Security related (RSN) Information Elements (IEs) as shown below.
+On analyzing an Over-The-Air (OTA) traffic captured near this mesh network shows Security related (RSN) Information Elements (IEs). The following images shows details of a mesh beacon frame from a carambola-2 device operating in a secured mesh network.
 
 ![secure_mesh_carambola2](https://github.com/cozybit/open80211s/wiki/secure_mesh_carambola2.png)
