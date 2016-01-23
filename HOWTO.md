@@ -103,7 +103,7 @@ git://github.com/cozybit/authsae.git
 Then build:
 
 <pre><code>
-$cc -g -DLINUX -Wall -Werror -I..   -c -o meshd.o meshd.c
+cc -g -DLINUX -Wall -Werror -I..   -c -o meshd.o meshd.c
 cc -g -DLINUX -Wall -Werror -I..   -c -o ../common.o ../common.c
 cc -g -DLINUX -Wall -Werror -I..   -c -o ../sae.o ../sae.c
 cc -g -DLINUX -Wall -Werror -I..   -c -o ../service.o ../service.c
