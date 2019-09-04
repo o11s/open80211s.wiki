@@ -27,6 +27,14 @@ The Destination Sequence Number for this path.  The DSN is used to determine the
 
 A metric (or "cost") of taking the path.  Lower metrics are preferred and, given the choice of multiple paths, the stack will chose the least expensive (ie: the one with the lowest Air Time Link Metric).
 
+The value is derived using the expected throughput (metric = 1 + 8192 / expected_throughput_mbps). Expected Throughput mbps is driver depended (e.g. some include retransmissions). More details can be found in airtime_link_metric_get at
+net/mac80211/mesh_hwmp.c.
+
+IEEE P802.11-REVmc/D6.0, June 2016 section 14.9 states: 
+> Airtime reflects the amount of channel resources consumed by transmitting
+> the frame over a particular link. This measure is approximate and designed
+> for ease of implementation and interoperability.
+
 ## Frame Queue Length
 
 Number of queued frames for this Mesh Path.
