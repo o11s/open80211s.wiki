@@ -26,6 +26,15 @@ This pictures shows open80211s interoperability benefits, the mesh-network is fo
 
 This HOWTO assumes that your target device is not running any <code>WiFi</code> manager such as <code>NetworkManager</code> for Debian based Linux distributions. Please kill or otherwise stop <code>NetworkManager</code> or similar software before setting up your mesh interfaces, or prevent network-manager from attempting to configure the device that you plan to use for mesh.
 
+If you are actively using NetworkManager, you can try ignoring the interfaces that you're planning on using, by placing a .conf-file like this in `/etc/NetworkManager/conf.d/`:
+```
+[main]
+plugins=keyfile
+
+[keyfile]
+unmanaged-devices=interface-name:mesh-if1;interface-name:mesh-if2
+```
+
 ## Hardware requirements
 
 open80211s relies on Linux's [mac80211] (http://wireless.kernel.org/en/developers/Documentation/Glossary#mac80211) module, this module allows kernel to perform all necessary 802.11 frame management in software instead of in hardware.  This arrangement is typicall called a [SoftMAC](http://wireless.kernel.org/en/developers/Documentation/Glossary#SoftMAC) approach, giving devices finer control of the hardware, allowing developers to upgrade the wireless stack without modifying the wireless card's firmware. Most 802.11 devices today tend to use a [FullMAC](http://wireless.kernel.org/en/developers/Documentation/Glossary#FullMAC) arrangement, where most of the responsibility is relegated to the hardware.
