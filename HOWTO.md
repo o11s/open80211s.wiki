@@ -338,7 +338,7 @@ authsae:
   {
     debug = 480;
     password = "thisisreallysecret";
-    group = "26, 21, 25, 20":/cozybit/open80211s/wiki/19,;
+    group = [19, 26, 21, 25, 20];
     blacklist = 5;
     thresh = 5;
     lifetime = 3600;
